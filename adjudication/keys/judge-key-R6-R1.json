@@ -1,0 +1,12 @@
+{
+  "\u03b1": {
+    "ref": "R6",
+    "model": "qwen3.8-27B",
+    "workspace": "stripped-carddemo-rs0.7-qwen38"
+  },
+  "\u03b2": {
+    "ref": "R1",
+    "model": "Opus 5",
+    "workspace": "stripped-carddemo-rs0.7"
+  }
+}

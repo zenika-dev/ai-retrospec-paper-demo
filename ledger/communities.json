@@ -1,0 +1,3278 @@
+{
+  "generated_at": "2026-08-08T09:23:17+00:00",
+  "algorithm": "leiden (file projection)",
+  "modularity": 0.517,
+  "count": 54,
+  "communities": [
+    {
+      "id": 0,
+      "label": "Community 0",
+      "size": 3308,
+      "files": [
+        "app/bms/COADM01.bms",
+        "app/bms/COMEN01.bms",
+        "app/bms/COSGN00.bms",
+        "app/bms/COTRN01.bms",
+        "app/bms/COUSR00.bms",
+        "app/bms/COUSR01.bms",
+        "app/bms/COUSR02.bms",
+        "app/bms/COUSR03.bms",
+        "app/cbl/COADM01C.cbl",
+        "app/cbl/COCRDLIC.cbl",
+        "app/cbl/COCRDSLC.cbl",
+        "app/cbl/COCRDUPC.cbl",
+        "app/cbl/COMEN01C.cbl",
+        "app/cbl/COSGN00C.cbl",
+        "app/cbl/COTRN01C.cbl",
+        "app/cbl/COUSR00C.cbl",
+        "app/cbl/COUSR01C.cbl",
+        "app/cbl/COUSR02C.cbl",
+        "app/cbl/COUSR03C.cbl",
+        "app/cpy-bms/COADM01.CPY",
+        "app/cpy-bms/COCRDLI.CPY",
+        "app/cpy-bms/COCRDSL.CPY",
+        "app/cpy-bms/COCRDUP.CPY",
+        "app/cpy-bms/COMEN01.CPY",
+        "app/cpy-bms/COSGN00.CPY",
+        "app/cpy-bms/COTRN01.CPY",
+        "app/cpy-bms/COUSR00.CPY",
+        "app/cpy-bms/COUSR01.CPY",
+        "app/cpy-bms/COUSR02.CPY",
+        "app/cpy-bms/COUSR03.CPY",
+        "app/cpy/COADM02Y.cpy",
+        "app/cpy/COCOM01Y.cpy",
+        "app/cpy/COMEN02Y.cpy",
+        "app/cpy/COTTL01Y.cpy",
+        "app/cpy/CSDAT01Y.cpy",
+        "app/cpy/CSMSG01Y.cpy",
+        "app/cpy/CSUSR01Y.cpy"
+      ],
+      "languages": {
+        "cobol-copybook": 2327,
+        "cobol": 582,
+        "bms-map": 345
+      },
+      "god_nodes": [
+        {
+          "id": "app/cpy/COTTL01Y.cpy",
+          "label": "COTTL01Y.cpy",
+          "in_degree": 20,
+          "degree": 24,
+          "source_file": "app/cpy/COTTL01Y.cpy"
+        },
+        {
+          "id": "app/cpy/CSDAT01Y.cpy",
+          "label": "CSDAT01Y.cpy",
+          "in_degree": 20,
+          "degree": 50,
+          "source_file": "app/cpy/CSDAT01Y.cpy"
+        },
+        {
+          "id": "app/cpy/CSMSG01Y.cpy",
+          "label": "CSMSG01Y.cpy",
+          "in_degree": 20,
+          "degree": 23,
+          "source_file": "app/cpy/CSMSG01Y.cpy"
+        },
+        {
+          "id": "app/cpy/COCOM01Y.cpy",
+          "label": "COCOM01Y.cpy",
+          "in_degree": 19,
+          "degree": 45,
+          "source_file": "app/cpy/COCOM01Y.cpy"
+        },
+        {
+          "id": "app/cpy/CSUSR01Y.cpy",
+          "label": "CSUSR01Y.cpy",
+          "in_degree": 13,
+          "degree": 20,
+          "source_file": "app/cpy/CSUSR01Y.cpy"
+        },
+        {
+          "id": "app/bms/COADM01.bms::COADM1A",
+          "label": "COADM1A",
+          "in_degree": 2,
+          "degree": 30,
+          "source_file": "app/bms/COADM01.bms"
+        },
+        {
+          "id": "app/bms/COMEN01.bms::COMEN1A",
+          "label": "COMEN1A",
+          "in_degree": 2,
+          "degree": 30,
+          "source_file": "app/bms/COMEN01.bms"
+        },
+        {
+          "id": "app/bms/COSGN00.bms::COSGN0A",
+          "label": "COSGN0A",
+          "in_degree": 2,
+          "degree": 39,
+          "source_file": "app/bms/COSGN00.bms"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Community 2",
+      "size": 1704,
+      "files": [
+        "app/app-authorization-ims-db2-mq/bms/COPAU00.bms",
+        "app/app-authorization-ims-db2-mq/bms/COPAU01.bms",
+        "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl",
+        "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+        "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+        "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+        "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+        "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+        "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+        "app/app-authorization-ims-db2-mq/cpy-bms/COPAU00.cpy",
+        "app/app-authorization-ims-db2-mq/cpy-bms/COPAU01.cpy",
+        "app/app-authorization-ims-db2-mq/cpy/CCPAUERY.cpy",
+        "app/app-authorization-ims-db2-mq/cpy/CCPAURLY.cpy",
+        "app/app-authorization-ims-db2-mq/cpy/CCPAURQY.cpy",
+        "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy",
+        "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy",
+        "app/app-authorization-ims-db2-mq/cpy/IMSFUNCS.cpy",
+        "app/app-authorization-ims-db2-mq/cpy/PADFLPCB.CPY",
+        "app/app-authorization-ims-db2-mq/cpy/PASFLPCB.CPY",
+        "app/app-authorization-ims-db2-mq/cpy/PAUTBPCB.CPY"
+      ],
+      "languages": {
+        "cobol-copybook": 954,
+        "cobol": 563,
+        "bms-map": 164
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy",
+          "label": "CIPAUDTY.cpy",
+          "in_degree": 7,
+          "degree": 43,
+          "source_file": "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy",
+          "label": "CIPAUSMY.cpy",
+          "in_degree": 7,
+          "degree": 20,
+          "source_file": "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/cpy/IMSFUNCS.cpy",
+          "label": "IMSFUNCS.cpy",
+          "in_degree": 3,
+          "degree": 14,
+          "source_file": "app/app-authorization-ims-db2-mq/cpy/IMSFUNCS.cpy"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/cpy/PAUTBPCB.CPY",
+          "label": "PAUTBPCB.CPY",
+          "in_degree": 3,
+          "degree": 13,
+          "source_file": "app/app-authorization-ims-db2-mq/cpy/PAUTBPCB.CPY"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/bms/COPAU00.bms::COPAU0A",
+          "label": "COPAU0A",
+          "in_degree": 2,
+          "degree": 106,
+          "source_file": "app/app-authorization-ims-db2-mq/bms/COPAU00.bms"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/bms/COPAU01.bms::COPAU1A",
+          "label": "COPAU1A",
+          "in_degree": 2,
+          "degree": 56,
+          "source_file": "app/app-authorization-ims-db2-mq/bms/COPAU01.bms"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl::WS-ACCTFILENAME",
+          "label": "WS-ACCTFILENAME",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl::WS-CUSTFILENAME",
+          "label": "WS-CUSTFILENAME",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "label": "Community 1",
+      "size": 1627,
+      "files": [
+        "app/bms/COBIL00.bms",
+        "app/bms/COTRN02.bms",
+        "app/cbl/CBACT02C.cbl",
+        "app/cbl/CBACT03C.cbl",
+        "app/cbl/CBACT04C.cbl",
+        "app/cbl/CBCUS01C.cbl",
+        "app/cbl/CBEXPORT.cbl",
+        "app/cbl/CBIMPORT.cbl",
+        "app/cbl/CBTRN01C.cbl",
+        "app/cbl/CBTRN02C.cbl",
+        "app/cbl/COACTVWC.cbl",
+        "app/cbl/COBIL00C.cbl",
+        "app/cbl/COTRN02C.cbl",
+        "app/cpy-bms/COACTVW.CPY",
+        "app/cpy-bms/COBIL00.CPY",
+        "app/cpy-bms/COTRN02.CPY",
+        "app/cpy/CVACT01Y.cpy",
+        "app/cpy/CVACT02Y.cpy",
+        "app/cpy/CVACT03Y.cpy",
+        "app/cpy/CVCUS01Y.cpy",
+        "app/cpy/CVEXPORT.cpy",
+        "app/cpy/CVTRA01Y.cpy",
+        "app/cpy/CVTRA02Y.cpy",
+        "app/cpy/CVTRA05Y.cpy",
+        "app/cpy/CVTRA06Y.cpy",
+        "app/jcl/CBEXPORT.jcl",
+        "app/jcl/INTCALC.jcl",
+        "app/jcl/POSTTRAN.jcl",
+        "app/jcl/READCARD.jcl",
+        "app/jcl/READCUST.jcl",
+        "app/jcl/READXREF.jcl"
+      ],
+      "languages": {
+        "cobol-copybook": 792,
+        "cobol": 674,
+        "bms-map": 91,
+        "jcl": 46
+      },
+      "god_nodes": [
+        {
+          "id": "app/cpy/CVACT03Y.cpy",
+          "label": "CVACT03Y.cpy",
+          "in_degree": 14,
+          "degree": 19,
+          "source_file": "app/cpy/CVACT03Y.cpy"
+        },
+        {
+          "id": "app/cpy/CVACT01Y.cpy",
+          "label": "CVACT01Y.cpy",
+          "in_degree": 13,
+          "degree": 27,
+          "source_file": "app/cpy/CVACT01Y.cpy"
+        },
+        {
+          "id": "app/cpy/CVTRA05Y.cpy",
+          "label": "CVTRA05Y.cpy",
+          "in_degree": 11,
+          "degree": 26,
+          "source_file": "app/cpy/CVTRA05Y.cpy"
+        },
+        {
+          "id": "app/cpy/CVCUS01Y.cpy",
+          "label": "CVCUS01Y.cpy",
+          "in_degree": 10,
+          "degree": 30,
+          "source_file": "app/cpy/CVCUS01Y.cpy"
+        },
+        {
+          "id": "app/cpy/CVACT02Y.cpy",
+          "label": "CVACT02Y.cpy",
+          "in_degree": 9,
+          "degree": 17,
+          "source_file": "app/cpy/CVACT02Y.cpy"
+        },
+        {
+          "id": "app/bms/COBIL00.bms::COBIL0A",
+          "label": "COBIL0A",
+          "in_degree": 2,
+          "degree": 26,
+          "source_file": "app/bms/COBIL00.bms"
+        },
+        {
+          "id": "app/bms/COTRN02.bms::COTRN2A",
+          "label": "COTRN2A",
+          "in_degree": 2,
+          "degree": 63,
+          "source_file": "app/bms/COTRN02.bms"
+        },
+        {
+          "id": "app/cbl/CBACT02C.cbl::CBACT02C",
+          "label": "CBACT02C",
+          "in_degree": 2,
+          "degree": 32,
+          "source_file": "app/cbl/CBACT02C.cbl"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "label": "Community 4",
+      "size": 1587,
+      "files": [
+        "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+        "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+        "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+        "app/app-transaction-type-db2/cpy-bms/COTRTUP.cpy",
+        "app/app-transaction-type-db2/dcl/DCLTRTYP.dcl",
+        "app/cbl/COACTUPC.cbl",
+        "app/cpy-bms/COACTUP.CPY",
+        "app/cpy/CSLKPCDY.cpy",
+        "app/cpy/CSMSG02Y.cpy",
+        "app/cpy/CSUTLDWY.cpy",
+        "app/cpy/CVCRD01Y.cpy"
+      ],
+      "languages": {
+        "cobol": 829,
+        "cobol-copybook": 731,
+        "db2-dclgen": 9
+      },
+      "god_nodes": [
+        {
+          "id": "app/cpy/CSMSG02Y.cpy",
+          "label": "CSMSG02Y.cpy",
+          "in_degree": 7,
+          "degree": 12,
+          "source_file": "app/cpy/CSMSG02Y.cpy"
+        },
+        {
+          "id": "app/cpy/CVCRD01Y.cpy",
+          "label": "CVCRD01Y.cpy",
+          "in_degree": 6,
+          "degree": 37,
+          "source_file": "app/cpy/CVCRD01Y.cpy"
+        },
+        {
+          "id": "app/app-transaction-type-db2/dcl/DCLTRTYP.dcl::TRANSACTION_TYPE",
+          "label": "TRANSACTION_TYPE",
+          "in_degree": 4,
+          "degree": 6,
+          "source_file": "app/app-transaction-type-db2/dcl/DCLTRTYP.dcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl::LIT-THISTRANID",
+          "label": "LIT-THISTRANID",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl::LIT-THISMAP",
+          "label": "LIT-THISMAP",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl::LIT-ADDTPGM",
+          "label": "LIT-ADDTPGM",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl::LIT-THISTRANID",
+          "label": "LIT-THISTRANID",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl::LIT-THISMAP",
+          "label": "LIT-THISMAP",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "label": "Community 9",
+      "size": 669,
+      "files": [
+        "app/bms/COTRN00.bms",
+        "app/cbl/COTRN00C.cbl",
+        "app/cpy-bms/COTRN00.CPY"
+      ],
+      "languages": {
+        "cobol-copybook": 535,
+        "bms-map": 92,
+        "cobol": 35
+      },
+      "god_nodes": [
+        {
+          "id": "app/bms/COTRN00.bms::COTRN0A",
+          "label": "COTRN0A",
+          "in_degree": 2,
+          "degree": 91,
+          "source_file": "app/bms/COTRN00.bms"
+        },
+        {
+          "id": "app/cbl/COTRN00C.cbl::WS-TRANID",
+          "label": "WS-TRANID",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/cbl/COTRN00C.cbl"
+        },
+        {
+          "id": "app/cbl/COTRN00C.cbl::WS-TRANSACT-FILE",
+          "label": "WS-TRANSACT-FILE",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/cbl/COTRN00C.cbl"
+        },
+        {
+          "id": "app/bms/COTRN00.bms::COTRN00",
+          "label": "COTRN00",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/bms/COTRN00.bms"
+        },
+        {
+          "id": "app/bms/COTRN00.bms::COTRN00-LABEL29",
+          "label": "COTRN00-LABEL29",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COTRN00.bms"
+        },
+        {
+          "id": "app/bms/COTRN00.bms::TRNNAME",
+          "label": "TRNNAME",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COTRN00.bms"
+        },
+        {
+          "id": "app/bms/COTRN00.bms::TITLE01",
+          "label": "TITLE01",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COTRN00.bms"
+        },
+        {
+          "id": "app/bms/COTRN00.bms::COTRN00-LABEL42",
+          "label": "COTRN00-LABEL42",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COTRN00.bms"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "label": "Community 24",
+      "size": 364,
+      "files": [
+        "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy"
+      ],
+      "languages": {
+        "cobol-copybook": 364
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy::CTRTLIAI",
+          "label": "CTRTLIAI",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy"
+        },
+        {
+          "id": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy::FILLER",
+          "label": "FILLER",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy"
+        },
+        {
+          "id": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy::TRNNAMEL",
+          "label": "TRNNAMEL",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy"
+        },
+        {
+          "id": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy::TRNNAMEF",
+          "label": "TRNNAMEF",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy"
+        },
+        {
+          "id": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy::TRNNAMEA",
+          "label": "TRNNAMEA",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy"
+        },
+        {
+          "id": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy::TRNNAMEI",
+          "label": "TRNNAMEI",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy"
+        },
+        {
+          "id": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy::TITLE01L",
+          "label": "TITLE01L",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy"
+        },
+        {
+          "id": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy::TITLE01F",
+          "label": "TITLE01F",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "label": "Community 7",
+      "size": 330,
+      "files": [
+        "app/bms/CORPT00.bms",
+        "app/cbl/CORPT00C.cbl",
+        "app/cpy-bms/CORPT00.CPY",
+        "app/csd/CARDDEMO.CSD"
+      ],
+      "languages": {
+        "cobol-copybook": 157,
+        "cics-csd": 63,
+        "cobol": 60,
+        "bms-map": 45
+      },
+      "god_nodes": [
+        {
+          "id": "app/bms/CORPT00.bms::CORPT0A",
+          "label": "CORPT0A",
+          "in_degree": 2,
+          "degree": 44,
+          "source_file": "app/bms/CORPT00.bms"
+        },
+        {
+          "id": "app/cbl/CORPT00C.cbl::WS-TRANID",
+          "label": "WS-TRANID",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/cbl/CORPT00C.cbl"
+        },
+        {
+          "id": "app/csd/CARDDEMO.CSD::COACTUPC",
+          "label": "COACTUPC",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/csd/CARDDEMO.CSD"
+        },
+        {
+          "id": "app/csd/CARDDEMO.CSD::COACTVWC",
+          "label": "COACTVWC",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/csd/CARDDEMO.CSD"
+        },
+        {
+          "id": "app/csd/CARDDEMO.CSD::COADM01C",
+          "label": "COADM01C",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/csd/CARDDEMO.CSD"
+        },
+        {
+          "id": "app/csd/CARDDEMO.CSD::COBIL00C",
+          "label": "COBIL00C",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/csd/CARDDEMO.CSD"
+        },
+        {
+          "id": "app/csd/CARDDEMO.CSD::COCRDLIC",
+          "label": "COCRDLIC",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/csd/CARDDEMO.CSD"
+        },
+        {
+          "id": "app/csd/CARDDEMO.CSD::COCRDSEC",
+          "label": "COCRDSEC",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/csd/CARDDEMO.CSD"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "label": "Community 6",
+      "size": 208,
+      "files": [
+        "app/cbl/CBSTM03A.CBL",
+        "app/cbl/CBSTM03B.CBL",
+        "app/cpy/COSTM01.CPY",
+        "app/cpy/CUSTREC.cpy",
+        "app/jcl/CREASTMT.JCL"
+      ],
+      "languages": {
+        "cobol": 153,
+        "cobol-copybook": 39,
+        "jcl": 16
+      },
+      "god_nodes": [
+        {
+          "id": "app/cbl/CBSTM03A.CBL::CBSTM03A",
+          "label": "CBSTM03A",
+          "in_degree": 2,
+          "degree": 101,
+          "source_file": "app/cbl/CBSTM03A.CBL"
+        },
+        {
+          "id": "app/cbl/CBSTM03B.CBL::CBSTM03B",
+          "label": "CBSTM03B",
+          "in_degree": 2,
+          "degree": 58,
+          "source_file": "app/cbl/CBSTM03B.CBL"
+        },
+        {
+          "id": "app/jcl/CREASTMT.JCL::AWS.M2.CARDDEMO.TRXFL.SEQ",
+          "label": "AWS.M2.CARDDEMO.TRXFL.SEQ",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/jcl/CREASTMT.JCL"
+        },
+        {
+          "id": "app/jcl/CREASTMT.JCL::AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS",
+          "label": "AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/jcl/CREASTMT.JCL"
+        },
+        {
+          "id": "app/jcl/CREASTMT.JCL::AWS.M2.CARDDEMO.STATEMNT.HTML",
+          "label": "AWS.M2.CARDDEMO.STATEMNT.HTML",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/jcl/CREASTMT.JCL"
+        },
+        {
+          "id": "app/cbl/CBSTM03A.CBL::STMT-FILE",
+          "label": "STMT-FILE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cbl/CBSTM03A.CBL"
+        },
+        {
+          "id": "app/cbl/CBSTM03A.CBL::FD-STMTFILE-REC",
+          "label": "FD-STMTFILE-REC",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cbl/CBSTM03A.CBL"
+        },
+        {
+          "id": "app/cbl/CBSTM03A.CBL::HTML-FILE",
+          "label": "HTML-FILE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cbl/CBSTM03A.CBL"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "label": "Community 5",
+      "size": 157,
+      "files": [
+        "app/cbl/CBTRN03C.cbl",
+        "app/cpy/CVTRA03Y.cpy",
+        "app/cpy/CVTRA04Y.cpy",
+        "app/cpy/CVTRA07Y.cpy",
+        "app/jcl/PRTCATBL.jcl",
+        "app/jcl/TRANBKP.jcl",
+        "app/jcl/TRANREPT.jcl",
+        "app/proc/REPROC.prc",
+        "app/proc/TRANREPT.prc"
+      ],
+      "languages": {
+        "cobol": 72,
+        "cobol-copybook": 37,
+        "jcl": 24,
+        "jcl-proc": 16
+      },
+      "god_nodes": [
+        {
+          "id": "app/proc/REPROC.prc",
+          "label": "REPROC.prc",
+          "in_degree": 4,
+          "degree": 5,
+          "source_file": "app/proc/REPROC.prc"
+        },
+        {
+          "id": "app/cbl/CBTRN03C.cbl::CBTRN03C",
+          "label": "CBTRN03C",
+          "in_degree": 3,
+          "degree": 86,
+          "source_file": "app/cbl/CBTRN03C.cbl"
+        },
+        {
+          "id": "app/jcl/PRTCATBL.jcl::AWS.M2.CARDDEMO.TCATBALF.REPT",
+          "label": "AWS.M2.CARDDEMO.TCATBALF.REPT",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/jcl/PRTCATBL.jcl"
+        },
+        {
+          "id": "app/jcl/TRANREPT.jcl::AWS.M2.CARDDEMO.TRANSACT.DALY",
+          "label": "AWS.M2.CARDDEMO.TRANSACT.DALY",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/jcl/TRANREPT.jcl"
+        },
+        {
+          "id": "app/proc/TRANREPT.prc::AWS.M2.CARDDEMO.TRANSACT.DALY",
+          "label": "AWS.M2.CARDDEMO.TRANSACT.DALY",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/proc/TRANREPT.prc"
+        },
+        {
+          "id": "app/cbl/CBTRN03C.cbl::TRANSACT-FILE",
+          "label": "TRANSACT-FILE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cbl/CBTRN03C.cbl"
+        },
+        {
+          "id": "app/cbl/CBTRN03C.cbl::FD-TRANFILE-REC",
+          "label": "FD-TRANFILE-REC",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cbl/CBTRN03C.cbl"
+        },
+        {
+          "id": "app/cbl/CBTRN03C.cbl::FD-TRANS-DATA",
+          "label": "FD-TRANS-DATA",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cbl/CBTRN03C.cbl"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Community 3",
+      "size": 143,
+      "files": [
+        "app/jcl/ACCTFILE.jcl",
+        "app/jcl/CARDFILE.jcl",
+        "app/jcl/COMBTRAN.jcl",
+        "app/jcl/CUSTFILE.jcl",
+        "app/jcl/DALYREJS.jcl",
+        "app/jcl/DEFCUST.jcl",
+        "app/jcl/DEFGDGB.jcl",
+        "app/jcl/DEFGDGD.jcl",
+        "app/jcl/DISCGRP.jcl",
+        "app/jcl/DUSRSECJ.jcl",
+        "app/jcl/ESDSRRDS.jcl",
+        "app/jcl/INTRDRJ1.JCL",
+        "app/jcl/REPTFILE.jcl",
+        "app/jcl/TCATBALF.jcl",
+        "app/jcl/TRANCATG.jcl",
+        "app/jcl/TRANFILE.jcl",
+        "app/jcl/TRANIDX.jcl",
+        "app/jcl/TRANTYPE.jcl",
+        "app/jcl/XREFFILE.jcl"
+      ],
+      "languages": {
+        "jcl": 143
+      },
+      "god_nodes": [
+        {
+          "id": "app/jcl/INTRDRJ1.JCL::IDCAMS",
+          "label": "IDCAMS",
+          "in_degree": 61,
+          "degree": 64,
+          "source_file": "app/jcl/INTRDRJ1.JCL"
+        },
+        {
+          "id": "app/jcl/ESDSRRDS.jcl::AWS.M2.CARDDEMO.ESDSRRDS.PS",
+          "label": "AWS.M2.CARDDEMO.ESDSRRDS.PS",
+          "in_degree": 4,
+          "degree": 4,
+          "source_file": "app/jcl/ESDSRRDS.jcl"
+        },
+        {
+          "id": "app/jcl/DUSRSECJ.jcl::AWS.M2.CARDDEMO.USRSEC.PS",
+          "label": "AWS.M2.CARDDEMO.USRSEC.PS",
+          "in_degree": 3,
+          "degree": 3,
+          "source_file": "app/jcl/DUSRSECJ.jcl"
+        },
+        {
+          "id": "app/jcl/COMBTRAN.jcl::AWS.M2.CARDDEMO.TRANSACT.COMBINED",
+          "label": "AWS.M2.CARDDEMO.TRANSACT.COMBINED",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/jcl/COMBTRAN.jcl"
+        },
+        {
+          "id": "app/jcl/ACCTFILE.jcl::ACCTFILE",
+          "label": "ACCTFILE",
+          "in_degree": 1,
+          "degree": 4,
+          "source_file": "app/jcl/ACCTFILE.jcl"
+        },
+        {
+          "id": "app/jcl/ACCTFILE.jcl::STEP05",
+          "label": "STEP05",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/jcl/ACCTFILE.jcl"
+        },
+        {
+          "id": "app/jcl/ACCTFILE.jcl::STEP10",
+          "label": "STEP10",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/jcl/ACCTFILE.jcl"
+        },
+        {
+          "id": "app/jcl/ACCTFILE.jcl::STEP15",
+          "label": "STEP15",
+          "in_degree": 1,
+          "degree": 4,
+          "source_file": "app/jcl/ACCTFILE.jcl"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "label": "Community 8",
+      "size": 132,
+      "files": [
+        "app/cbl/CBACT01C.cbl",
+        "app/cpy/CODATECN.cpy",
+        "app/jcl/READACCT.jcl"
+      ],
+      "languages": {
+        "cobol": 88,
+        "cobol-copybook": 35,
+        "jcl": 9
+      },
+      "god_nodes": [
+        {
+          "id": "app/cbl/CBACT01C.cbl::CBACT01C",
+          "label": "CBACT01C",
+          "in_degree": 2,
+          "degree": 92,
+          "source_file": "app/cbl/CBACT01C.cbl"
+        },
+        {
+          "id": "app/jcl/READACCT.jcl::AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+          "label": "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/jcl/READACCT.jcl"
+        },
+        {
+          "id": "app/jcl/READACCT.jcl::AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+          "label": "AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/jcl/READACCT.jcl"
+        },
+        {
+          "id": "app/jcl/READACCT.jcl::AWS.M2.CARDDEMO.ACCTDATA.VBPS",
+          "label": "AWS.M2.CARDDEMO.ACCTDATA.VBPS",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/jcl/READACCT.jcl"
+        },
+        {
+          "id": "app/cbl/CBACT01C.cbl::ACCTFILE-FILE",
+          "label": "ACCTFILE-FILE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cbl/CBACT01C.cbl"
+        },
+        {
+          "id": "app/cbl/CBACT01C.cbl::FD-ACCTFILE-REC",
+          "label": "FD-ACCTFILE-REC",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cbl/CBACT01C.cbl"
+        },
+        {
+          "id": "app/cbl/CBACT01C.cbl::FD-ACCT-ID",
+          "label": "FD-ACCT-ID",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cbl/CBACT01C.cbl"
+        },
+        {
+          "id": "app/cbl/CBACT01C.cbl::FD-ACCT-DATA",
+          "label": "FD-ACCT-DATA",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cbl/CBACT01C.cbl"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "label": "Community 38",
+      "size": 131,
+      "files": [
+        "app/bms/COACTUP.bms"
+      ],
+      "languages": {
+        "bms-map": 131
+      },
+      "god_nodes": [
+        {
+          "id": "app/bms/COACTUP.bms::COACTUP",
+          "label": "COACTUP",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/bms/COACTUP.bms"
+        },
+        {
+          "id": "app/bms/COACTUP.bms::CACTUPA",
+          "label": "CACTUPA",
+          "in_degree": 1,
+          "degree": 129,
+          "source_file": "app/bms/COACTUP.bms"
+        },
+        {
+          "id": "app/bms/COACTUP.bms::COACTUP-LABEL29",
+          "label": "COACTUP-LABEL29",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COACTUP.bms"
+        },
+        {
+          "id": "app/bms/COACTUP.bms::TRNNAME",
+          "label": "TRNNAME",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COACTUP.bms"
+        },
+        {
+          "id": "app/bms/COACTUP.bms::TITLE01",
+          "label": "TITLE01",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COACTUP.bms"
+        },
+        {
+          "id": "app/bms/COACTUP.bms::COACTUP-LABEL42",
+          "label": "COACTUP-LABEL42",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COACTUP.bms"
+        },
+        {
+          "id": "app/bms/COACTUP.bms::CURDATE",
+          "label": "CURDATE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COACTUP.bms"
+        },
+        {
+          "id": "app/bms/COACTUP.bms::COACTUP-LABEL52",
+          "label": "COACTUP-LABEL52",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COACTUP.bms"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "label": "Community 39",
+      "size": 103,
+      "files": [
+        "app/bms/COACTVW.bms"
+      ],
+      "languages": {
+        "bms-map": 103
+      },
+      "god_nodes": [
+        {
+          "id": "app/bms/COACTVW.bms::COACTVW",
+          "label": "COACTVW",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/bms/COACTVW.bms"
+        },
+        {
+          "id": "app/bms/COACTVW.bms::CACTVWA",
+          "label": "CACTVWA",
+          "in_degree": 1,
+          "degree": 101,
+          "source_file": "app/bms/COACTVW.bms"
+        },
+        {
+          "id": "app/bms/COACTVW.bms::COACTVW-LABEL29",
+          "label": "COACTVW-LABEL29",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COACTVW.bms"
+        },
+        {
+          "id": "app/bms/COACTVW.bms::TRNNAME",
+          "label": "TRNNAME",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COACTVW.bms"
+        },
+        {
+          "id": "app/bms/COACTVW.bms::TITLE01",
+          "label": "TITLE01",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COACTVW.bms"
+        },
+        {
+          "id": "app/bms/COACTVW.bms::COACTVW-LABEL42",
+          "label": "COACTVW-LABEL42",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COACTVW.bms"
+        },
+        {
+          "id": "app/bms/COACTVW.bms::CURDATE",
+          "label": "CURDATE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COACTVW.bms"
+        },
+        {
+          "id": "app/bms/COACTVW.bms::COACTVW-LABEL52",
+          "label": "COACTVW-LABEL52",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COACTVW.bms"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "label": "Community 20",
+      "size": 84,
+      "files": [
+        "app/app-transaction-type-db2/bms/COTRTLI.bms"
+      ],
+      "languages": {
+        "bms-map": 84
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-transaction-type-db2/bms/COTRTLI.bms::COTRTLI",
+          "label": "COTRTLI",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/app-transaction-type-db2/bms/COTRTLI.bms"
+        },
+        {
+          "id": "app/app-transaction-type-db2/bms/COTRTLI.bms::CTRTLIA",
+          "label": "CTRTLIA",
+          "in_degree": 1,
+          "degree": 82,
+          "source_file": "app/app-transaction-type-db2/bms/COTRTLI.bms"
+        },
+        {
+          "id": "app/app-transaction-type-db2/bms/COTRTLI.bms::COTRTLI-LABEL29",
+          "label": "COTRTLI-LABEL29",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/bms/COTRTLI.bms"
+        },
+        {
+          "id": "app/app-transaction-type-db2/bms/COTRTLI.bms::TRNNAME",
+          "label": "TRNNAME",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/bms/COTRTLI.bms"
+        },
+        {
+          "id": "app/app-transaction-type-db2/bms/COTRTLI.bms::TITLE01",
+          "label": "TITLE01",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/bms/COTRTLI.bms"
+        },
+        {
+          "id": "app/app-transaction-type-db2/bms/COTRTLI.bms::COTRTLI-LABEL42",
+          "label": "COTRTLI-LABEL42",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/bms/COTRTLI.bms"
+        },
+        {
+          "id": "app/app-transaction-type-db2/bms/COTRTLI.bms::CURDATE",
+          "label": "CURDATE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/bms/COTRTLI.bms"
+        },
+        {
+          "id": "app/app-transaction-type-db2/bms/COTRTLI.bms::COTRTLI-LABEL52",
+          "label": "COTRTLI-LABEL52",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/bms/COTRTLI.bms"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "label": "Community 10",
+      "size": 81,
+      "files": [
+        "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl",
+        "app/app-authorization-ims-db2-mq/dcl/AUTHFRDS.dcl"
+      ],
+      "languages": {
+        "db2-dclgen": 57,
+        "cobol": 24
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-authorization-ims-db2-mq/dcl/AUTHFRDS.dcl::AUTHFRDS",
+          "label": "AUTHFRDS",
+          "in_degree": 2,
+          "degree": 28,
+          "source_file": "app/app-authorization-ims-db2-mq/dcl/AUTHFRDS.dcl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl::COPAUS2C",
+          "label": "COPAUS2C",
+          "in_degree": 1,
+          "degree": 22,
+          "source_file": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl::WS-VARIABLES",
+          "label": "WS-VARIABLES",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl::WS-PGMNAME",
+          "label": "WS-PGMNAME",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl::WS-LENGTH",
+          "label": "WS-LENGTH",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl::WS-AUTH-TIME",
+          "label": "WS-AUTH-TIME",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl::WS-AUTH-TIME-AN",
+          "label": "WS-AUTH-TIME-AN",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl::WS-AUTH-TS",
+          "label": "WS-AUTH-TS",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "label": "Community 35",
+      "size": 79,
+      "files": [
+        "app/app-vsam-mq/cbl/COACCT01.cbl"
+      ],
+      "languages": {
+        "cobol": 78
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-vsam-mq/cbl/COACCT01.cbl::LIT-ACCTFILENAME",
+          "label": "LIT-ACCTFILENAME",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-vsam-mq/cbl/COACCT01.cbl"
+        },
+        {
+          "id": "app/app-vsam-mq/cbl/COACCT01.cbl::COACCT01",
+          "label": "COACCT01",
+          "in_degree": 1,
+          "degree": 84,
+          "source_file": "app/app-vsam-mq/cbl/COACCT01.cbl"
+        },
+        {
+          "id": "app/app-vsam-mq/cbl/COACCT01.cbl::WS-MQ-MSG-FLAG",
+          "label": "WS-MQ-MSG-FLAG",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-vsam-mq/cbl/COACCT01.cbl"
+        },
+        {
+          "id": "app/app-vsam-mq/cbl/COACCT01.cbl::NO-MORE-MSGS",
+          "label": "NO-MORE-MSGS",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-vsam-mq/cbl/COACCT01.cbl"
+        },
+        {
+          "id": "app/app-vsam-mq/cbl/COACCT01.cbl::WS-RESP-QUEUE-STS",
+          "label": "WS-RESP-QUEUE-STS",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-vsam-mq/cbl/COACCT01.cbl"
+        },
+        {
+          "id": "app/app-vsam-mq/cbl/COACCT01.cbl::RESP-QUEUE-OPEN",
+          "label": "RESP-QUEUE-OPEN",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-vsam-mq/cbl/COACCT01.cbl"
+        },
+        {
+          "id": "app/app-vsam-mq/cbl/COACCT01.cbl::WS-ERR-QUEUE-STS",
+          "label": "WS-ERR-QUEUE-STS",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-vsam-mq/cbl/COACCT01.cbl"
+        },
+        {
+          "id": "app/app-vsam-mq/cbl/COACCT01.cbl::ERR-QUEUE-OPEN",
+          "label": "ERR-QUEUE-OPEN",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-vsam-mq/cbl/COACCT01.cbl"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "label": "Community 40",
+      "size": 75,
+      "files": [
+        "app/bms/COCRDLI.bms"
+      ],
+      "languages": {
+        "bms-map": 75
+      },
+      "god_nodes": [
+        {
+          "id": "app/bms/COCRDLI.bms::COCRDLI",
+          "label": "COCRDLI",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/bms/COCRDLI.bms"
+        },
+        {
+          "id": "app/bms/COCRDLI.bms::CCRDLIA",
+          "label": "CCRDLIA",
+          "in_degree": 1,
+          "degree": 73,
+          "source_file": "app/bms/COCRDLI.bms"
+        },
+        {
+          "id": "app/bms/COCRDLI.bms::COCRDLI-LABEL29",
+          "label": "COCRDLI-LABEL29",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COCRDLI.bms"
+        },
+        {
+          "id": "app/bms/COCRDLI.bms::TRNNAME",
+          "label": "TRNNAME",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COCRDLI.bms"
+        },
+        {
+          "id": "app/bms/COCRDLI.bms::TITLE01",
+          "label": "TITLE01",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COCRDLI.bms"
+        },
+        {
+          "id": "app/bms/COCRDLI.bms::COCRDLI-LABEL42",
+          "label": "COCRDLI-LABEL42",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COCRDLI.bms"
+        },
+        {
+          "id": "app/bms/COCRDLI.bms::CURDATE",
+          "label": "CURDATE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COCRDLI.bms"
+        },
+        {
+          "id": "app/bms/COCRDLI.bms::COCRDLI-LABEL52",
+          "label": "COCRDLI-LABEL52",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COCRDLI.bms"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "label": "Community 36",
+      "size": 71,
+      "files": [
+        "app/app-vsam-mq/cbl/CODATE01.cbl"
+      ],
+      "languages": {
+        "cobol": 70
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-vsam-mq/cbl/CODATE01.cbl::CODATE01",
+          "label": "CODATE01",
+          "in_degree": 1,
+          "degree": 76,
+          "source_file": "app/app-vsam-mq/cbl/CODATE01.cbl"
+        },
+        {
+          "id": "app/app-vsam-mq/cbl/CODATE01.cbl::WS-MQ-MSG-FLAG",
+          "label": "WS-MQ-MSG-FLAG",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-vsam-mq/cbl/CODATE01.cbl"
+        },
+        {
+          "id": "app/app-vsam-mq/cbl/CODATE01.cbl::NO-MORE-MSGS",
+          "label": "NO-MORE-MSGS",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-vsam-mq/cbl/CODATE01.cbl"
+        },
+        {
+          "id": "app/app-vsam-mq/cbl/CODATE01.cbl::WS-RESP-QUEUE-STS",
+          "label": "WS-RESP-QUEUE-STS",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-vsam-mq/cbl/CODATE01.cbl"
+        },
+        {
+          "id": "app/app-vsam-mq/cbl/CODATE01.cbl::RESP-QUEUE-OPEN",
+          "label": "RESP-QUEUE-OPEN",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-vsam-mq/cbl/CODATE01.cbl"
+        },
+        {
+          "id": "app/app-vsam-mq/cbl/CODATE01.cbl::WS-ERR-QUEUE-STS",
+          "label": "WS-ERR-QUEUE-STS",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-vsam-mq/cbl/CODATE01.cbl"
+        },
+        {
+          "id": "app/app-vsam-mq/cbl/CODATE01.cbl::ERR-QUEUE-OPEN",
+          "label": "ERR-QUEUE-OPEN",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-vsam-mq/cbl/CODATE01.cbl"
+        },
+        {
+          "id": "app/app-vsam-mq/cbl/CODATE01.cbl::WS-REPLY-QUEUE-STS",
+          "label": "WS-REPLY-QUEUE-STS",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-vsam-mq/cbl/CODATE01.cbl"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "label": "Community 43",
+      "size": 42,
+      "files": [
+        "app/cbl/CSUTLDTC.cbl"
+      ],
+      "languages": {
+        "cobol": 42
+      },
+      "god_nodes": [
+        {
+          "id": "app/cbl/CSUTLDTC.cbl::CSUTLDTC",
+          "label": "CSUTLDTC",
+          "in_degree": 1,
+          "degree": 42,
+          "source_file": "app/cbl/CSUTLDTC.cbl"
+        },
+        {
+          "id": "app/cbl/CSUTLDTC.cbl::WS-DATE-TO-TEST",
+          "label": "WS-DATE-TO-TEST",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cbl/CSUTLDTC.cbl"
+        },
+        {
+          "id": "app/cbl/CSUTLDTC.cbl::Vstring-length",
+          "label": "Vstring-length",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cbl/CSUTLDTC.cbl"
+        },
+        {
+          "id": "app/cbl/CSUTLDTC.cbl::Vstring-text",
+          "label": "Vstring-text",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cbl/CSUTLDTC.cbl"
+        },
+        {
+          "id": "app/cbl/CSUTLDTC.cbl::Vstring-char",
+          "label": "Vstring-char",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cbl/CSUTLDTC.cbl"
+        },
+        {
+          "id": "app/cbl/CSUTLDTC.cbl::WS-DATE-FORMAT",
+          "label": "WS-DATE-FORMAT",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cbl/CSUTLDTC.cbl"
+        },
+        {
+          "id": "app/cbl/CSUTLDTC.cbl::OUTPUT-LILLIAN",
+          "label": "OUTPUT-LILLIAN",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cbl/CSUTLDTC.cbl"
+        },
+        {
+          "id": "app/cbl/CSUTLDTC.cbl::WS-MESSAGE",
+          "label": "WS-MESSAGE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cbl/CSUTLDTC.cbl"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "label": "Community 42",
+      "size": 37,
+      "files": [
+        "app/bms/COCRDUP.bms"
+      ],
+      "languages": {
+        "bms-map": 37
+      },
+      "god_nodes": [
+        {
+          "id": "app/bms/COCRDUP.bms::COCRDUP",
+          "label": "COCRDUP",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/bms/COCRDUP.bms"
+        },
+        {
+          "id": "app/bms/COCRDUP.bms::CCRDUPA",
+          "label": "CCRDUPA",
+          "in_degree": 1,
+          "degree": 35,
+          "source_file": "app/bms/COCRDUP.bms"
+        },
+        {
+          "id": "app/bms/COCRDUP.bms::COCRDUP-LABEL29",
+          "label": "COCRDUP-LABEL29",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COCRDUP.bms"
+        },
+        {
+          "id": "app/bms/COCRDUP.bms::TRNNAME",
+          "label": "TRNNAME",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COCRDUP.bms"
+        },
+        {
+          "id": "app/bms/COCRDUP.bms::TITLE01",
+          "label": "TITLE01",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COCRDUP.bms"
+        },
+        {
+          "id": "app/bms/COCRDUP.bms::COCRDUP-LABEL42",
+          "label": "COCRDUP-LABEL42",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COCRDUP.bms"
+        },
+        {
+          "id": "app/bms/COCRDUP.bms::CURDATE",
+          "label": "CURDATE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COCRDUP.bms"
+        },
+        {
+          "id": "app/bms/COCRDUP.bms::COCRDUP-LABEL52",
+          "label": "COCRDUP-LABEL52",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COCRDUP.bms"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "label": "Community 41",
+      "size": 34,
+      "files": [
+        "app/bms/COCRDSL.bms"
+      ],
+      "languages": {
+        "bms-map": 34
+      },
+      "god_nodes": [
+        {
+          "id": "app/bms/COCRDSL.bms::COCRDSL",
+          "label": "COCRDSL",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/bms/COCRDSL.bms"
+        },
+        {
+          "id": "app/bms/COCRDSL.bms::CCRDSLA",
+          "label": "CCRDSLA",
+          "in_degree": 1,
+          "degree": 32,
+          "source_file": "app/bms/COCRDSL.bms"
+        },
+        {
+          "id": "app/bms/COCRDSL.bms::COCRDSL-LABEL29",
+          "label": "COCRDSL-LABEL29",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COCRDSL.bms"
+        },
+        {
+          "id": "app/bms/COCRDSL.bms::TRNNAME",
+          "label": "TRNNAME",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COCRDSL.bms"
+        },
+        {
+          "id": "app/bms/COCRDSL.bms::TITLE01",
+          "label": "TITLE01",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COCRDSL.bms"
+        },
+        {
+          "id": "app/bms/COCRDSL.bms::COCRDSL-LABEL42",
+          "label": "COCRDSL-LABEL42",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COCRDSL.bms"
+        },
+        {
+          "id": "app/bms/COCRDSL.bms::CURDATE",
+          "label": "CURDATE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COCRDSL.bms"
+        },
+        {
+          "id": "app/bms/COCRDSL.bms::COCRDSL-LABEL52",
+          "label": "COCRDSL-LABEL52",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/bms/COCRDSL.bms"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "label": "Community 53",
+      "size": 33,
+      "files": [],
+      "languages": {},
+      "god_nodes": [
+        {
+          "id": "external::DFHAID",
+          "label": "DFHAID",
+          "in_degree": 20,
+          "degree": 20,
+          "source_file": ""
+        },
+        {
+          "id": "external::DFHBMSCA",
+          "label": "DFHBMSCA",
+          "in_degree": 20,
+          "degree": 20,
+          "source_file": ""
+        },
+        {
+          "id": "external::IEFBR14",
+          "label": "IEFBR14",
+          "in_degree": 9,
+          "degree": 9,
+          "source_file": ""
+        },
+        {
+          "id": "external::IEBGENER",
+          "label": "IEBGENER",
+          "in_degree": 8,
+          "degree": 8,
+          "source_file": ""
+        },
+        {
+          "id": "external::CEE3ABD",
+          "label": "CEE3ABD",
+          "in_degree": 8,
+          "degree": 8,
+          "source_file": ""
+        },
+        {
+          "id": "external::SDSF",
+          "label": "SDSF",
+          "in_degree": 8,
+          "degree": 8,
+          "source_file": ""
+        },
+        {
+          "id": "external::IKJEFT01",
+          "label": "IKJEFT01",
+          "in_degree": 7,
+          "degree": 7,
+          "source_file": ""
+        },
+        {
+          "id": "external::DFSRRC00",
+          "label": "DFSRRC00",
+          "in_degree": 5,
+          "degree": 5,
+          "source_file": ""
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "label": "Community 21",
+      "size": 28,
+      "files": [
+        "app/app-transaction-type-db2/bms/COTRTUP.bms"
+      ],
+      "languages": {
+        "bms-map": 28
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-transaction-type-db2/bms/COTRTUP.bms::COTRTUP",
+          "label": "COTRTUP",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/app-transaction-type-db2/bms/COTRTUP.bms"
+        },
+        {
+          "id": "app/app-transaction-type-db2/bms/COTRTUP.bms::CTRTUPA",
+          "label": "CTRTUPA",
+          "in_degree": 1,
+          "degree": 26,
+          "source_file": "app/app-transaction-type-db2/bms/COTRTUP.bms"
+        },
+        {
+          "id": "app/app-transaction-type-db2/bms/COTRTUP.bms::COTRTUP-LABEL29",
+          "label": "COTRTUP-LABEL29",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/bms/COTRTUP.bms"
+        },
+        {
+          "id": "app/app-transaction-type-db2/bms/COTRTUP.bms::TRNNAME",
+          "label": "TRNNAME",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/bms/COTRTUP.bms"
+        },
+        {
+          "id": "app/app-transaction-type-db2/bms/COTRTUP.bms::TITLE01",
+          "label": "TITLE01",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/bms/COTRTUP.bms"
+        },
+        {
+          "id": "app/app-transaction-type-db2/bms/COTRTUP.bms::COTRTUP-LABEL42",
+          "label": "COTRTUP-LABEL42",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/bms/COTRTUP.bms"
+        },
+        {
+          "id": "app/app-transaction-type-db2/bms/COTRTUP.bms::CURDATE",
+          "label": "CURDATE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/bms/COTRTUP.bms"
+        },
+        {
+          "id": "app/app-transaction-type-db2/bms/COTRTUP.bms::COTRTUP-LABEL52",
+          "label": "COTRTUP-LABEL52",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/bms/COTRTUP.bms"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "label": "Community 13",
+      "size": 27,
+      "files": [
+        "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl"
+      ],
+      "languages": {
+        "sql-ddl": 27
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl::CARD_NUM",
+          "label": "CARD_NUM",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl::AUTH_TS",
+          "label": "AUTH_TS",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl::AUTH_TYPE",
+          "label": "AUTH_TYPE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl::CARD_EXPIRY_DATE",
+          "label": "CARD_EXPIRY_DATE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl::MESSAGE_TYPE",
+          "label": "MESSAGE_TYPE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl::MESSAGE_SOURCE",
+          "label": "MESSAGE_SOURCE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl::AUTH_ID_CODE",
+          "label": "AUTH_ID_CODE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl::AUTH_RESP_CODE",
+          "label": "AUTH_RESP_CODE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "label": "Community 23",
+      "size": 17,
+      "files": [
+        "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy"
+      ],
+      "languages": {
+        "cobol-copybook": 17
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy::WS-DB2-COMMON-VARS",
+          "label": "WS-DB2-COMMON-VARS",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy"
+        },
+        {
+          "id": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy::WS-DISP-SQLCODE",
+          "label": "WS-DISP-SQLCODE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy"
+        },
+        {
+          "id": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy::WS-DUMMY-DB2-INT",
+          "label": "WS-DUMMY-DB2-INT",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy"
+        },
+        {
+          "id": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy::WS-DB2-PROCESSING-FLAG",
+          "label": "WS-DB2-PROCESSING-FLAG",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy"
+        },
+        {
+          "id": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy::WS-DB2-OK",
+          "label": "WS-DB2-OK",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy"
+        },
+        {
+          "id": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy::WS-DB2-ERROR",
+          "label": "WS-DB2-ERROR",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy"
+        },
+        {
+          "id": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy::WS-DB2-CURRENT-ACTION",
+          "label": "WS-DB2-CURRENT-ACTION",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy"
+        },
+        {
+          "id": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy::WS-DSNTIAC-FORMATTED",
+          "label": "WS-DSNTIAC-FORMATTED",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "label": "Community 16",
+      "size": 15,
+      "files": [
+        "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl"
+      ],
+      "languages": {
+        "jcl": 15
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl::AWS.M2.CARDDEMO.IMSDATA.DBPAUTP0",
+          "label": "AWS.M2.CARDDEMO.IMSDATA.DBPAUTP0",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl::DBPAUTP0",
+          "label": "DBPAUTP0",
+          "in_degree": 1,
+          "degree": 3,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl::STEPDEL",
+          "label": "STEPDEL",
+          "in_degree": 1,
+          "degree": 3,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl::UNLOAD",
+          "label": "UNLOAD",
+          "in_degree": 1,
+          "degree": 13,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl::OEMA.IMS.IMSP.SDFSRESL",
+          "label": "OEMA.IMS.IMSP.SDFSRESL",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl::AWS.M2.CARDDEMO.LOADLIB",
+          "label": "AWS.M2.CARDDEMO.LOADLIB",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl::OEM.IMS.IMSP.PSBLIB",
+          "label": "OEM.IMS.IMSP.PSBLIB",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl::OEM.IMS.IMSP.DBDLIB",
+          "label": "OEM.IMS.IMSP.DBDLIB",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "label": "Community 19",
+      "size": 14,
+      "files": [
+        "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL"
+      ],
+      "languages": {
+        "jcl": 14
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL::AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+          "label": "AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL::AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO",
+          "label": "AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL::UNLDPADB",
+          "label": "UNLDPADB",
+          "in_degree": 1,
+          "degree": 3,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL::STEP0",
+          "label": "STEP0",
+          "in_degree": 1,
+          "degree": 4,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL::STEP01",
+          "label": "STEP01",
+          "in_degree": 1,
+          "degree": 12,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL::OEMA.IMS.IMSP.SDFSRESL",
+          "label": "OEMA.IMS.IMSP.SDFSRESL",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL::OEMA.IMS.IMSP.SDFSRESL.V151",
+          "label": "OEMA.IMS.IMSP.SDFSRESL.V151",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL::AWS.M2.CARDDEMO.LOADLIB",
+          "label": "AWS.M2.CARDDEMO.LOADLIB",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "label": "Community 18",
+      "size": 13,
+      "files": [
+        "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL"
+      ],
+      "languages": {
+        "jcl": 13
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL::UNLDGSAM",
+          "label": "UNLDGSAM",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL::STEP01",
+          "label": "STEP01",
+          "in_degree": 1,
+          "degree": 12,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL::OEMA.IMS.IMSP.SDFSRESL",
+          "label": "OEMA.IMS.IMSP.SDFSRESL",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL::OEMA.IMS.IMSP.SDFSRESL.V151",
+          "label": "OEMA.IMS.IMSP.SDFSRESL.V151",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL::AWS.M2.CARDDEMO.LOADLIB",
+          "label": "AWS.M2.CARDDEMO.LOADLIB",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL::OEM.IMS.IMSP.PSBLIB",
+          "label": "OEM.IMS.IMSP.PSBLIB",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL::OEM.IMS.IMSP.DBDLIB",
+          "label": "OEM.IMS.IMSP.DBDLIB",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL::AWS.M2.CARDDEMO.PAUTDB.ROOT.GSAM",
+          "label": "AWS.M2.CARDDEMO.PAUTDB.ROOT.GSAM",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "label": "Community 32",
+      "size": 13,
+      "files": [
+        "app/app-transaction-type-db2/jcl/CREADB21.jcl"
+      ],
+      "languages": {
+        "jcl": 13
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-transaction-type-db2/jcl/CREADB21.jcl::OEMA.DB2.VERSIONA.SDSNLOAD",
+          "label": "OEMA.DB2.VERSIONA.SDSNLOAD",
+          "in_degree": 4,
+          "degree": 4,
+          "source_file": "app/app-transaction-type-db2/jcl/CREADB21.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/CREADB21.jcl::&LBNM..CNTL",
+          "label": "&LBNM..CNTL",
+          "in_degree": 4,
+          "degree": 4,
+          "source_file": "app/app-transaction-type-db2/jcl/CREADB21.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/CREADB21.jcl::OEM.DB2.&DB2S..RUNLIB.LOAD",
+          "label": "OEM.DB2.&DB2S..RUNLIB.LOAD",
+          "in_degree": 3,
+          "degree": 3,
+          "source_file": "app/app-transaction-type-db2/jcl/CREADB21.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/CREADB21.jcl::CREADB2",
+          "label": "CREADB2",
+          "in_degree": 1,
+          "degree": 6,
+          "source_file": "app/app-transaction-type-db2/jcl/CREADB21.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/CREADB21.jcl::OEM.DB2.&DB2S..SDSNLOAD",
+          "label": "OEM.DB2.&DB2S..SDSNLOAD",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/jcl/CREADB21.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/CREADB21.jcl::CEE.SCEERUN",
+          "label": "CEE.SCEERUN",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/jcl/CREADB21.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/CREADB21.jcl::FREEPLN",
+          "label": "FREEPLN",
+          "in_degree": 1,
+          "degree": 5,
+          "source_file": "app/app-transaction-type-db2/jcl/CREADB21.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/CREADB21.jcl::OEM.DB2.DAZ1.SDSNEXIT",
+          "label": "OEM.DB2.DAZ1.SDSNEXIT",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/jcl/CREADB21.jcl"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "label": "Community 34",
+      "size": 13,
+      "files": [
+        "app/app-transaction-type-db2/jcl/TRANEXTR.jcl"
+      ],
+      "languages": {
+        "jcl": 13
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl::&HLQ..TRANTYPE.PS",
+          "label": "&HLQ..TRANTYPE.PS",
+          "in_degree": 3,
+          "degree": 3,
+          "source_file": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl::&HLQ..TRANCATG.PS",
+          "label": "&HLQ..TRANCATG.PS",
+          "in_degree": 3,
+          "degree": 3,
+          "source_file": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl::OEM.DB2.DAZ1.RUNLIB.LOAD",
+          "label": "OEM.DB2.DAZ1.RUNLIB.LOAD",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl::OEMA.DB2.VERSIONA.SDSNLOAD",
+          "label": "OEMA.DB2.VERSIONA.SDSNLOAD",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl::TRANEXTR",
+          "label": "TRANEXTR",
+          "in_degree": 1,
+          "degree": 6,
+          "source_file": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl::STEP10",
+          "label": "STEP10",
+          "in_degree": 1,
+          "degree": 4,
+          "source_file": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl::&HLQ..TRANTYPE.BKUP",
+          "label": "&HLQ..TRANTYPE.BKUP",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl::STEP20",
+          "label": "STEP20",
+          "in_degree": 1,
+          "degree": 4,
+          "source_file": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "label": "Community 17",
+      "size": 11,
+      "files": [
+        "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL"
+      ],
+      "languages": {
+        "jcl": 11
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL::LOADPADB",
+          "label": "LOADPADB",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL::STEP01",
+          "label": "STEP01",
+          "in_degree": 1,
+          "degree": 10,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL::OEMA.IMS.IMSP.SDFSRESL",
+          "label": "OEMA.IMS.IMSP.SDFSRESL",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL::OEMA.IMS.IMSP.SDFSRESL.V151",
+          "label": "OEMA.IMS.IMSP.SDFSRESL.V151",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL::AWS.M2.CARDDEMO.LOADLIB",
+          "label": "AWS.M2.CARDDEMO.LOADLIB",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL::OEM.IMS.IMSP.PSBLIB",
+          "label": "OEM.IMS.IMSP.PSBLIB",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL::OEM.IMS.IMSP.DBDLIB",
+          "label": "OEM.IMS.IMSP.DBDLIB",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL::AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+          "label": "AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "label": "Community 27",
+      "size": 11,
+      "files": [
+        "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl"
+      ],
+      "languages": {
+        "db2-dclgen": 11
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl::TRANSACTION_TYPE_CATEGORY",
+          "label": "TRANSACTION_TYPE_CATEGORY",
+          "in_degree": 1,
+          "degree": 4,
+          "source_file": "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl::TRC_TYPE_CODE",
+          "label": "TRC_TYPE_CODE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl::TRC_TYPE_CATEGORY",
+          "label": "TRC_TYPE_CATEGORY",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl::TRC_CAT_DATA",
+          "label": "TRC_CAT_DATA",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl::DCLTRANSACTION-TYPE-CATEGORY",
+          "label": "DCLTRANSACTION-TYPE-CATEGORY",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl::DCL-TRC-TYPE-CODE",
+          "label": "DCL-TRC-TYPE-CODE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl::DCL-TRC-TYPE-CATEGORY",
+          "label": "DCL-TRC-TYPE-CATEGORY",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl::DCL-TRC-CAT-DATA",
+          "label": "DCL-TRC-CAT-DATA",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "label": "Community 12",
+      "size": 10,
+      "files": [
+        "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd"
+      ],
+      "languages": {
+        "cics-csd": 10
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd::COPAUA0C",
+          "label": "COPAUA0C",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd::COPAUS0C",
+          "label": "COPAUS0C",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd::COPAUS1C",
+          "label": "COPAUS1C",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd::COPAU00",
+          "label": "COPAU00",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd::COPAU01",
+          "label": "COPAU01",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd::COPAUS2C",
+          "label": "COPAUS2C",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd::CPVD",
+          "label": "CPVD",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd::CPVS",
+          "label": "CPVS",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "label": "Community 47",
+      "size": 10,
+      "files": [
+        "app/jcl/CBIMPORT.jcl"
+      ],
+      "languages": {
+        "jcl": 10
+      },
+      "god_nodes": [
+        {
+          "id": "app/jcl/CBIMPORT.jcl::CBIMPORT",
+          "label": "CBIMPORT",
+          "in_degree": 2,
+          "degree": 3,
+          "source_file": "app/jcl/CBIMPORT.jcl"
+        },
+        {
+          "id": "app/jcl/CBIMPORT.jcl::STEP01",
+          "label": "STEP01",
+          "in_degree": 1,
+          "degree": 9,
+          "source_file": "app/jcl/CBIMPORT.jcl"
+        },
+        {
+          "id": "app/jcl/CBIMPORT.jcl::AWS.M2.CARDDEMO.LOADLIB",
+          "label": "AWS.M2.CARDDEMO.LOADLIB",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/jcl/CBIMPORT.jcl"
+        },
+        {
+          "id": "app/jcl/CBIMPORT.jcl::AWS.M2.CARDDEMO.EXPORT.DATA",
+          "label": "AWS.M2.CARDDEMO.EXPORT.DATA",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/jcl/CBIMPORT.jcl"
+        },
+        {
+          "id": "app/jcl/CBIMPORT.jcl::AWS.M2.CARDDEMO.CUSTDATA.IMPORT",
+          "label": "AWS.M2.CARDDEMO.CUSTDATA.IMPORT",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/jcl/CBIMPORT.jcl"
+        },
+        {
+          "id": "app/jcl/CBIMPORT.jcl::AWS.M2.CARDDEMO.ACCTDATA.IMPORT",
+          "label": "AWS.M2.CARDDEMO.ACCTDATA.IMPORT",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/jcl/CBIMPORT.jcl"
+        },
+        {
+          "id": "app/jcl/CBIMPORT.jcl::AWS.M2.CARDDEMO.CARDXREF.IMPORT",
+          "label": "AWS.M2.CARDDEMO.CARDXREF.IMPORT",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/jcl/CBIMPORT.jcl"
+        },
+        {
+          "id": "app/jcl/CBIMPORT.jcl::AWS.M2.CARDDEMO.TRANSACT.IMPORT",
+          "label": "AWS.M2.CARDDEMO.TRANSACT.IMPORT",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/jcl/CBIMPORT.jcl"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "label": "Community 15",
+      "size": 8,
+      "files": [
+        "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl"
+      ],
+      "languages": {
+        "jcl": 8
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl::CBPAUP0J",
+          "label": "CBPAUP0J",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl::STEP01",
+          "label": "STEP01",
+          "in_degree": 1,
+          "degree": 7,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl::IMS.SDFSRESL",
+          "label": "IMS.SDFSRESL",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl::XXXXXXXX.PROD.LOADLIB",
+          "label": "XXXXXXXX.PROD.LOADLIB",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl::IMS.PROCLIB",
+          "label": "IMS.PROCLIB",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl::IMS.PSBLIB",
+          "label": "IMS.PSBLIB",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl"
+        },
+        {
+          "id": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl::IMS.DBDLIB",
+          "label": "IMS.DBDLIB",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "label": "Community 33",
+      "size": 8,
+      "files": [
+        "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl"
+      ],
+      "languages": {
+        "jcl": 8
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl::MNTTRDB2",
+          "label": "MNTTRDB2",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl::STEP1",
+          "label": "STEP1",
+          "in_degree": 1,
+          "degree": 7,
+          "source_file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl::OEM.DB2.DAZ1.SDSNEXIT",
+          "label": "OEM.DB2.DAZ1.SDSNEXIT",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl::OEMA.DB2.VERSIONA.SDSNLOAD",
+          "label": "OEMA.DB2.VERSIONA.SDSNLOAD",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl::AWS.M2.CARDDEMO.LOADLIB",
+          "label": "AWS.M2.CARDDEMO.LOADLIB",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl::AWS.M2.CARDDEMO.DBRMLIB",
+          "label": "AWS.M2.CARDDEMO.DBRMLIB",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl::INPFILE",
+          "label": "INPFILE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "label": "Community 11",
+      "size": 8,
+      "files": [
+        "app/cbl/COBSWAIT.cbl",
+        "app/jcl/WAITSTEP.jcl"
+      ],
+      "languages": {
+        "cobol": 4,
+        "jcl": 4
+      },
+      "god_nodes": [
+        {
+          "id": "app/cbl/COBSWAIT.cbl::COBSWAIT",
+          "label": "COBSWAIT",
+          "in_degree": 2,
+          "degree": 5,
+          "source_file": "app/cbl/COBSWAIT.cbl"
+        },
+        {
+          "id": "app/cbl/COBSWAIT.cbl::MVSWAIT-TIME",
+          "label": "MVSWAIT-TIME",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cbl/COBSWAIT.cbl"
+        },
+        {
+          "id": "app/cbl/COBSWAIT.cbl::PARM-VALUE",
+          "label": "PARM-VALUE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cbl/COBSWAIT.cbl"
+        },
+        {
+          "id": "app/jcl/WAITSTEP.jcl::WAITSTEP",
+          "label": "WAITSTEP",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/jcl/WAITSTEP.jcl"
+        },
+        {
+          "id": "app/jcl/WAITSTEP.jcl::WAIT",
+          "label": "WAIT",
+          "in_degree": 1,
+          "degree": 3,
+          "source_file": "app/jcl/WAITSTEP.jcl"
+        },
+        {
+          "id": "app/jcl/WAITSTEP.jcl::AWS.M2.CARDDEMO.LOADLIB",
+          "label": "AWS.M2.CARDDEMO.LOADLIB",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/jcl/WAITSTEP.jcl"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "label": "Community 45",
+      "size": 8,
+      "files": [
+        "app/cpy/UNUSED1Y.cpy"
+      ],
+      "languages": {
+        "cobol-copybook": 8
+      },
+      "god_nodes": [
+        {
+          "id": "app/cpy/UNUSED1Y.cpy::UNUSED-DATA",
+          "label": "UNUSED-DATA",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cpy/UNUSED1Y.cpy"
+        },
+        {
+          "id": "app/cpy/UNUSED1Y.cpy::UNUSED-ID",
+          "label": "UNUSED-ID",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cpy/UNUSED1Y.cpy"
+        },
+        {
+          "id": "app/cpy/UNUSED1Y.cpy::UNUSED-FNAME",
+          "label": "UNUSED-FNAME",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cpy/UNUSED1Y.cpy"
+        },
+        {
+          "id": "app/cpy/UNUSED1Y.cpy::UNUSED-LNAME",
+          "label": "UNUSED-LNAME",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cpy/UNUSED1Y.cpy"
+        },
+        {
+          "id": "app/cpy/UNUSED1Y.cpy::UNUSED-PWD",
+          "label": "UNUSED-PWD",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cpy/UNUSED1Y.cpy"
+        },
+        {
+          "id": "app/cpy/UNUSED1Y.cpy::UNUSED-TYPE",
+          "label": "UNUSED-TYPE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cpy/UNUSED1Y.cpy"
+        },
+        {
+          "id": "app/cpy/UNUSED1Y.cpy::UNUSED-FILLER",
+          "label": "UNUSED-FILLER",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cpy/UNUSED1Y.cpy"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "label": "Community 25",
+      "size": 7,
+      "files": [
+        "app/app-transaction-type-db2/csd/CRDDEMOD.csd"
+      ],
+      "languages": {
+        "cics-csd": 7
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-transaction-type-db2/csd/CRDDEMOD.csd::COTRTLIC",
+          "label": "COTRTLIC",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-transaction-type-db2/csd/CRDDEMOD.csd"
+        },
+        {
+          "id": "app/app-transaction-type-db2/csd/CRDDEMOD.csd::COTRTUPC",
+          "label": "COTRTUPC",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-transaction-type-db2/csd/CRDDEMOD.csd"
+        },
+        {
+          "id": "app/app-transaction-type-db2/csd/CRDDEMOD.csd::COTRTLI",
+          "label": "COTRTLI",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/csd/CRDDEMOD.csd"
+        },
+        {
+          "id": "app/app-transaction-type-db2/csd/CRDDEMOD.csd::COTRTUP",
+          "label": "COTRTUP",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/csd/CRDDEMOD.csd"
+        },
+        {
+          "id": "app/app-transaction-type-db2/csd/CRDDEMOD.csd::CTLI",
+          "label": "CTLI",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/app-transaction-type-db2/csd/CRDDEMOD.csd"
+        },
+        {
+          "id": "app/app-transaction-type-db2/csd/CRDDEMOD.csd::CTTU",
+          "label": "CTTU",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/app-transaction-type-db2/csd/CRDDEMOD.csd"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "label": "Community 26",
+      "size": 7,
+      "files": [
+        "app/app-transaction-type-db2/ctl/DB2CREAT.ctl"
+      ],
+      "languages": {
+        "sql": 7
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-transaction-type-db2/ctl/DB2CREAT.ctl::TR_TYPE",
+          "label": "TR_TYPE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/ctl/DB2CREAT.ctl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/ctl/DB2CREAT.ctl::TR_DESCRIPTION",
+          "label": "TR_DESCRIPTION",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/ctl/DB2CREAT.ctl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/ctl/DB2CREAT.ctl::TRC_TYPE_CODE",
+          "label": "TRC_TYPE_CODE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/ctl/DB2CREAT.ctl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/ctl/DB2CREAT.ctl::TRC_TYPE_CATEGORY",
+          "label": "TRC_TYPE_CATEGORY",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/ctl/DB2CREAT.ctl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/ctl/DB2CREAT.ctl::TRC_CAT_DATA",
+          "label": "TRC_CAT_DATA",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/ctl/DB2CREAT.ctl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/ctl/DB2CREAT.ctl::FOREIGN",
+          "label": "FOREIGN",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/ctl/DB2CREAT.ctl"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "label": "Community 52",
+      "size": 6,
+      "files": [
+        "app/jcl/TXT2PDF1.JCL"
+      ],
+      "languages": {
+        "jcl": 6
+      },
+      "god_nodes": [
+        {
+          "id": "app/jcl/TXT2PDF1.JCL::TXT2PDF1",
+          "label": "TXT2PDF1",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/jcl/TXT2PDF1.JCL"
+        },
+        {
+          "id": "app/jcl/TXT2PDF1.JCL::TXT2PDF",
+          "label": "TXT2PDF",
+          "in_degree": 1,
+          "degree": 5,
+          "source_file": "app/jcl/TXT2PDF1.JCL"
+        },
+        {
+          "id": "app/jcl/TXT2PDF1.JCL::AWS.M2.LBD.TXT2PDF.LOAD",
+          "label": "AWS.M2.LBD.TXT2PDF.LOAD",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/jcl/TXT2PDF1.JCL"
+        },
+        {
+          "id": "app/jcl/TXT2PDF1.JCL::AWS.M2.LBD.TXT2PDF.EXEC",
+          "label": "AWS.M2.LBD.TXT2PDF.EXEC",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/jcl/TXT2PDF1.JCL"
+        },
+        {
+          "id": "app/jcl/TXT2PDF1.JCL::AWS.M2.CARDDEMO.STATEMNT.PS",
+          "label": "AWS.M2.CARDDEMO.STATEMNT.PS",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/jcl/TXT2PDF1.JCL"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "label": "Community 37",
+      "size": 5,
+      "files": [
+        "app/app-vsam-mq/csd/CRDDEMOM.csd"
+      ],
+      "languages": {
+        "cics-csd": 5
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-vsam-mq/csd/CRDDEMOM.csd::COACCT01",
+          "label": "COACCT01",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-vsam-mq/csd/CRDDEMOM.csd"
+        },
+        {
+          "id": "app/app-vsam-mq/csd/CRDDEMOM.csd::CODATE01",
+          "label": "CODATE01",
+          "in_degree": 2,
+          "degree": 2,
+          "source_file": "app/app-vsam-mq/csd/CRDDEMOM.csd"
+        },
+        {
+          "id": "app/app-vsam-mq/csd/CRDDEMOM.csd::CDRA",
+          "label": "CDRA",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/app-vsam-mq/csd/CRDDEMOM.csd"
+        },
+        {
+          "id": "app/app-vsam-mq/csd/CRDDEMOM.csd::CDRD",
+          "label": "CDRD",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/app-vsam-mq/csd/CRDDEMOM.csd"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "label": "Community 46",
+      "size": 5,
+      "files": [
+        "app/jcl/CBADMCDJ.jcl"
+      ],
+      "languages": {
+        "jcl": 5
+      },
+      "god_nodes": [
+        {
+          "id": "app/jcl/CBADMCDJ.jcl::CBADMCDJ",
+          "label": "CBADMCDJ",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/jcl/CBADMCDJ.jcl"
+        },
+        {
+          "id": "app/jcl/CBADMCDJ.jcl::STEP1",
+          "label": "STEP1",
+          "in_degree": 1,
+          "degree": 4,
+          "source_file": "app/jcl/CBADMCDJ.jcl"
+        },
+        {
+          "id": "app/jcl/CBADMCDJ.jcl::OEM.CICSTS.V05R06M0.CICS.SDFHLOAD",
+          "label": "OEM.CICSTS.V05R06M0.CICS.SDFHLOAD",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/jcl/CBADMCDJ.jcl"
+        },
+        {
+          "id": "app/jcl/CBADMCDJ.jcl::OEM.CICSTS.DFHCSD",
+          "label": "OEM.CICSTS.DFHCSD",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/jcl/CBADMCDJ.jcl"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "label": "Community 50",
+      "size": 5,
+      "files": [
+        "app/jcl/INTRDRJ2.JCL"
+      ],
+      "languages": {
+        "jcl": 5
+      },
+      "god_nodes": [
+        {
+          "id": "app/jcl/INTRDRJ2.JCL::IDCAMS",
+          "label": "IDCAMS",
+          "in_degree": 2,
+          "degree": 5,
+          "source_file": "app/jcl/INTRDRJ2.JCL"
+        },
+        {
+          "id": "app/jcl/INTRDRJ2.JCL::INTRDRJ2",
+          "label": "INTRDRJ2",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/jcl/INTRDRJ2.JCL"
+        },
+        {
+          "id": "app/jcl/INTRDRJ2.JCL::AWS.M2.CARDEMO.FTP.TEST.BKUP",
+          "label": "AWS.M2.CARDEMO.FTP.TEST.BKUP",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/jcl/INTRDRJ2.JCL"
+        },
+        {
+          "id": "app/jcl/INTRDRJ2.JCL::AWS.M2.CARDEMO.FTP.TEST.BKUP.INTRDR",
+          "label": "AWS.M2.CARDEMO.FTP.TEST.BKUP.INTRDR",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/jcl/INTRDRJ2.JCL"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "label": "Community 28",
+      "size": 4,
+      "files": [
+        "app/app-transaction-type-db2/ddl/TRNTYCAT.ddl"
+      ],
+      "languages": {
+        "sql-ddl": 4
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-transaction-type-db2/ddl/TRNTYCAT.ddl::TRC_TYPE_CODE",
+          "label": "TRC_TYPE_CODE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/ddl/TRNTYCAT.ddl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/ddl/TRNTYCAT.ddl::TRC_TYPE_CATEGORY",
+          "label": "TRC_TYPE_CATEGORY",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/ddl/TRNTYCAT.ddl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/ddl/TRNTYCAT.ddl::TRC_CAT_DATA",
+          "label": "TRC_CAT_DATA",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/ddl/TRNTYCAT.ddl"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "label": "Community 29",
+      "size": 3,
+      "files": [
+        "app/app-transaction-type-db2/ddl/TRNTYPE.ddl"
+      ],
+      "languages": {
+        "sql-ddl": 3
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-transaction-type-db2/ddl/TRNTYPE.ddl::TR_TYPE",
+          "label": "TR_TYPE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/ddl/TRNTYPE.ddl"
+        },
+        {
+          "id": "app/app-transaction-type-db2/ddl/TRNTYPE.ddl::TR_DESCRIPTION",
+          "label": "TR_DESCRIPTION",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/ddl/TRNTYPE.ddl"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "label": "Community 44",
+      "size": 3,
+      "files": [
+        "app/cpy/CSUTLDPY.cpy"
+      ],
+      "languages": {
+        "cobol-copybook": 3
+      },
+      "god_nodes": [
+        {
+          "id": "app/cpy/CSUTLDPY.cpy::TRIM",
+          "label": "TRIM",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cpy/CSUTLDPY.cpy"
+        },
+        {
+          "id": "app/cpy/CSUTLDPY.cpy::INTEGER-OF-DATE",
+          "label": "INTEGER-OF-DATE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/cpy/CSUTLDPY.cpy"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "label": "Community 48",
+      "size": 3,
+      "files": [
+        "app/jcl/CLOSEFIL.jcl"
+      ],
+      "languages": {
+        "jcl": 3
+      },
+      "god_nodes": [
+        {
+          "id": "app/jcl/CLOSEFIL.jcl::CLOSEFIL",
+          "label": "CLOSEFIL",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/jcl/CLOSEFIL.jcl"
+        },
+        {
+          "id": "app/jcl/CLOSEFIL.jcl::CLCIFIL",
+          "label": "CLCIFIL",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/jcl/CLOSEFIL.jcl"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "label": "Community 49",
+      "size": 3,
+      "files": [
+        "app/jcl/FTPJCL.JCL"
+      ],
+      "languages": {
+        "jcl": 3
+      },
+      "god_nodes": [
+        {
+          "id": "app/jcl/FTPJCL.JCL::FTPJCLS",
+          "label": "FTPJCLS",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/jcl/FTPJCL.JCL"
+        },
+        {
+          "id": "app/jcl/FTPJCL.JCL::STEP1",
+          "label": "STEP1",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/jcl/FTPJCL.JCL"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "label": "Community 51",
+      "size": 3,
+      "files": [
+        "app/jcl/OPENFIL.jcl"
+      ],
+      "languages": {
+        "jcl": 3
+      },
+      "god_nodes": [
+        {
+          "id": "app/jcl/OPENFIL.jcl::OPENFIL",
+          "label": "OPENFIL",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/jcl/OPENFIL.jcl"
+        },
+        {
+          "id": "app/jcl/OPENFIL.jcl::OPCIFIL",
+          "label": "OPCIFIL",
+          "in_degree": 1,
+          "degree": 2,
+          "source_file": "app/jcl/OPENFIL.jcl"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "label": "Community 14",
+      "size": 2,
+      "files": [
+        "app/app-authorization-ims-db2-mq/ddl/XAUTHFRD.ddl"
+      ],
+      "languages": {
+        "sql-ddl": 2
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-authorization-ims-db2-mq/ddl/XAUTHFRD.ddl::UNIQUE",
+          "label": "UNIQUE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-authorization-ims-db2-mq/ddl/XAUTHFRD.ddl"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "label": "Community 22",
+      "size": 2,
+      "files": [
+        "app/app-transaction-type-db2/cpy/CSDB2RPY.cpy"
+      ],
+      "languages": {
+        "cobol-copybook": 2
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-transaction-type-db2/cpy/CSDB2RPY.cpy::98-PRIMING-QUERY",
+          "label": "98-PRIMING-QUERY",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/cpy/CSDB2RPY.cpy"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "label": "Community 30",
+      "size": 2,
+      "files": [
+        "app/app-transaction-type-db2/ddl/XTRNTYCAT.ddl"
+      ],
+      "languages": {
+        "sql-ddl": 2
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-transaction-type-db2/ddl/XTRNTYCAT.ddl::UNIQUE",
+          "label": "UNIQUE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/ddl/XTRNTYCAT.ddl"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "label": "Community 31",
+      "size": 2,
+      "files": [
+        "app/app-transaction-type-db2/ddl/XTRNTYPE.ddl"
+      ],
+      "languages": {
+        "sql-ddl": 2
+      },
+      "god_nodes": [
+        {
+          "id": "app/app-transaction-type-db2/ddl/XTRNTYPE.ddl::UNIQUE",
+          "label": "UNIQUE",
+          "in_degree": 1,
+          "degree": 1,
+          "source_file": "app/app-transaction-type-db2/ddl/XTRNTYPE.ddl"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+.DS_Store
+__pycache__/
+*.pyc
+# motifs d'infrastructure privee lus par tools/check_publishable.py — jamais publies
+tools/.private-patterns

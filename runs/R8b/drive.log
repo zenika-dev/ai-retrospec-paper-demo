@@ -1,0 +1,106 @@
+[22:12:32] === R8bis demarre — mistral/mistral-large-2512 (libelle lu dans opencode.json, pas ecrit a la main) ===
+[22:12:32] RUN  excavate interest-calculation
+[0m
+> build · mistral-large-2512
+[0m
+[0m→ [0mRead retrospec/ledger/packets.json
+[0m✗ [0mRead retrospec/ledger/decomposition.md failed[90m [limit=100][0m
+[91m[1mError: [0mFile not found: <atelier>/stripped-carddemo-rs0.7-mistrallarge3-bis/retrospec/ledger/decomposition.md
+[0m→ [0mRead .specify/extensions/retrospec/references/excavation-protocol.md
+[0m→ [0mRead .specify/extensions/retrospec/references/confidence.md
+[0m• [0mexcavate interest-calculation.p1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate interest-calculation.p1[90m Retrospec-Excavator Agent[0m
+[0m
+[0m$ [0m.specify/extensions/retrospec/scripts/bash/lint.sh gate excavate
+--- gate excavate: anchors
+lint anchors: PASS (6 checked, 0 violations)
+--- gate excavate: excavation
+  scope: 3 of 15 declared unit(s) - interest-calculation, transaction-posting, authentication-and-session
+  the other unit(s) are OUT OF SCOPE by declaration, not excavated; this PASS is not full coverage
+lint excavation: PASS (3 checked, 0 violations)
+--- gate excavate: state
+lint state: PASS (3 checked, 0 violations)
+gate excavate: PASS (3 lint(s))
+[0m
+Artifacts written and gate passed. Next: `/speckit.retrospec.interpret`.
+[22:18:37] DONE excavate interest-calculation (rc=0, 1/5 artefacts)
+[22:18:37] WARN interest-calculation incomplet — nouvelle tentative
+[0m
+> build · mistral-large-2512
+[0m
+[0m✗ [0mRead retrospec/ledger/units/interest-calculation failed
+[91m[1mError: [0mFile not found: <atelier>/stripped-carddemo-rs0.7-mistrallarge3-bis/retrospec/ledger/units/interest-calculation/
+[0m→ [0mRead retrospec/ledger/packets.json
+[0m→ [0mRead .specify/extensions/retrospec/references/excavation-protocol.md[90m [limit=1][0m
+[0m→ [0mRead .specify/extensions/retrospec/references/confidence.md[90m [limit=1][0m
+[0m• [0mexcavate interest-calculation.p1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate interest-calculation.p1[90m Retrospec-Excavator Agent[0m
+[0m
+[0m$ [0m.specify/extensions/retrospec/scripts/bash/lint.sh gate excavate
+--- gate excavate: anchors
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-analysis.md:7: anchor file not found: CBACT04C.cbl
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-analysis.md:11: anchor file not found: CBACT04C.cbl
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-analysis.md:20: anchor file not found: CBACT04C.cbl
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-analysis.md:29: anchor file not found: CBACT04C.cbl
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-analysis.md:30: anchor file not found: CBACT04C.cbl
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-analysis.md:89: anchor file not found: DISCGRP.jcl
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-analysis.md:91: anchor file not found: DISCGRP.jcl
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-analysis.md:103: anchor file not found: INTCALC.jcl
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-entities.md:3: anchor file not found: CVTRA01Y.cpy
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-entities.md:4: anchor file not found: CVTRA02Y.cpy
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-entities.md:5: anchor file not found: CBACT04C.cbl
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-entities.md:6: anchor file not found: CBACT04C.cbl
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-flows.md:4: anchor file not found: INTCALC.jcl
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-flows.md:9: anchor file not found: CBACT04C.cbl
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-flows.md:13: anchor file not found: CBACT04C.cbl
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-flows.md:18: anchor file not found: CBACT04C.cbl
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-flows.md:21: anchor file not found: CBACT04C.cbl
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-flows.md:24: anchor file not found: CBACT04C.cbl
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-questions.md:3: anchor file not found: CBACT04C.cbl
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-questions.md:4: anchor file not found: CBACT04C.cbl
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-questions.md:5: anchor file not found: INTCALC.jcl
+  FAIL retrospec/units/interest-calculation/fragments/interest-calculation.p1-questions.md:6: anchor file not found: CVTRA02Y.cpy
+lint anchors: FAIL (28 checked, 22 violations)
+--- gate excavate: excavation
+  scope: 3 of 15 declared unit(s) - interest-calculation, transaction-posting, authentication-and-session
+  the other unit(s) are OUT OF SCOPE by declaration, not excavated; this PASS is not full coverage
+lint excavation: PASS (3 checked, 0 violations)
+--- gate excavate: state
+lint state: PASS (3 checked, 0 violations)
+gate excavate: FAIL (anchors) - the phase is NOT complete; fix the violations above and re-run the checkpoint
+[0m
+[0m• [0mfix interest-calculation.p1 anchors[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mfix interest-calculation.p1 anchors[90m Retrospec-Excavator Agent[0m
+[0m
+[0m$ [0m.specify/extensions/retrospec/scripts/bash/checkpoint.sh excavate "interest-calculation"
+--- gate excavate: anchors
+lint anchors: PASS (43 checked, 0 violations)
+--- gate excavate: excavation
+  scope: 3 of 15 declared unit(s) - interest-calculation, transaction-posting, authentication-and-session
+  the other unit(s) are OUT OF SCOPE by declaration, not excavated; this PASS is not full coverage
+lint excavation: PASS (3 checked, 0 violations)
+--- gate excavate: state
+lint state: PASS (3 checked, 0 violations)
+gate excavate: PASS (3 lint(s))
+checkpoint(excavate): 1f82937e
+checkpoint(excavate): completed (gate PASS)
+[0m
+[0m$ [0m.specify/extensions/retrospec/scripts/bash/lint.sh gate excavate
+--- gate excavate: anchors
+lint anchors: PASS (43 checked, 0 violations)
+--- gate excavate: excavation
+  scope: 3 of 15 declared unit(s) - interest-calculation, transaction-posting, authentication-and-session
+  the other unit(s) are OUT OF SCOPE by declaration, not excavated; this PASS is not full coverage
+lint excavation: PASS (3 checked, 0 violations)
+--- gate excavate: state
+lint state: PASS (3 checked, 0 violations)
+gate excavate: PASS (3 lint(s))
+[0m
+/speckit.retrospec.interpret
+[22:22:14] DONE excavate interest-calculation (2e passe, 1/5 artefacts)
+[22:22:14] CONF manque data-dictionary.md
+[22:22:14] CONF manque entities.md
+[22:22:14] CONF manque flows.md
+[22:22:14] CONF manque questions.md
+[22:22:14] CONF phases inattendues : excavate,init,survey
+[22:22:14] STOP — contrat de sortie non respecte apres la 1re unite. Run interrompu.

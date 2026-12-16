@@ -1,0 +1,23 @@
+run  modele              hebergement     fenetre  courts   longs  n longs   tok/s  appels
+--------------------------------------------------------------------------------------------
+R6b  qwen3.8-27B         on-prem GB10      27h54    9h19   18h35       85    11.9     730
+R7   GLM 5.2             heberge UE         0h38    0h38    0h00        0   102.8     397
+R7b  GLM 5.2             heberge UE         0h42    0h42    0h00        0    91.0     461
+R8   mistral-large-2512  heberge UE         2h52    2h18    0h34        1    58.0    1672
+R9   GLM 5.3             heberge UE         1h07    0h56    0h10        2   451.5     943
+R9b  GLM 5.3             heberge UE         1h23    1h23    0h00        0   421.1     988
+
+run  modele              hebergement     fenetre  courts   longs  n longs  tok/s*  appels
+--------------------------------------------------------------------------------------------
+R6   qwen3.8-27B         on-prem GB10      33h01    6h25   26h35       61    40.2     466
+
+  * LANCES A LA MAIN : la fenetre inclut des heures d'indisponibilite de
+  l'operateur et ne mesure rien. Le debit est donc rapporte ici sur les
+  seuls intervalles courts -- grandeur differente de celle du tableau
+  ci-dessus, a ne pas comparer ligne a ligne.
+
+  debit = tokens de sortie / fenetre entiere (seul denominateur comparable).
+  Un intervalle long peut etre UNE inference lente, pas une attente :
+  le seuil de 5 min n'a pas le meme sens en local et en heberge.
+  Runs lances A LA MAIN volontairement exclus : leur delai calendaire
+  n'est pas une duree de traitement.

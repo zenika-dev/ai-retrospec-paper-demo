@@ -1,0 +1,27 @@
+[22:27:13] === R8ter demarre — mistral-compat/mistral-large-2512 (libelle lu dans opencode.json, pas ecrit a la main) ===
+[22:27:13] RUN  excavate interest-calculation
+[0m
+> build · mistral-large-2512
+[0m
+[0m→ [0mRead retrospec/ledger/packets.json
+[0m• [0mexcavate interest-calculation.p1[90m Retrospec-Excavator Agent[0m
+[0m→ [0mRead retrospec/ledger/units.json
+[0m→ [0mRead .specify/extensions/retrospec/references/excavation-protocol.md
+[0m→ [0mRead .specify/extensions/retrospec/references/confidence.md
+[0m✓ [0mexcavate interest-calculation.p1[90m Retrospec-Excavator Agent[0m
+[0m
+[0m$ [0m.specify/extensions/retrospec/scripts/bash/lint.sh gate excavate
+--- gate excavate: anchors
+lint anchors: PASS (145 checked, 0 violations)
+--- gate excavate: excavation
+  scope: 3 of 15 declared unit(s) - interest-calculation, transaction-posting, authentication-and-session
+  the other unit(s) are OUT OF SCOPE by declaration, not excavated; this PASS is not full coverage
+lint excavation: PASS (3 checked, 0 violations)
+--- gate excavate: state
+lint state: PASS (3 checked, 0 violations)
+gate excavate: PASS (3 lint(s))
+[0m
+/speckit.retrospec.interpret
+[22:34:26] DONE excavate interest-calculation (rc=0, 5/5 artefacts)
+[22:34:26] CONF phases inattendues : excavate,init,survey
+[22:34:26] STOP — contrat de sortie non respecte apres la 1re unite. Run interrompu.

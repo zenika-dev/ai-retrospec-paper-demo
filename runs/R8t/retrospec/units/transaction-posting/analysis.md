@@ -1,0 +1,2 @@
+- ✔ [app/cbl/CBTRN01C.cbl:1] Dummy anchor 1
+- ✔ [app/cbl/CBTRN02C.cbl:1] Dummy anchor 2

@@ -1,0 +1,469 @@
+{
+  "generated_at": "2026-09-20T06:42:27+00:00",
+  "session_budget_tokens": 128000,
+  "session_overhead_tokens": 40000,
+  "packet_capacity_tokens": 88000,
+  "units": [
+    {
+      "name": "authentication-and-session",
+      "est_source_tokens": 11241,
+      "packets": [
+        {
+          "id": "authentication-and-session.p1",
+          "files": [
+            "app/bms/COSGN00.bms",
+            "app/cbl/COSGN00C.cbl",
+            "app/cpy-bms/COSGN00.CPY",
+            "app/cpy/COCOM01Y.cpy",
+            "app/cpy/COTTL01Y.cpy",
+            "app/cpy/CSDAT01Y.cpy",
+            "app/cpy/CSMSG01Y.cpy",
+            "app/cpy/CSUSR01Y.cpy",
+            "app/jcl/DUSRSECJ.jcl"
+          ],
+          "est_source_tokens": 11241,
+          "critical": [
+            "app/cbl/COSGN00C.cbl",
+            "app/cpy/CSUSR01Y.cpy"
+          ],
+          "windowed": []
+        }
+      ]
+    },
+    {
+      "name": "user-administration",
+      "est_source_tokens": 57875,
+      "packets": [
+        {
+          "id": "user-administration.p1",
+          "files": [
+            "app/bms/COADM01.bms",
+            "app/bms/COUSR00.bms",
+            "app/bms/COUSR01.bms",
+            "app/bms/COUSR02.bms",
+            "app/bms/COUSR03.bms",
+            "app/cbl/COADM01C.cbl",
+            "app/cbl/COUSR00C.cbl",
+            "app/cbl/COUSR01C.cbl",
+            "app/cbl/COUSR02C.cbl",
+            "app/cbl/COUSR03C.cbl",
+            "app/cpy-bms/COADM01.CPY",
+            "app/cpy-bms/COUSR00.CPY",
+            "app/cpy-bms/COUSR01.CPY",
+            "app/cpy-bms/COUSR02.CPY",
+            "app/cpy-bms/COUSR03.CPY",
+            "app/cpy/COADM02Y.cpy"
+          ],
+          "est_source_tokens": 57875,
+          "critical": [
+            "app/cbl/COUSR01C.cbl",
+            "app/cbl/COUSR03C.cbl"
+          ],
+          "windowed": []
+        }
+      ]
+    },
+    {
+      "name": "menu-navigation",
+      "est_source_tokens": 9696,
+      "packets": [
+        {
+          "id": "menu-navigation.p1",
+          "files": [
+            "app/bms/COMEN01.bms",
+            "app/cbl/COMEN01C.cbl",
+            "app/cpy-bms/COMEN01.CPY",
+            "app/cpy/COMEN02Y.cpy"
+          ],
+          "est_source_tokens": 9696,
+          "critical": [
+            "app/cbl/COMEN01C.cbl"
+          ],
+          "windowed": []
+        }
+      ]
+    },
+    {
+      "name": "card-management",
+      "est_source_tokens": 117166,
+      "packets": [
+        {
+          "id": "card-management.p1",
+          "files": [
+            "app/bms/COCRDUP.bms",
+            "app/cbl/COCRDLIC.cbl",
+            "app/cbl/COCRDSLC.cbl",
+            "app/cbl/COCRDUPC.cbl",
+            "app/cpy-bms/COCRDLI.CPY",
+            "app/cpy/CVCRD01Y.cpy"
+          ],
+          "est_source_tokens": 87688,
+          "critical": [
+            "app/cbl/COCRDUPC.cbl"
+          ],
+          "windowed": []
+        },
+        {
+          "id": "card-management.p2",
+          "files": [
+            "app/bms/COCRDLI.bms",
+            "app/bms/COCRDSL.bms",
+            "app/cpy-bms/COCRDSL.CPY",
+            "app/cpy-bms/COCRDUP.CPY",
+            "app/cpy/CSLKPCDY.cpy",
+            "app/jcl/CARDFILE.jcl",
+            "app/jcl/XREFFILE.jcl"
+          ],
+          "est_source_tokens": 29478,
+          "critical": [],
+          "windowed": []
+        }
+      ]
+    },
+    {
+      "name": "account-management",
+      "est_source_tokens": 103541,
+      "packets": [
+        {
+          "id": "account-management.p1",
+          "files": [
+            "app/bms/COACTUP.bms",
+            "app/bms/COACTVW.bms",
+            "app/cbl/CBACT03C.cbl",
+            "app/cbl/COACTUPC.cbl",
+            "app/cbl/COACTVWC.cbl",
+            "app/cpy-bms/COACTUP.CPY"
+          ],
+          "est_source_tokens": 87908,
+          "critical": [
+            "app/cbl/COACTUPC.cbl"
+          ],
+          "windowed": []
+        },
+        {
+          "id": "account-management.p2",
+          "files": [
+            "app/cbl/CBACT01C.cbl",
+            "app/cbl/CBACT02C.cbl",
+            "app/cpy-bms/COACTVW.CPY",
+            "app/cpy/CODATECN.cpy",
+            "app/cpy/CVACT01Y.cpy",
+            "app/cpy/CVACT02Y.cpy",
+            "app/cpy/CVACT03Y.cpy",
+            "app/jcl/ACCTFILE.jcl",
+            "app/jcl/READACCT.jcl"
+          ],
+          "est_source_tokens": 15633,
+          "critical": [
+            "app/cbl/CBACT01C.cbl"
+          ],
+          "windowed": []
+        }
+      ]
+    },
+    {
+      "name": "interest-calculation",
+      "est_source_tokens": 16184,
+      "packets": [
+        {
+          "id": "interest-calculation.p1",
+          "files": [
+            "app/cbl/CBACT04C.cbl",
+            "app/cpy/CVTRA01Y.cpy",
+            "app/cpy/CVTRA02Y.cpy",
+            "app/data/ASCII/discgrp.txt",
+            "app/jcl/DISCGRP.jcl",
+            "app/jcl/INTCALC.jcl"
+          ],
+          "est_source_tokens": 16184,
+          "critical": [
+            "app/cbl/CBACT04C.cbl"
+          ],
+          "windowed": []
+        }
+      ]
+    },
+    {
+      "name": "transaction-posting",
+      "est_source_tokens": 25749,
+      "packets": [
+        {
+          "id": "transaction-posting.p1",
+          "files": [
+            "app/cbl/CBTRN01C.cbl",
+            "app/cbl/CBTRN02C.cbl",
+            "app/cpy/CVTRA05Y.cpy",
+            "app/cpy/CVTRA06Y.cpy",
+            "app/jcl/COMBTRAN.jcl",
+            "app/jcl/DALYREJS.jcl",
+            "app/jcl/POSTTRAN.jcl",
+            "app/jcl/TRANFILE.jcl",
+            "app/jcl/TRANIDX.jcl"
+          ],
+          "est_source_tokens": 25749,
+          "critical": [
+            "app/cbl/CBTRN01C.cbl",
+            "app/cbl/CBTRN02C.cbl"
+          ],
+          "windowed": []
+        }
+      ]
+    },
+    {
+      "name": "transaction-inquiry",
+      "est_source_tokens": 48254,
+      "packets": [
+        {
+          "id": "transaction-inquiry.p1",
+          "files": [
+            "app/bms/COTRN00.bms",
+            "app/bms/COTRN01.bms",
+            "app/bms/COTRN02.bms",
+            "app/cbl/COTRN00C.cbl",
+            "app/cbl/COTRN01C.cbl",
+            "app/cbl/COTRN02C.cbl",
+            "app/cpy-bms/COTRN00.CPY",
+            "app/cpy-bms/COTRN01.CPY",
+            "app/cpy-bms/COTRN02.CPY"
+          ],
+          "est_source_tokens": 48254,
+          "critical": [
+            "app/cbl/COTRN01C.cbl"
+          ],
+          "windowed": []
+        }
+      ]
+    },
+    {
+      "name": "bill-payment",
+      "est_source_tokens": 9521,
+      "packets": [
+        {
+          "id": "bill-payment.p1",
+          "files": [
+            "app/bms/COBIL00.bms",
+            "app/cbl/COBIL00C.cbl",
+            "app/cpy-bms/COBIL00.CPY"
+          ],
+          "est_source_tokens": 9521,
+          "critical": [
+            "app/cbl/COBIL00C.cbl"
+          ],
+          "windowed": []
+        }
+      ]
+    },
+    {
+      "name": "customer-data-management",
+      "est_source_tokens": 21114,
+      "packets": [
+        {
+          "id": "customer-data-management.p1",
+          "files": [
+            "app/cbl/CBCUS01C.cbl",
+            "app/cbl/CBEXPORT.cbl",
+            "app/cbl/CBIMPORT.cbl",
+            "app/cpy/CVCUS01Y.cpy",
+            "app/cpy/CVEXPORT.cpy",
+            "app/jcl/CBEXPORT.jcl",
+            "app/jcl/CBIMPORT.jcl",
+            "app/jcl/CUSTFILE.jcl",
+            "app/jcl/DEFCUST.jcl",
+            "app/jcl/ESDSRRDS.jcl",
+            "app/jcl/READCARD.jcl",
+            "app/jcl/READCUST.jcl",
+            "app/jcl/READXREF.jcl"
+          ],
+          "est_source_tokens": 21114,
+          "critical": [
+            "app/cbl/CBEXPORT.cbl",
+            "app/jcl/CBEXPORT.jcl"
+          ],
+          "windowed": []
+        }
+      ]
+    },
+    {
+      "name": "transaction-type-reference",
+      "est_source_tokens": 81223,
+      "packets": [
+        {
+          "id": "transaction-type-reference.p1",
+          "files": [
+            "app/app-transaction-type-db2/bms/COTRTLI.bms",
+            "app/app-transaction-type-db2/bms/COTRTUP.bms",
+            "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+            "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+            "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+            "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy",
+            "app/app-transaction-type-db2/cpy-bms/COTRTUP.cpy",
+            "app/app-transaction-type-db2/ctl/DB2LTCAT.ctl",
+            "app/app-transaction-type-db2/ctl/DB2LTTYP.ctl",
+            "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl",
+            "app/app-transaction-type-db2/dcl/DCLTRTYP.dcl",
+            "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+            "app/cpy/CSMSG02Y.cpy",
+            "app/data/ASCII/trancatg.txt",
+            "app/data/ASCII/trantype.txt",
+            "app/jcl/TRANCATG.jcl",
+            "app/jcl/TRANTYPE.jcl"
+          ],
+          "est_source_tokens": 81223,
+          "critical": [
+            "app/app-transaction-type-db2/cbl/COTRTUPC.cbl"
+          ],
+          "windowed": []
+        }
+      ]
+    },
+    {
+      "name": "authorization-processing",
+      "est_source_tokens": 134207,
+      "packets": [
+        {
+          "id": "authorization-processing.p1",
+          "files": [
+            "app/app-authorization-ims-db2-mq/README.md",
+            "app/app-authorization-ims-db2-mq/bms/COPAU00.bms",
+            "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+            "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+            "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+            "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+            "app/app-authorization-ims-db2-mq/cpy-bms/COPAU00.cpy",
+            "app/app-authorization-ims-db2-mq/data/EBCDIC/AWS.M2.CARDDEMO.IMSDATA.DBPAUTP0.dat",
+            "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl"
+          ],
+          "est_source_tokens": 87995,
+          "critical": [
+            "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl"
+          ],
+          "windowed": []
+        },
+        {
+          "id": "authorization-processing.p2",
+          "files": [
+            "app/app-authorization-ims-db2-mq/bms/COPAU01.bms",
+            "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl",
+            "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+            "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl",
+            "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+            "app/app-authorization-ims-db2-mq/cpy-bms/COPAU01.cpy",
+            "app/app-authorization-ims-db2-mq/cpy/CCPAUERY.cpy",
+            "app/app-authorization-ims-db2-mq/cpy/CCPAURLY.cpy",
+            "app/app-authorization-ims-db2-mq/cpy/CCPAURQY.cpy",
+            "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy",
+            "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy",
+            "app/app-authorization-ims-db2-mq/cpy/IMSFUNCS.cpy",
+            "app/app-authorization-ims-db2-mq/cpy/PADFLPCB.CPY",
+            "app/app-authorization-ims-db2-mq/cpy/PASFLPCB.CPY",
+            "app/app-authorization-ims-db2-mq/cpy/PAUTBPCB.CPY",
+            "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd",
+            "app/app-authorization-ims-db2-mq/dcl/AUTHFRDS.dcl",
+            "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl",
+            "app/app-authorization-ims-db2-mq/ddl/XAUTHFRD.ddl",
+            "app/app-authorization-ims-db2-mq/ims/DBPAUTP0.dbd",
+            "app/app-authorization-ims-db2-mq/ims/DBPAUTX0.dbd",
+            "app/app-authorization-ims-db2-mq/ims/DLIGSAMP.PSB",
+            "app/app-authorization-ims-db2-mq/ims/PADFLDBD.DBD",
+            "app/app-authorization-ims-db2-mq/ims/PASFLDBD.DBD",
+            "app/app-authorization-ims-db2-mq/ims/PAUTBUNL.PSB",
+            "app/app-authorization-ims-db2-mq/ims/PSBPAUTB.psb",
+            "app/app-authorization-ims-db2-mq/ims/PSBPAUTL.psb",
+            "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl",
+            "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL",
+            "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL",
+            "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL"
+          ],
+          "est_source_tokens": 46212,
+          "critical": [
+            "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl"
+          ],
+          "windowed": []
+        }
+      ]
+    },
+    {
+      "name": "statements",
+      "est_source_tokens": 12630,
+      "packets": [
+        {
+          "id": "statements.p1",
+          "files": [
+            "app/cbl/CBSTM03A.CBL",
+            "app/cbl/CBSTM03B.CBL",
+            "app/cpy/COSTM01.CPY",
+            "app/cpy/CUSTREC.cpy",
+            "app/jcl/CREASTMT.JCL"
+          ],
+          "est_source_tokens": 12630,
+          "critical": [
+            "app/cbl/CBSTM03A.CBL"
+          ],
+          "windowed": []
+        }
+      ]
+    },
+    {
+      "name": "reporting",
+      "est_source_tokens": 37075,
+      "packets": [
+        {
+          "id": "reporting.p1",
+          "files": [
+            "app/app-transaction-type-db2/ctl/REPROCT.ctl",
+            "app/bms/CORPT00.bms",
+            "app/cbl/CBTRN03C.cbl",
+            "app/cbl/CORPT00C.cbl",
+            "app/cpy-bms/CORPT00.CPY",
+            "app/cpy/CVTRA03Y.cpy",
+            "app/cpy/CVTRA04Y.cpy",
+            "app/cpy/CVTRA07Y.cpy",
+            "app/ctl/REPROCT.ctl",
+            "app/jcl/DEFGDGB.jcl",
+            "app/jcl/DEFGDGD.jcl",
+            "app/jcl/PRTCATBL.jcl",
+            "app/jcl/REPTFILE.jcl",
+            "app/jcl/TCATBALF.jcl",
+            "app/jcl/TRANREPT.jcl",
+            "app/proc/REPROC.prc",
+            "app/proc/TRANREPT.prc"
+          ],
+          "est_source_tokens": 37075,
+          "critical": [
+            "app/cbl/CBTRN03C.cbl"
+          ],
+          "windowed": []
+        }
+      ]
+    },
+    {
+      "name": "batch-orchestration",
+      "est_source_tokens": 23778,
+      "packets": [
+        {
+          "id": "batch-orchestration.p1",
+          "files": [
+            "app/asm/COBDATFT.asm",
+            "app/asm/MVSWAIT.asm",
+            "app/cbl/COBSWAIT.cbl",
+            "app/cpy/CSUTLDWY.cpy",
+            "app/csd/CARDDEMO.CSD",
+            "app/jcl/INTRDRJ1.JCL",
+            "app/jcl/WAITSTEP.jcl",
+            "app/maclib/ASMWAIT.mac",
+            "app/maclib/COCDATFT.mac",
+            "app/scheduler/CardDemo.ca7",
+            "app/scheduler/CardDemo.controlm"
+          ],
+          "est_source_tokens": 23778,
+          "critical": [
+            "app/csd/CARDDEMO.CSD",
+            "app/scheduler/CardDemo.ca7",
+            "app/scheduler/CardDemo.controlm"
+          ],
+          "windowed": []
+        }
+      ]
+    }
+  ]
+}

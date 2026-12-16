@@ -1,0 +1,60 @@
+{
+  "detect": {
+    "total_files": 240,
+    "by_category": {
+      "code": 204,
+      "data": 8,
+      "document": 18,
+      "image": 1,
+      "other": 9
+    }
+  },
+  "updated_at": "2026-08-08T09:23:17+00:00",
+  "code": {
+    "files": 204,
+    "nodes": 13252,
+    "edges": 14175,
+    "coverage": "partial",
+    "degraded_languages": [
+      "assembler",
+      "ims-dbd",
+      "ims-psb",
+      "xml"
+    ],
+    "ctags_available": false
+  },
+  "graph": {
+    "generated_at": "2026-08-08T09:23:17+00:00",
+    "nodes": 11275,
+    "edges": 11623,
+    "communities": 54,
+    "resolution": {
+      "direct": 13393,
+      "resolved": 279,
+      "dangling_local": 219,
+      "external": 128,
+      "resolved_by_kind": 52,
+      "resolved_same_file": 42,
+      "ambiguous": 62
+    },
+    "semantic": {
+      "docs": {
+        "nodes": 0,
+        "edges": 0,
+        "merged": 0
+      },
+      "visual": {
+        "nodes": 0,
+        "edges": 0,
+        "merged": 0
+      },
+      "code": {
+        "nodes": 0,
+        "edges": 0,
+        "merged": 0
+      }
+    },
+    "algorithm": "leiden (file projection)",
+    "modularity": 0.517
+  }
+}

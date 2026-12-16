@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "execution_mode": "subagents-rw",
+  "execution_mode_reason": "ledger/probe-result.json: probe worker wrote the token to disk (source: probe)",
+  "sections": {
+    "architecture": true,
+    "c4": true,
+    "erd": true,
+    "state_machines": true,
+    "bounded_contexts": true,
+    "verify": true,
+    "site": true,
+    "sections_source": "default",
+    "decided_at": "2026-09-18T16:34:00+00:00"
+  },
+  "phases": {
+    "init": {
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-19T20:33:48+00:00"
+      },
+      "status": "completed",
+      "completed_at": "2026-09-19T20:33:48+00:00",
+      "checkpoint": "5a5e508d7ee5df84066a6e62a3446729378e0c76"
+    },
+    "survey": {
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-19T20:33:56+00:00"
+      },
+      "status": "completed",
+      "completed_at": "2026-09-19T20:33:56+00:00",
+      "checkpoint": "69045e90bfe6155cccb9d74eac889fd9715c741a"
+    },
+    "excavate": {
+      "status": "completed",
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-19T20:34:19+00:00"
+      },
+      "completed_at": "2026-09-19T20:34:19+00:00",
+      "checkpoint": "39d653f69dd33c2f22f1a00331b890182df284f1"
+    }
+  }
+}

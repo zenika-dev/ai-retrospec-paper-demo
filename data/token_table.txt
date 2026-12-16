@@ -1,0 +1,9 @@
+ref  modele                moteur         total    sortie    p:c   msgs  sess  cout
+R6   qwen3.8-27B           opencode       23.1M      930k    25:1    466    29  local (immobilisation)
+R6b  qwen3.8-27B (rep.)    opencode       37.3M     1199k    31:1    730    51  local (immobilisation)
+R7   GLM 5.2               opencode       24.5M      236k   104:1    397    28  $9
+R7b  GLM 5.2 (rep.)        opencode       27.7M      234k   118:1    461    25  $10
+R8   mistral-large-2512    opencode       80.3M      602k   133:1   1672    93  $82
+R9   GLM 5.3               opencode       67.1M     1817k    37:1    943    47  $27
+R9b  GLM 5.3 (rep.)        opencode       69.7M     2122k    33:1    988    51  $30
+R10  Fable 5.1             claude         25.3M      987k    26:1    344    31  local (immobilisation)

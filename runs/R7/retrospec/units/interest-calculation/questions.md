@@ -1,0 +1,14 @@
+# questions.md — interest-calculation
+
+Open questions (○) that could not be resolved from the packet sources alone.
+
+- [Q] What is the full field layout of `TRAN-RECORD` (CVTRA05Y)? The program sets 14 fields but the copybook is not in this packet. (context: [app/cbl/CBACT04C.cbl:117, 476-498])
+- [Q] What is the full field layout of `ACCOUNT-RECORD` (CVACT01Y)? The program touches 5 fields but the copybook is not in this packet. (context: [app/cbl/CBACT04C.cbl:112, 202, 352-356])
+- [Q] What is the full field layout of `CARD-XREF-RECORD` (CVACT03Y)? The program uses `XREF-CARD-NUM` but the copybook is not in this packet. (context: [app/cbl/CBACT04C.cbl:102, 394, 495])
+- [Q] Does the `'ZEROAPR'` group id ever appear at runtime? It exists in the seed data [app/data/ASCII/discgrp.txt:35-51] but no code path sets `FD-DIS-ACCT-GROUP-ID` to `'ZEROAPR'`; it would only be used if an account's `ACCT-GROUP-ID` field contains `'ZEROAPR   '`. Is any account assigned to this group? (context: [app/cbl/CBACT04C.cbl:210, app/data/ASCII/discgrp.txt:35-51])
+- [Q] The `PARM-DATE` value `'2022071800'` is 10 characters — is the trailing `'00'` intentional padding, or part of a date format? The program concatenates it with `WS-TRANID-SUFFIX` to form `TRAN-ID` but does not validate its structure. (context: [app/jcl/INTCALC.jcl:22, app/cbl/CBACT04C.cbl:476-480])
+- [Q] `1050-UPDATE-ACCOUNT` unconditionally zeroes `ACCT-CURR-CYC-CREDIT` and `ACCT-CURR-CYC-DEBIT` — is this intended to reset the billing cycle, or does it destroy cycle totals accumulated by transaction-posting? (context: [app/cbl/CBACT04C.cbl:353-354])
+- [Q] The `XREFFIL1` DD in INTCALC.jcl allocates `AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH` — is this the alternate index path for `FD-XREF-ACCT-ID`, and is it required for the `READ ... KEY IS FD-XREF-ACCT-ID` in `1110-GET-XREF-DATA` to succeed? (context: [app/jcl/INTCALC.jcl:31-32, app/cbl/CBACT04C.cbl:38, 395])
+- [Q] `WS-RECORD-COUNT` is incremented per TCATBAL record [app/cbl/CBACT04C.cbl:192] but never displayed, tested, or used for any decision. Was this counter intended for a record-count display at end-of-job or an audit log that was never implemented? (context: [app/cbl/CBACT04C.cbl:192])
+- [Q] The error message in `0200-DISPCGRP-OPEN` says `'ERROR OPENING DALY REJECTS FILE'` but the file being opened is DISCGRP — is this a copy-paste bug from CBTRN02C, and should it say `'ERROR OPENING DISCLOSURE GROUP FILE'`? (context: [app/cbl/CBACT04C.cbl:281])
+- [Q] The `PERFORM 1050-UPDATE-ACCOUNT` in the `ELSE` branch at [app/cbl/CBACT04C.cbl:219-220] is dead code — the test-before `PERFORM UNTIL` at line 188 prevents entry when `END-OF-FILE = 'Y'`, so no final flush of the last account's `WS-TOTAL-INT` ever occurs. Was this `ELSE` branch intended as a final flush that was misplaced inside the loop, or is the last account supposed to be handled by a downstream process? (context: [app/cbl/CBACT04C.cbl:188, 219-222])

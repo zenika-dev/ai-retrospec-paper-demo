@@ -1,0 +1,124 @@
+# Data Dictionary: authentication-and-session.p1
+
+## Records and Structures
+
+### CARDDEMO-COMMAREA [`app/cpy/COCOM01Y.cpy:19-45`]
+**Description**: ● Communication area used to pass user context between programs.
+
+| Field                     | Type       | Length | Values/Notes                                                                 |
+|---------------------------|------------|--------|------------------------------------------------------------------------------|
+| `CDEMO-FROM-TRANID`       | PIC X      | 4      | Transaction ID of the calling program.                                       |
+| `CDEMO-FROM-PROGRAM`      | PIC X      | 8      | Program name of the calling program.                                         |
+| `CDEMO-TO-TRANID`         | PIC X      | 4      | Transaction ID of the target program.                                        |
+| `CDEMO-TO-PROGRAM`        | PIC X      | 8      | Program name of the target program.                                          |
+| `CDEMO-USER-ID`           | PIC X      | 8      | User ID of the authenticated user.                                           |
+| `CDEMO-USER-TYPE`         | PIC X      | 1      | User type: `A` (Admin) or `U` (User). [`app/cpy/COCOM01Y.cpy:27-28`]         |
+| `CDEMO-PGM-CONTEXT`       | PIC 9      | 1      | Program context: `0` (Enter) or `1` (Re-enter). [`app/cpy/COCOM01Y.cpy:30-31`]|
+| `CDEMO-CUST-ID`           | PIC 9      | 9      | Customer ID (unused in this unit).                                           |
+| `CDEMO-CUST-FNAME`        | PIC X      | 25     | Customer first name (unused in this unit).                                   |
+| `CDEMO-CUST-MNAME`        | PIC X      | 25     | Customer middle name (unused in this unit).                                  |
+| `CDEMO-CUST-LNAME`        | PIC X      | 25     | Customer last name (unused in this unit).                                    |
+| `CDEMO-ACCT-ID`           | PIC 9      | 11     | Account ID (unused in this unit).                                            |
+| `CDEMO-ACCT-STATUS`       | PIC X      | 1      | Account status (unused in this unit).                                        |
+| `CDEMO-CARD-NUM`          | PIC 9      | 16     | Card number (unused in this unit).                                           |
+| `CDEMO-LAST-MAP`          | PIC X      | 7      | Last map name displayed (unused in this unit).                               |
+| `CDEMO-LAST-MAPSET`       | PIC X      | 7      | Last mapset name displayed (unused in this unit).                            |
+
+---
+
+### SEC-USER-DATA [`app/cpy/CSUSR01Y.cpy:17-26`]
+**Description**: ● Record structure for user security data stored in the `USRSEC` VSAM file.
+
+| Field               | Type       | Length | Values/Notes                                                                 |
+|--------------------|------------|--------|------------------------------------------------------------------------------|
+| `SEC-USR-ID`        | PIC X      | 8      | User ID (key).                                                               |
+| `SEC-USR-FNAME`     | PIC X      | 20     | User first name.                                                             |
+| `SEC-USR-LNAME`     | PIC X      | 20     | User last name.                                                              |
+| `SEC-USR-PWD`       | PIC X      | 8      | User password (plaintext).                                                   |
+| `SEC-USR-TYPE`      | PIC X      | 1      | User type: `A` (Admin) or `U` (User).                                        |
+| `SEC-USR-FILLER`    | PIC X      | 23     | Filler (unused).                                                             |
+
+---
+
+### COSGN0AI (Input Map) [`app/cpy-bms/COSGN00.CPY:17-84`]
+**Description**: ● Input map structure for the signon screen.
+
+| Field               | Type       | Length | Values/Notes                                                                 |
+|--------------------|------------|--------|------------------------------------------------------------------------------|
+| `USERIDI`           | PIC X      | 8      | User ID input field.                                                         |
+| `PASSWDI`           | PIC X      | 8      | Password input field.                                                        |
+| `ERRMSGI`           | PIC X      | 78     | Error message input field (unused).                                          |
+
+---
+
+### COSGN0AO (Output Map) [`app/cpy-bms/COSGN00.CPY:85-152`]
+**Description**: ● Output map structure for the signon screen.
+
+| Field               | Type       | Length | Values/Notes                                                                 |
+|--------------------|------------|--------|------------------------------------------------------------------------------|
+| `TRNNAMEO`          | PIC X      | 4      | Transaction ID output field.                                                 |
+| `TITLE01O`          | PIC X      | 40     | Title line 1 output field.                                                   |
+| `CURDATEO`          | PIC X      | 8      | Current date output field (mm/dd/yy).                                        |
+| `PGMNAMEO`          | PIC X      | 8      | Program name output field.                                                   |
+| `TITLE02O`          | PIC X      | 40     | Title line 2 output field.                                                   |
+| `CURTIMEO`          | PIC X      | 9      | Current time output field (hh:mm:ss).                                        |
+| `APPLIDO`           | PIC X      | 8      | CICS Application ID output field.                                            |
+| `SYSIDO`            | PIC X      | 8      | CICS System ID output field.                                                 |
+| `USERIDO`           | PIC X      | 8      | User ID output field.                                                        |
+| `PASSWDO`           | PIC X      | 8      | Password output field (masked).                                              |
+| `ERRMSGO`           | PIC X      | 78     | Error message output field.                                                  |
+
+---
+
+### WS-VARIABLES [`app/cbl/COSGN00C.cbl:35-55`]
+**Description**: ● Working storage variables for the `COSGN00C` program.
+
+| Field               | Type       | Length | Values/Notes                                                                 |
+|--------------------|------------|--------|------------------------------------------------------------------------------|
+| `WS-PGMNAME`        | PIC X      | 8      | Program name (`COSGN00C`).                                                   |
+| `WS-TRANID`         | PIC X      | 4      | Transaction ID (`CC00`).                                                     |
+| `WS-MESSAGE`        | PIC X      | 80     | Error/message buffer.                                                        |
+| `WS-USRSEC-FILE`    | PIC X      | 8      | VSAM file name (`USRSEC`).                                                   |
+| `WS-ERR-FLG`        | PIC X      | 1      | Error flag: `Y` (Error) or `N` (No error). [`app/cbl/COSGN00C.cbl:40-42`]    |
+| `WS-RESP-CD`        | PIC S9(9)  | 9      | CICS response code.                                                          |
+| `WS-REAS-CD`        | PIC S9(9)  | 9      | CICS reason code.                                                            |
+| `WS-USER-ID`        | PIC X      | 8      | User ID buffer.                                                              |
+| `WS-USER-PWD`       | PIC X      | 8      | Password buffer.                                                             |
+
+---
+
+### WS-DATE-TIME [`app/cpy/CSDAT01Y.cpy:17-56`]
+**Description**: ● Working storage for date and time calculations.
+
+| Field                     | Type       | Length | Values/Notes                                                                 |
+|---------------------------|------------|--------|------------------------------------------------------------------------------|
+| `WS-CURDATE-YEAR`         | PIC 9      | 4      | Current year.                                                                |
+| `WS-CURDATE-MONTH`        | PIC 9      | 2      | Current month.                                                               |
+| `WS-CURDATE-DAY`          | PIC 9      | 2      | Current day.                                                                 |
+| `WS-CURDATE-N`            | PIC 9      | 8      | Current date in `YYYYMMDD` format.                                           |
+| `WS-CURTIME-HOURS`        | PIC 9      | 2      | Current hour.                                                                |
+| `WS-CURTIME-MINUTE`       | PIC 9      | 2      | Current minute.                                                              |
+| `WS-CURTIME-SECOND`       | PIC 9      | 2      | Current second.                                                              |
+| `WS-CURTIME-MILSEC`       | PIC 9      | 2      | Current millisecond (unused).                                                |
+| `WS-CURTIME-N`            | PIC 9      | 8      | Current time in `HHMMSSmm` format.                                           |
+| `WS-CURDATE-MM-DD-YY`     | PIC X      | 8      | Current date in `mm/dd/yy` format.                                           |
+| `WS-CURTIME-HH-MM-SS`     | PIC X      | 8      | Current time in `hh:mm:ss` format.                                           |
+| `WS-TIMESTAMP`            | PIC X      | 26     | Timestamp in `YYYY-MM-DD hh:mm:ss.ffffff` format.                            |
+
+---
+
+## Files
+
+### USRSEC VSAM File [`app/jcl/DUSRSECJ.jcl:62-73`]
+**Description**: ● VSAM KSDS file storing user security records.
+- **Key**: `SEC-USR-ID` (8 bytes). [`app/jcl/DUSRSECJ.jcl:64`]
+- **Record Size**: 80 bytes. [`app/jcl/DUSRSECJ.jcl:66`]
+- **Free Space**: 10% CI, 15% CA. [`app/jcl/DUSRSECJ.jcl:70`]
+- **Data**: User records with fields defined in `SEC-USER-DATA`. [`app/cpy/CSUSR01Y.cpy:17-26`]
+
+### USRSEC PS File [`app/jcl/DUSRSECJ.jcl:25-26,46-49`]
+**Description**: ● Temporary PS file used to populate the `USRSEC` VSAM file.
+- **Record Format**: Fixed-block (FB).
+- **Record Length**: 80 bytes.
+- **Block Size**: 0 (system-determined).
+- **Data**: Sample user records in plaintext. [`app/jcl/DUSRSECJ.jcl:34-44`]

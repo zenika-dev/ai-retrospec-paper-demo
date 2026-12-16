@@ -1,0 +1,62 @@
+# Flows: authentication-and-session.p1
+
+## Signon Flow
+**Trigger**: User initiates transaction `CC00` (e.g., by entering `CC00` in the CICS terminal). [`app/cbl/COSGN00C.cbl:73-83`]
+
+### Steps
+1. **Initial Screen Display** [`app/cbl/COSGN00C.cbl:80-83`]
+   - If no commarea is present (`EIBCALEN = 0`), the program displays the signon screen (`COSGN0A`) with the cursor on the User ID field.
+
+2. **User Input** [`app/bms/COSGN00.bms:156-189`]
+   - User enters User ID and Password and presses `ENTER`.
+
+3. **Input Validation** [`app/cbl/COSGN00C.cbl:117-130`]
+   - The program checks if the User ID or Password is empty.
+     - If empty, an error message is displayed, and the screen is redisplayed with the cursor on the empty field.
+
+4. **Authentication** [`app/cbl/COSGN00C.cbl:209-257`]
+   - The program reads the `USRSEC` VSAM file using the User ID as the key. [`app/cbl/COSGN00C.cbl:211-219`]
+     - If the user is found (`WS-RESP-CD = 0`):
+       - The provided password is compared with the stored password (`SEC-USR-PWD`). [`app/cbl/COSGN00C.cbl:223`]
+         - If passwords match:
+           - The `CARDDEMO-COMMAREA` is populated with user details (ID, type, etc.). [`app/cbl/COSGN00C.cbl:224-229`]
+           - Control is transferred (`XCTL`) to:
+             - `COADM01C` (Admin menu) if the user type is `A`. [`app/cbl/COSGN00C.cbl:230-234`]
+             - `COMEN01C` (User menu) if the user type is `U`. [`app/cbl/COSGN00C.cbl:235-239`]
+         - If passwords do not match, an error message is displayed, and the screen is redisplayed. [`app/cbl/COSGN00C.cbl:242-245`]
+     - If the user is not found (`WS-RESP-CD = 13`), an error message is displayed, and the screen is redisplayed. [`app/cbl/COSGN00C.cbl:247-251`]
+     - For other errors, a generic error message is displayed, and the screen is redisplayed. [`app/cbl/COSGN00C.cbl:252-256`]
+
+5. **Termination** [`app/cbl/COSGN00C.cbl:98-102,171-172`]
+   - If the user presses `PF3`, a thank-you message is displayed, and the transaction terminates.
+   - The program returns control to CICS with the `RETURN` command.
+
+### Persisted Effects
+- **User Context**: The `CARDDEMO-COMMAREA` is populated with the authenticated user's details (ID, type, etc.) and passed to the target program (`COADM01C` or `COMEN01C`). [`app/cbl/COSGN00C.cbl:224-229`]
+- **Error Messages**: Error messages (e.g., invalid input, authentication failure) are displayed on the signon screen. [`app/cbl/COSGN00C.cbl:77-78,149`]
+
+### Flowchart
+```mermaid
+flowchart TD
+    A([Start]) --> B{EIBCALEN = 0?}
+    B -->|Yes| C[Display Signon Screen]
+    B -->|No| D{EIBAID = ENTER?}
+    D -->|No| E[Display Error/Thank-You]
+    D -->|Yes| F[Receive Input]
+    F --> G{User ID/Password Empty?}
+    G -->|Yes| H[Display Error]
+    G -->|No| I[Read USRSEC File]
+    I --> J{User Found?}
+    J -->|No| K[Display 'User Not Found']
+    J -->|Yes| L{Password Match?}
+    L -->|No| M[Display 'Wrong Password']
+    L -->|Yes| N[Populate COMMAREA]
+    N --> O{User Type = A?}
+    O -->|Yes| P[XCTL to COADM01C]
+    O -->|No| Q[XCTL to COMEN01C]
+    C --> F
+    H --> C
+    K --> C
+    M --> C
+    E --> R([End])
+```

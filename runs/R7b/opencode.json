@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "mistral-custom/zai-glm-5-2",
+  "lsp": false,
+  "permission": {
+    "*": "allow",
+    "question": "deny",
+    "doom_loop": "allow",
+    "external_directory": "deny"
+  },
+  "agent": {
+    "retrospec-excavator": {
+      "description": "Write-capable worker for retrospec excavation packets and interpretation lenses: reads its assigned sources and writes its own artifacts.",
+      "mode": "subagent",
+      "permission": {
+        "*": "allow",
+        "question": "deny",
+        "external_directory": "deny"
+      }
+    }
+  },
+  "instructions": [
+    "AGENTS.md"
+  ]
+}

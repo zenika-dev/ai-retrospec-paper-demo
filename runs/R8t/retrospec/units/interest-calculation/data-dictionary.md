@@ -1,0 +1,68 @@
+- ✔ app/cbl/CBACT04C.cbl:64: 10 FD-TRANCAT-ACCT-ID             PIC 9(11).
+- ✔ app/cbl/CBACT04C.cbl:65: 10 FD-TRANCAT-TYPE-CD             PIC X(02).
+- ✔ app/cbl/CBACT04C.cbl:66: 10 FD-TRANCAT-CD                  PIC 9(04).
+- ✔ app/cbl/CBACT04C.cbl:67: 05 FD-FD-TRAN-CAT-DATA               PIC X(33).
+- ✔ app/cbl/CBACT04C.cbl:71: 05 FD-XREF-CARD-NUM                  PIC X(16).
+- ✔ app/cbl/CBACT04C.cbl:72: 05 FD-XREF-CUST-NUM                  PIC 9(09).
+- ✔ app/cbl/CBACT04C.cbl:73: 05 FD-XREF-ACCT-ID                   PIC 9(11).
+- ✔ app/cbl/CBACT04C.cbl:74: 05 FD-XREF-FILLER                    PIC X(14).
+- ✔ app/cbl/CBACT04C.cbl:79: 10 FD-DIS-ACCT-GROUP-ID           PIC X(10).
+- ✔ app/cbl/CBACT04C.cbl:80: 10 FD-DIS-TRAN-TYPE-CD            PIC X(02).
+- ✔ app/cbl/CBACT04C.cbl:81: 10 FD-DIS-TRAN-CAT-CD             PIC 9(04).
+- ✔ app/cbl/CBACT04C.cbl:82: 05 FD-DISCGRP-DATA                   PIC X(34).
+- ✔ app/cbl/CBACT04C.cbl:86: 05 FD-ACCT-ID                        PIC 9(11).
+- ✔ app/cbl/CBACT04C.cbl:87: 05 FD-ACCT-DATA                      PIC X(289).
+- ✔ app/cbl/CBACT04C.cbl:91: 05 FD-TRANS-ID                       PIC X(16).
+- ✔ app/cbl/CBACT04C.cbl:92: 05 FD-ACCT-DATA                      PIC X(334).
+- ✔ app/cbl/CBACT04C.cbl:99: 05  TCATBALF-STAT1      PIC X.
+- ✔ app/cbl/CBACT04C.cbl:100: 05  TCATBALF-STAT2      PIC X.
+- ✔ app/cbl/CBACT04C.cbl:104: 05  XREFFILE-STAT1      PIC X.
+- ✔ app/cbl/CBACT04C.cbl:105: 05  XREFFILE-STAT2      PIC X.
+- ✔ app/cbl/CBACT04C.cbl:109: 05 DISCGRP-STAT1        PIC X.
+- ✔ app/cbl/CBACT04C.cbl:110: 05 DISCGRP-STAT2        PIC X.
+- ✔ app/cbl/CBACT04C.cbl:114: 05  ACCTFILE-STAT1      PIC X.
+- ✔ app/cbl/CBACT04C.cbl:115: 05  ACCTFILE-STAT2      PIC X.
+- ✔ app/cbl/CBACT04C.cbl:119: 05  TRANFILE-STAT1      PIC X.
+- ✔ app/cbl/CBACT04C.cbl:120: 05  TRANFILE-STAT2      PIC X.
+- ✔ app/cbl/CBACT04C.cbl:123: 05  IO-STAT1            PIC X.
+- ✔ app/cbl/CBACT04C.cbl:124: 05  IO-STAT2            PIC X.
+- ✔ app/cbl/CBACT04C.cbl:125: 01  TWO-BYTES-BINARY        PIC 9(4) BINARY.
+- ✔ app/cbl/CBACT04C.cbl:127: 05  TWO-BYTES-LEFT      PIC X.
+- ✔ app/cbl/CBACT04C.cbl:128: 05  TWO-BYTES-RIGHT     PIC X.
+- ✔ app/cbl/CBACT04C.cbl:130: 05  IO-STATUS-0401      PIC 9   VALUE 0.
+- ✔ app/cbl/CBACT04C.cbl:131: 05  IO-STATUS-0403      PIC 999 VALUE 0.
+- ✔ app/cbl/CBACT04C.cbl:133: 01  APPL-RESULT             PIC S9(9)   COMP.
+- ✔ app/cbl/CBACT04C.cbl:137: 01  END-OF-FILE             PIC X(01)    VALUE 'N'.
+- ✔ app/cbl/CBACT04C.cbl:138: 01  ABCODE                  PIC S9(9) BINARY.
+- ✔ app/cbl/CBACT04C.cbl:139: 01  TIMING                  PIC S9(9) BINARY.
+- ✔ app/cbl/CBACT04C.cbl:142: 05 COB-YYYY                  PIC X(04).
+- ✔ app/cbl/CBACT04C.cbl:143: 05 COB-MM                    PIC X(02).
+- ✔ app/cbl/CBACT04C.cbl:144: 05 COB-DD                    PIC X(02).
+- ✔ app/cbl/CBACT04C.cbl:145: 05 COB-HH                    PIC X(02).
+- ✔ app/cbl/CBACT04C.cbl:146: 05 COB-MIN                   PIC X(02).
+- ✔ app/cbl/CBACT04C.cbl:147: 05 COB-SS                    PIC X(02).
+- ✔ app/cbl/CBACT04C.cbl:148: 05 COB-MIL                   PIC X(02).
+- ✔ app/cbl/CBACT04C.cbl:149: 05 COB-REST                  PIC X(05).
+- ✔ app/cbl/CBACT04C.cbl:150: 01  DB2-FORMAT-TS                PIC X(26).
+- ✔ app/cbl/CBACT04C.cbl:152: 06 DB2-YYYY                  PIC X(004).                      E
+- ✔ app/cbl/CBACT04C.cbl:153: 06 DB2-STREEP-1              PIC X.                           -
+- ✔ app/cbl/CBACT04C.cbl:154: 06 DB2-MM                    PIC X(002).                      M
+- ✔ app/cbl/CBACT04C.cbl:155: 06 DB2-STREEP-2              PIC X.                           -
+- ✔ app/cbl/CBACT04C.cbl:156: 06 DB2-DD                    PIC X(002).                      D
+- ✔ app/cbl/CBACT04C.cbl:157: 06 DB2-STREEP-3              PIC X.                           -
+- ✔ app/cbl/CBACT04C.cbl:158: 06 DB2-HH                    PIC X(002).                      U
+- ✔ app/cbl/CBACT04C.cbl:159: 06 DB2-DOT-1                 PIC X.
+- ✔ app/cbl/CBACT04C.cbl:160: 06 DB2-MIN                   PIC X(002).
+- ✔ app/cbl/CBACT04C.cbl:161: 06 DB2-DOT-2                 PIC X.
+- ✔ app/cbl/CBACT04C.cbl:162: 06 DB2-SS                    PIC X(002).
+- ✔ app/cbl/CBACT04C.cbl:163: 06 DB2-DOT-3                 PIC X.
+- ✔ app/cbl/CBACT04C.cbl:164: 06 DB2-MIL                   PIC 9(002).
+- ✔ app/cbl/CBACT04C.cbl:165: 06 DB2-REST                  PIC X(04).
+- ✔ app/cbl/CBACT04C.cbl:167: 05 WS-LAST-ACCT-NUM          PIC X(11) VALUE SPACES.
+- ✔ app/cbl/CBACT04C.cbl:168: 05 WS-MONTHLY-INT            PIC S9(09)V99.
+- ✔ app/cbl/CBACT04C.cbl:169: 05 WS-TOTAL-INT              PIC S9(09)V99.
+- ✔ app/cbl/CBACT04C.cbl:170: 05 WS-FIRST-TIME             PIC X(01) VALUE 'Y'.
+- ✔ app/cbl/CBACT04C.cbl:172: 05 WS-RECORD-COUNT           PIC 9(09) VALUE 0.
+- ✔ app/cbl/CBACT04C.cbl:173: 05 WS-TRANID-SUFFIX          PIC 9(06) VALUE 0.
+- ✔ app/cbl/CBACT04C.cbl:177: 05  PARM-LENGTH         PIC S9(04) COMP.
+- ✔ app/cbl/CBACT04C.cbl:178: 05  PARM-DATE           PIC X(10).

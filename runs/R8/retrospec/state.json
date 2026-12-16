@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "execution_mode": "subagents-rw",
+  "execution_mode_reason": "ledger/probe-result.json: probe worker wrote the token to disk (source: probe)",
+  "sections": {
+    "architecture": true,
+    "c4": true,
+    "erd": true,
+    "state_machines": true,
+    "bounded_contexts": true,
+    "verify": true,
+    "site": true,
+    "sections_source": "default",
+    "decided_at": "2026-09-18T16:34:00+00:00"
+  },
+  "phases": {
+    "init": {
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-19T10:39:55+00:00"
+      },
+      "status": "completed",
+      "completed_at": "2026-09-19T10:39:55+00:00",
+      "checkpoint": "a1dcba85092263667d2839b5da33002cc355e94e"
+    },
+    "survey": {
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-19T10:39:56+00:00"
+      },
+      "status": "completed",
+      "completed_at": "2026-09-19T10:39:56+00:00",
+      "checkpoint": "7716238a0ad3e558c093686657c367c672a2c4bc"
+    },
+    "excavate": {
+      "status": "completed",
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-19T12:39:04+00:00"
+      },
+      "completed_at": "2026-09-19T12:39:04+00:00",
+      "checkpoint": "c47f79b0d65654176b671042de946da32a94c462"
+    },
+    "interpret": {
+      "status": "completed",
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-19T12:39:04+00:00"
+      },
+      "completed_at": "2026-09-19T12:39:04+00:00",
+      "checkpoint": "d743c833cbb72833e41b6ed17595542213cf19dd"
+    },
+    "specify": {
+      "status": "completed",
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-19T11:40:49+00:00"
+      },
+      "completed_at": "2026-09-19T11:40:49+00:00",
+      "checkpoint": "94818766b6b13179d8c325fbc9cd03a58c6a7ef5"
+    },
+    "verify": {
+      "status": "completed",
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-19T12:33:07+00:00"
+      },
+      "completed_at": "2026-09-19T12:33:07+00:00",
+      "checkpoint": "a9392f7e5b779285f7a44e597e7517c824ad0dc7"
+    }
+  },
+  "ledger": {
+    "claims": {
+      "claims_total": 60,
+      "claims_pending": 0,
+      "claims_inferred": 0,
+      "claims_confirmed": 52,
+      "claims_refuted": 0,
+      "claims_quarantined": 8,
+      "claims_verified": 60,
+      "claims_high_stakes": 54
+    },
+    "recounted_at": "2026-09-19T12:39:04+00:00"
+  }
+}

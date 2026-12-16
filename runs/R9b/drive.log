@@ -1,0 +1,2347 @@
+[22:11:53] === R9bis demarre — mistral-glm/zai-glm-5-3 (libelle lu dans opencode.json, pas ecrit a la main) ===
+[22:11:53] RUN  excavate interest-calculation
+[0m
+> build · zai-glm-5-3
+[0m
+I'm the orchestrator for excavating `interest-calculation`. First, the packet plan, config, and state.
+[0m→ [0mRead retrospec-config.yml
+[0m→ [0mRead retrospec/state.json
+[0m→ [0mRead retrospec/ledger/packets.json
+Packet plan, config, and state confirmed: `interest-calculation` is a single-packet unit (p1, 6 files, ~16.2k source tokens, critical file `app/cbl/CBACT04C.cbl`, no windowed files), mode is measured `subagents-rw`, ensemble is 1 (off). Now the plan check and the unit brief from `decomposition.md`.
+[0m✗ [0mRead retrospec/decomposition.md failed
+[91m[1mError: [0mFile not found: <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/decomposition.md
+[0m✱ [0mGlob "retrospec/units/**"[90m 0 matches[0m
+[0m
+[0m$ [0m.specify/extensions/retrospec/scripts/bash/packets.sh check
+packets check: PASS (26 packets checked, 0 violations)
+[0m
+`packets.sh check`: PASS. `retrospec/units/` empty — fresh excavation. `decomposition.md` isn't at that path; locating it.
+[0m→ [0mRead retrospec/ledger
+[0m✱ [0mGlob "retrospec/**/decomposition.md"[90m 0 matches[0m
+No `decomposition.md` exists — the frozen decomposition is `retrospec/ledger/units.json`, which is where the unit block comes from. Extracting the `interest-calculation` entry and checking for `canonical.md`.
+[0m✱ [0mGlob "retrospec/**/canonical.md"[90m 0 matches[0m
+[0m✱ [0mGrep "interest-calculation"[90m in . · 1 match[0m
+[0m→ [0mRead retrospec/ledger/units.json[90m [limit=60, offset=100][0m
+Unit block in hand. Verifying the reference-doc paths exist before putting them in the worker brief.
+[0m✱ [0mGlob ".specify/extensions/retrospec/references/*.md"[90m 0 matches[0m
+[0m✱ [0mGlob ".specify/extensions/retrospec/**"[90m 0 matches[0m
+The glob tool seems to skip dot-directories — the scripts clearly exist since `packets.sh check` just ran. Confirming the references directory with `ls`.
+[0m
+[0m$ [0mls .specify/extensions/retrospec/references/ .specify/extensions/retrospec/scripts/bash/
+.specify/extensions/retrospec/references/:
+anomaly-checklist.md
+anomaly-patterns.json
+completeness-critic.md
+confidence.md
+decomposition.md
+dialects.json
+excavation-protocol.md
+execution-model.md
+okf-profile.md
+optional-sections.md
+output-layout.md
+substrate-pipeline.md
+verification.md
+
+.specify/extensions/retrospec/scripts/bash/:
+anomaly-scan.sh
+checkpoint.sh
+inventory.sh
+lint.sh
+packets.sh
+parse.sh
+probe.sh
+site.sh
+[0m
+All reference docs confirmed. Everything needed is in hand — dispatching the excavation worker now.
+[0m• [0mexcavate interest-calculation.p1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate interest-calculation.p1[90m Retrospec-Excavator Agent[0m
+Worker returned: five artifacts written, 9 open questions. Verifying the files exist and are non-empty.
+[0m
+[0m$ [0mls -la retrospec/units/interest-calculation/ && wc -l retrospec/units/interest-calculation/*.md
+total 104
+drwxr-xr-x  7 user  staff    224 19 sept. 22:17 .
+drwxr-xr-x  3 user  staff     96 19 sept. 22:16 ..
+-rw-r--r--  1 user  staff  20346 19 sept. 22:16 analysis.md
+-rw-r--r--  1 user  staff  11876 19 sept. 22:16 data-dictionary.md
+-rw-r--r--  1 user  staff   4764 19 sept. 22:17 entities.md
+-rw-r--r--  1 user  staff   6349 19 sept. 22:17 flows.md
+-rw-r--r--  1 user  staff   3424 19 sept. 22:17 questions.md
+     151 retrospec/units/interest-calculation/analysis.md
+     141 retrospec/units/interest-calculation/data-dictionary.md
+      53 retrospec/units/interest-calculation/entities.md
+      61 retrospec/units/interest-calculation/flows.md
+      13 retrospec/units/interest-calculation/questions.md
+     419 total
+[0m
+All five artifacts exist and are substantive. Now the completeness pass — dispatching a critic worker (the critic contract is the worker's reading, not mine).
+[0m• [0mcompleteness critic interest-calculation[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mcompleteness critic interest-calculation[90m Retrospec-Excavator Agent[0m
+Critic: dry after 2 passes, 7 anchored fixes, 9 open questions. Now the post-unit steps: anchors lint, then the ledger merges. First, the lint interface.
+[0m→ [0mRead .specify/extensions/retrospec/scripts/bash/lint.sh[90m [limit=80][0m
+[0m
+[0m$ [0m.specify/extensions/retrospec/scripts/bash/lint.sh anchors retrospec/units/interest-calculation/ && wc -l retrospec/units/interest-calculation/*.md
+FAIL retrospec/units/interest-calculation/analysis.md:87: anchor file not found: e.g. app/cbl/CBACT04C.cbl
+lint anchors: FAIL (247 checked, 1 violations)
+[0m
+247 anchors checked, one violation: `analysis.md:87` has a malformed anchor — an `e.g. ` prefix glued to the file path. Let me see the line.
+[0m→ [0mRead retrospec/units/interest-calculation/analysis.md[90m [limit=14, offset=80][0m
+The fix is mechanical and unambiguous: drop the `e.g. ` prefix inside the anchor bracket. Applying it and re-running the lint.
+[0m
+[0m← [0mEdit retrospec/units/interest-calculation/analysis.md
+Index: <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/units/interest-calculation/analysis.md
+===================================================================
+--- <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/units/interest-calculation/analysis.md
++++ <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/units/interest-calculation/analysis.md
+@@ -83,9 +83,9 @@
+ - Despite the DB2 naming, this program contains no SQL/DB2 access — the formatted string feeds only the transaction record ◐ [app/cbl/CBACT04C.cbl:496-498].
+ 
+ ### Error and edge handling
+ 
+-- Uniform pattern per file op: set `APPL-RESULT` 8 → operation → status '00' → 0, else 12 → if not `APPL-AOK`: DISPLAY message + `9910-DISPLAY-IO-STATUS` + `9999-ABEND-PROGRAM` ● [e.g. app/cbl/CBACT04C.cbl:234-249].
++- Uniform pattern per file op: set `APPL-RESULT` 8 → operation → status '00' → 0, else 12 → if not `APPL-AOK`: DISPLAY message + `9910-DISPLAY-IO-STATUS` + `9999-ABEND-PROGRAM` ● [app/cbl/CBACT04C.cbl:234-249].
+ - `9999-ABEND-PROGRAM`: DISPLAY 'ABENDING PROGRAM'; `ABCODE = 999`; `CALL 'CEE3ABD' USING ABCODE, TIMING` ● [app/cbl/CBACT04C.cbl:628-632] — the program's only external call; a Language Environment forced abend ◐.
+ - `9910-DISPLAY-IO-STATUS`: decodes the two-byte file status for display, special-casing non-numeric / '9x' statuses via a binary redefinition trick ● [app/cbl/CBACT04C.cbl:635-648].
+ - EOF ('10' → `APPL-EOF` 16) is only handled for TCATBALF reads ● [app/cbl/CBACT04C.cbl:330-331, 135].
+ - Missing account row: DISPLAY 'ACCOUNT NOT FOUND: ' + generic error → abend ● [app/cbl/CBACT04C.cbl:372-390]. Missing xref row: same → abend ● [app/cbl/CBACT04C.cbl:393-412].
+
+[0m
+[0m$ [0m.specify/extensions/retrospec/scripts/bash/lint.sh anchors retrospec/units/interest-calculation/
+lint anchors: PASS (247 checked, 0 violations)
+[0m
+Anchors gate passes. Now the ledger merges — reading the unit's `entities.md` and `questions.md`, plus the questions format doc.
+[0m→ [0mRead retrospec/units/interest-calculation/entities.md
+[0m→ [0mRead retrospec/units/interest-calculation/questions.md
+[0m→ [0mRead .specify/extensions/retrospec/commands/questions.md
+Now the ledger merges. First, `checkpoint.sh` — I need to know whether it manages `units_remaining`/`units_done` in state or whether that's mine to update.
+[0m→ [0mRead .specify/extensions/retrospec/scripts/bash/checkpoint.sh
+[0m✱ [0mGrep "units_remaining|units_done|--progress"[90m in .specify/extensions/retrospec/scripts/python · 4 matches[0m
+[0m→ [0mRead .specify/extensions/retrospec/scripts/python/checkpoint.py[90m [limit=130, offset=150][0m
+checkpoint.py runs the excavate gate before committing — I need to know whether the gate fails on in-scope units not yet excavated (which determines whether a per-unit commit can land). Checking the gate logic.
+[0m✱ [0mGrep "def gate_steps|def run_gate|scope_units|min_unit_anchors"[90m in .specify/extensions/retrospec/scripts/python · 15 matches[0m
+[0m→ [0mRead .specify/extensions/retrospec/scripts/python/lint.py[90m [limit=90, offset=1340][0m
+[0m→ [0mRead .specify/extensions/retrospec/scripts/python/lint.py[90m [limit=60, offset=1255][0m
+[0m→ [0mRead .specify/extensions/retrospec/scripts/python/lint.py[90m [limit=115, offset=360][0m
+The excavation gate fails while in-scope units remain unexcavated — expected mid-phase. Let me check how `normalise()` seeds the state lists before I write them by hand.
+[0m→ [0mRead .specify/extensions/retrospec/scripts/python/checkpoint.py[90m [limit=150][0m
+One more thing before the state edit: what `lint_state` validates, so my hand-written `units_remaining`/`units_done` bookkeeping won't break it.
+[0m✱ [0mGrep "def lint_state"[90m in .specify/extensions/retrospec/scripts/python/lint.py · 1 match[0m
+[0m→ [0mRead .specify/extensions/retrospec/scripts/python/lint.py[90m [limit=75, offset=1148][0m
+`lint_state` only constrains status/checkpoint/counters — my `units_remaining`/`units_done` bookkeeping is safe. Now the three ledger writes: state bookkeeping, `canonical.md` (first unit — creating it), and `retrospec/questions.md`.
+[0m
+[0m← [0mEdit retrospec/state.json
+Index: <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/state.json
+===================================================================
+--- <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/state.json
++++ <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/state.json
+@@ -30,7 +30,16 @@
+       },
+       "status": "completed",
+       "completed_at": "2026-09-19T07:20:23+00:00",
+       "checkpoint": "394ba604675c70e64740f951602aac1ea4162561"
++    },
++    "excavate": {
++      "units_done": [
++        "interest-calculation"
++      ],
++      "units_remaining": [
++        "transaction-posting",
++        "authentication-and-session"
++      ]
+     }
+   }
+ }
+
+[0m
+[0m← [0mWrite retrospec/ledger/canonical.md
+Wrote file successfully.
+[0m
+[0m← [0mWrite retrospec/questions.md
+Wrote file successfully.
+[0m
+Ledger merges complete. Running the per-unit checkpoint — the gate is expected to fail on the two in-scope units not yet excavated.
+[0m$ [0m.specify/extensions/retrospec/scripts/bash/checkpoint.sh excavate "interest-calculation"
+checkpoint: CORRECTED phases.init: completed -> in_progress (checkpoint 'dcc6163c98be6283ad8123dac73661795d89a899' is not a commit in this repository - the phase was marked completed without being checkpointed)
+checkpoint: CORRECTED phases.survey: completed -> in_progress (checkpoint '394ba604675c70e64740f951602aac1ea4162561' is not a commit in this repository - the phase was marked completed without being checkpointed)
+--- gate excavate: anchors
+lint anchors: PASS (247 checked, 0 violations)
+--- gate excavate: excavation
+  scope: 3 of 15 declared unit(s) - interest-calculation, transaction-posting, authentication-and-session
+  the other unit(s) are OUT OF SCOPE by declaration, not excavated; this PASS is not full coverage
+  FAIL authentication-and-session: no analysis.md - the unit was never excavated (9 file(s) unread)
+  FAIL transaction-posting: no analysis.md - the unit was never excavated (9 file(s) unread)
+lint excavation: FAIL (1 checked, 2 violations)
+--- gate excavate: state
+lint state: PASS (3 checked, 0 violations)
+gate excavate: FAIL (excavation) - the phase is NOT complete; fix the violations above and re-run the checkpoint
+--- gate excavate: prefix
+  FAIL earlier phase(s) not completed: init, survey - checkpoint them first (init then survey)
+checkpoint(excavate): BLOCKED - gate failed, phase left in_progress. Fix the violations above and run this again; nothing was committed and nothing was marked completed.
+[0m
+The checkpoint surfaced a substrate inconsistency: `init`/`survey` shas come from the pre-strip repo and don't resolve here, so `normalise()` demoted them — the gate explicitly instructs re-checkpointing them in order (they re-gate from the frozen artifacts on disk). The excavate gate itself behaved as designed: anchors PASS, excavation FAIL only on the two in-scope units still owed. Fixing the prefix per the gate's instruction.
+[0m$ [0mgit config user.email && git config user.name && git status --porcelain | wc -l && git log --oneline -3
+olivier.coupelon@zenika.com
+coupelon
+       7
+1dc85b7 fix : appel du controle de conformite
+5be655f prep R9 : GLM 5.3 via mistral-glm, controle de conformite apres la 1re unite
+ecfb7c5 prep replique de stripped-carddemo-rs0.7-glm52
+[0m
+Git is configured. Re-checkpointing `init` then `survey` as the gate instructed — each re-gates the frozen artifacts on disk and records a real commit in this repo.
+[0m$ [0m.specify/extensions/retrospec/scripts/bash/checkpoint.sh init "re-checkpoint on stripped repo" && .specify/extensions/retrospec/scripts/bash/checkpoint.sh survey "re-checkpoint on stripped repo"
+--- gate init: substrate
+lint substrate: PASS (11515 checked, 0 violations)
+--- gate init: state
+lint state: PASS (3 checked, 0 violations)
+gate init: PASS (2 lint(s))
+checkpoint(init): b398269a
+checkpoint(init): completed (gate PASS)
+--- gate survey: coverage
+lint coverage: PASS (240 checked, 0 violations)
+--- gate survey: granularity
+  15 units, cap 6 packets/unit
+lint granularity: PASS (15 checked, 0 violations)
+--- gate survey: state
+lint state: PASS (3 checked, 0 violations)
+gate survey: PASS (3 lint(s))
+checkpoint(survey): 451efc02
+checkpoint(survey): completed (gate PASS)
+[0m
+Prefix restored. Re-running the excavate checkpoint so the recorded result reflects only the real remaining work.
+[0m$ [0m.specify/extensions/retrospec/scripts/bash/checkpoint.sh excavate "interest-calculation"
+--- gate excavate: anchors
+lint anchors: PASS (247 checked, 0 violations)
+--- gate excavate: excavation
+  scope: 3 of 15 declared unit(s) - interest-calculation, transaction-posting, authentication-and-session
+  the other unit(s) are OUT OF SCOPE by declaration, not excavated; this PASS is not full coverage
+  FAIL authentication-and-session: no analysis.md - the unit was never excavated (9 file(s) unread)
+  FAIL transaction-posting: no analysis.md - the unit was never excavated (9 file(s) unread)
+lint excavation: FAIL (1 checked, 2 violations)
+--- gate excavate: state
+lint state: PASS (3 checked, 0 violations)
+gate excavate: FAIL (excavation) - the phase is NOT complete; fix the violations above and re-run the checkpoint
+checkpoint(excavate): BLOCKED - gate failed, phase left in_progress. Fix the violations above and run this again; nothing was committed and nothing was marked completed.
+[0m
+[0m→ [0mRead retrospec/state.json
+[0m
+[0m$ [0mgit status --porcelain retrospec/ ; git log --oneline -3 --stat -- retrospec/units
+M retrospec/state.json
+b398269 retrospec(init): re-checkpoint on stripped repo
+ retrospec/units/interest-calculation/analysis.md   | 153 +++++++++++++++++++++
+ .../units/interest-calculation/data-dictionary.md  | 141 +++++++++++++++++++
+ retrospec/units/interest-calculation/entities.md   |  53 +++++++
+ retrospec/units/interest-calculation/flows.md      |  62 +++++++++
+ retrospec/units/interest-calculation/questions.md  |  13 ++
+ 5 files changed, 422 insertions(+)
+[0m
+`interest-calculation` is excavated, gated, and committed. Report:
+
+## Excavation report — interest-calculation
+
+| | |
+|---|---|
+| Unit | `interest-calculation` — 1 packet (`interest-calculation.p1`), 6 files, est. 16,184 source tokens, fits in a single worker session |
+| Execution | `subagents-rw` (measured): 1 excavation worker (fan-out via task tool) + 1 completeness-critic worker — 2 passes, 7 anchored fixes, verdict **dry** |
+| Artifacts | 5/5 non-empty under `retrospec/units/interest-calculation/`: analysis.md (153 ln), data-dictionary.md (141), flows.md (62), entities.md (53), questions.md (13) — committed in `b398269a` |
+| Anchor lint | `lint.sh anchors`: **PASS** (247 anchors, 0 violations). One mechanical fix by the orchestrator: an `e.g. ` prefix inside an anchor bracket (`analysis.md:87`) — the only touch of a unit artifact by me; all analysis is worker-written |
+| Ledger merges | `retrospec/ledger/canonical.md` created (first unit; verbatim names; 3 outside-packet records flagged with owning units for later reconciliation) · `retrospec/questions.md` created with Q-001…Q-009 in canonical format |
+| Open questions | 9 (unreachable final-account posting, AIX-vs-base-DD wiring, PARM semantics, fee stub, rounding, TRAN-ID collisions, group-id assignment, SYSOUT trace, restart semantics) |
+| Windowed/partial reads | none — no `▲ windowed read`, no `▲ partial read` |
+
+**Checkpoint:** `checkpoint.sh excavate "interest-calculation"` → **BLOCKED by design**: the excavation gate fails on the 2 in-scope units still owed (`transaction-posting`, `authentication-and-session` — 9 files each unread). Phase recorded `in_progress` with `units_remaining` in state.json; nothing further was committed for it (the unit artifacts landed via the re-checkpoints below).
+
+**Substrate note (side effect, resolved):** `normalise()` demoted `init`/`survey` — their recorded shas don't resolve in this stripped repo. Re-checkpointed both per the gate's instruction; their gates passed on the frozen substrate (11515 + 240 checks, 0 violations) and now carry real commits `b398269a` / `451efc02`.
+
+**Next command:** `/speckit.retrospec.excavate transaction-posting` (then `authentication-and-session`); `/speckit.retrospec.interpret` only after all three in-scope units clear the gate.
+[22:22:03] DONE excavate interest-calculation (rc=0, 5/5 artefacts)
+[22:22:03] CONF conformite OK apres la 1re unite
+[22:22:03] RUN  excavate transaction-posting
+[0m
+> build · zai-glm-5-3
+[0m
+I'll excavate the `transaction-posting` unit. First, let me read the packet plan, state, and config to build the worker briefs.
+[0m→ [0mRead retrospec-config.yml
+[0m→ [0mRead retrospec/state.json
+[0m→ [0mRead retrospec/ledger/packets.json
+[0m✱ [0mGrep "transaction-posting"[90m in retrospec/decomposition.md · 6 matches[0m
+The unit `transaction-posting` is one single packet (`transaction-posting.p1`, ~25.7k tokens, critical: `CBTRN01C.cbl`, `CBTRN02C.cbl`, no windowed files) — so one worker produces the five unit artifacts directly. Execution mode is measured `subagents-rw`. Now let me validate the packet plan and pull the unit block for the brief.
+[0m→ [0mRead retrospec/ledger/units.json[90m [limit=40, offset=120][0m
+[0m✱ [0mGlob "retrospec/units/**"[90m 5 matches[0m
+[0m✱ [0mGlob "retrospec/ledger/anomaly*"[90m 0 matches[0m
+[0m
+[0m$ [0m.specify/extensions/retrospec/scripts/bash/packets.sh check
+packets check: PASS (26 packets checked, 0 violations)
+[0m
+Plan checks out. `transaction-posting` has no dependencies and the plan passes. Now let me pull the unit block from `decomposition.md` for the worker brief.
+[0m✗ [0mRead retrospec/decomposition.md failed
+[91m[1mError: [0mFile not found: <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/decomposition.md
+[0m✱ [0mGlob "**/anomaly*"[90m 0 matches[0m
+`decomposition.md` is absent in this workspace — the unit block in `ledger/units.json` (name, purpose, critical paths) serves as the unit context. Let me confirm the reference doc paths and ledger contents, then dispatch.
+[0m
+[0m$ [0mls retrospec/ledger/ .specify/extensions/retrospec/references/
+.specify/extensions/retrospec/references/:
+anomaly-checklist.md
+anomaly-patterns.json
+completeness-critic.md
+confidence.md
+decomposition.md
+dialects.json
+excavation-protocol.md
+execution-model.md
+okf-profile.md
+optional-sections.md
+output-layout.md
+substrate-pipeline.md
+verification.md
+
+retrospec/ledger/:
+canonical.md
+communities.json
+frozen
+graph.json
+inventory.json
+packets.json
+substrate
+units.json
+[0m
+All paths confirmed. Dispatching the excavation worker for `transaction-posting.p1` (single-packet unit → the worker writes the five unit artifacts directly; `ensemble: 1` so no duplication).
+[0m• [0mexcavate transaction-posting.p1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate transaction-posting.p1[90m Retrospec-Excavator Agent[0m
+The worker returned successfully: five artifacts written, 12 open questions, all anomaly classes verdicted. Now verifying what came back on disk, then running the completeness critic pass.
+[0m
+[0m$ [0mls -la retrospec/units/transaction-posting/ && wc -c retrospec/units/transaction-posting/*.md && .specify/extensions/retrospec/scripts/bash/lint.sh anchors retrospec/units/transaction-posting/
+total 168
+drwxr-xr-x  7 user  staff    224 19 sept. 22:27 .
+drwxr-xr-x  4 user  staff    128 19 sept. 22:25 ..
+-rw-r--r--  1 user  staff  40458 19 sept. 22:29 analysis.md
+-rw-r--r--  1 user  staff  14578 19 sept. 22:30 data-dictionary.md
+-rw-r--r--  1 user  staff   8064 19 sept. 22:30 entities.md
+-rw-r--r--  1 user  staff  11146 19 sept. 22:29 flows.md
+-rw-r--r--  1 user  staff   5179 19 sept. 22:27 questions.md
+   40458 retrospec/units/transaction-posting/analysis.md
+   14578 retrospec/units/transaction-posting/data-dictionary.md
+    8064 retrospec/units/transaction-posting/entities.md
+   11146 retrospec/units/transaction-posting/flows.md
+    5179 retrospec/units/transaction-posting/questions.md
+   79425 total
+lint anchors: PASS (581 checked, 0 violations)
+[0m
+All five artifacts verified on disk, anchors lint passes (581 anchors, 0 violations). Now dispatching the completeness critic pass per the phase contract.
+[0m• [0mcritic pass transaction-posting[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mcritic pass transaction-posting[90m Retrospec-Excavator Agent[0m
+The critic found two anchored gaps. Dispatching a targeted fix pass to close them, per the loop contract.
+[0m• [0mfix critic gaps transaction-posting[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mfix critic gaps transaction-posting[90m Retrospec-Excavator Agent[0m
+Both gaps closed. Re-running the anchors lint and a confirmation critic pass in parallel (loop until dry).
+[0m• [0mcritic recheck transaction-posting[90m Retrospec-Excavator Agent[0m
+[0m
+[0m$ [0m.specify/extensions/retrospec/scripts/bash/lint.sh anchors retrospec/units/transaction-posting/
+lint anchors: PASS (592 checked, 0 violations)
+[0m
+[0m✓ [0mcritic recheck transaction-posting[90m Retrospec-Excavator Agent[0m
+Critic loop is dry and anchors lint passes (592 anchors, 0 violations). Now the post-unit ledger steps: merge `entities.md` into `canonical.md#Entities`, append questions, update state, checkpoint. Reading the files involved.
+[0m→ [0mRead retrospec/ledger/canonical.md
+[0m→ [0mRead retrospec/questions.md
+[0m→ [0mRead retrospec/units/transaction-posting/entities.md
+[0m→ [0mRead retrospec/units/transaction-posting/questions.md
+The critic loop is dry, artifacts and lint pass. Now the ledger steps. Let me check the questions format doc (sanctioned by the skill for this step) before appending.
+[0m→ [0mRead .specify/extensions/retrospec/commands/questions.md
+Format confirmed. Now the three ledger edits: appending the `transaction-posting` entities section to `canonical.md`, appending the 12 questions as Q-010..Q-021 to `retrospec/questions.md`, and moving the unit to `units_done` in `state.json`.
+[0m
+[0m← [0mEdit retrospec/questions.md
+Index: <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/questions.md
+===================================================================
+--- <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/questions.md
++++ <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/questions.md
+@@ -102,4 +102,143 @@
+ - Affects: retrospec/units/interest-calculation/analysis.md (atomicity), spec.md not yet written
+ - Impact if unanswered: the rewrite's restart contract stays ○; must defer.
+ - Answer: _(human writes here)_
+ - Answered by: _(name/role, so provenance is attributable)_
++
++## Q-010 - Is `CBTRN01C` dead code to be dropped in a rewrite, a deliberately read-only verification pass, or scheduled by a runner outside this unit?
++- Status: OPEN
++- Context: `CBTRN01C` carries the header "Post the records from daily
++  transaction file." but performs display-only lookups (no WRITE/REWRITE;
++  whole program read), and no JCL in this packet executes it — POSTTRAN runs
++  `CBTRN02C`
++  [app/cbl/CBTRN01C.cbl:5, 156-197; app/jcl/POSTTRAN.jcl:23]
++- Affects: retrospec/units/transaction-posting/analysis.md (program disposition), spec.md not yet written
++- Impact if unanswered: the rewrite's disposition of `CBTRN01C` stays ○; must defer.
++- Answer: _(human writes here)_
++- Answered by: _(name/role, so provenance is attributable)_
++
++## Q-011 - Is the destructive rebuild of the transaction master (OPEN OUTPUT, then BKUP+SYSTRAN reload via COMBTRAN) the intended cycle, and what restart semantics apply if POSTTRAN or COMBTRAN fails in between?
++- Status: OPEN
++- Context: `CBTRN02C` opens the transaction master KSDS
++  `AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS` for OUTPUT (DISP=SHR), which under
++  VSAM semantics deletes all existing records — each posting run rebuilds
++  the master from only the current daily file. History is restored
++  downstream by COMBTRAN (`TRANSACT.BKUP(0)` + `SYSTRAN(0)` → REPRO), but the
++  producer of the BKUP generations is outside this packet
++  [app/cbl/CBTRN02C.cbl:256; app/jcl/POSTTRAN.jcl:28-29; app/jcl/COMBTRAN.jcl:23-26, 41-48]
++- Affects: retrospec/units/transaction-posting/analysis.md (master lifecycle), spec.md not yet written
++- Impact if unanswered: the rewrite's master-rebuild and restart contract stays ○; must defer.
++- Answer: _(human writes here)_
++- Answered by: _(name/role, so provenance is attributable)_
++
++## Q-012 - Should a failed account REWRITE (reason 109, never read by anything) reject the transaction, abend the run, or trigger compensation?
++- Status: OPEN
++- Context: a failed account `REWRITE` sets
++  `WS-VALIDATION-FAIL-REASON = 109` ('ACCOUNT RECORD NOT FOUND') which
++  nothing ever reads: the posting continues to the master WRITE, the
++  category balance is already updated, no reject record is written, no
++  abend [app/cbl/CBTRN02C.cbl:554-559, 440-442]
++- Affects: retrospec/units/transaction-posting/analysis.md (posting error handling), spec.md not yet written
++- Impact if unanswered: the rewrite's account-write failure handling stays ○; must defer.
++- Answer: _(human writes here)_
++- Answered by: _(name/role, so provenance is attributable)_
++
++## Q-013 - Is the credit limit intended to cap net current-cycle activity rather than the account balance?
++- Status: OPEN
++- Context: the overlimit check is `ACCT-CREDIT-LIMIT >= ACCT-CURR-CYC-CREDIT
++  - ACCT-CURR-CYC-DEBIT + DALYTRAN-AMT`; the account's outstanding
++  `ACCT-CURR-BAL` is never checked against the limit (it is only ADDED to at
++  posting) [app/cbl/CBTRN02C.cbl:403-413, 547]
++- Affects: retrospec/units/transaction-posting/analysis.md (overlimit rule), spec.md not yet written
++- Impact if unanswered: the rewrite's overlimit rule stays ○; must defer.
++- Answer: _(human writes here)_
++- Answered by: _(name/role, so provenance is attributable)_
++
++## Q-014 - What duplicate-id and restart/idempotency semantics must the rewrite provide for the transaction master's prime key?
++- Status: OPEN
++- Context: `TRAN-ID` is copied verbatim from the daily input and is the
++  master KSDS prime key; one duplicate id in the daily file aborts the whole
++  run mid-file (abend after earlier records' balances were already updated,
++  no rollback) [app/cbl/CBTRN02C.cbl:425, 562-578, 707-711]
++- Affects: retrospec/units/transaction-posting/analysis.md (duplicate handling), spec.md not yet written
++- Impact if unanswered: the rewrite's duplicate-key and idempotency contract stays ○; must defer.
++- Answer: _(human writes here)_
++- Answered by: _(name/role, so provenance is attributable)_
++
++## Q-015 - What is the format contract for `ACCT-EXPIRAION-DATE`, and should a transaction dated on the exact expiration date pass?
++- Status: OPEN
++- Context: the expiration decision `IF ACCT-EXPIRAION-DATE >=
++  DALYTRAN-ORIG-TS (1:10)` is an alphanumeric string compare whose correctness
++  depends on both fields being 'YYYY-MM-DD' (the 26-byte timestamps this unit
++  writes are DB2-format 'YYYY-MM-DD-HH.MM.SS.ffffff', but
++  `ACCT-EXPIRAION-DATE`'s format is declared in CVACT01Y, outside this
++  packet) [app/cbl/CBTRN02C.cbl:414-420; app/cpy/CVTRA06Y.cpy:16; app/cbl/CBTRN02C.cbl:160-174]
++- Affects: retrospec/units/transaction-posting/analysis.md (expiration rule), spec.md not yet written
++- Impact if unanswered: the rewrite's expiration rule and format contract stay ○; must defer.
++- Answer: _(human writes here)_
++- Answered by: _(name/role, so provenance is attributable)_
++
++## Q-016 - When a transaction fails several validations, should the reject record carry all failures or only the last one?
++- Status: OPEN
++- Context: when a transaction is both overlimit and expired, reason 103
++  overwrites reason 102 in the reject trailer (sequential checks, last writer
++  wins) [app/cbl/CBTRN02C.cbl:407-420, 180-182]
++- Affects: retrospec/units/transaction-posting/analysis.md (reject trailer semantics), spec.md not yet written
++- Impact if unanswered: the rewrite's reject-record contract stays ○; must defer.
++- Answer: _(human writes here)_
++- Answered by: _(name/role, so provenance is attributable)_
++
++## Q-017 - Which further validations did the owners intend (`* ADD MORE VALIDATIONS HERE`), and should malformed records be rejected instead of risking a data exception?
++- Status: OPEN
++- Context: the validation set is explicitly incomplete (only card-exists,
++  account-exists, overlimit, not-expired); open dimensions: merchant id,
++  category/type validity, amount bounds, currency. Non-numeric
++  `DALYTRAN-AMT` feeds `ADD`/`COMPUTE` unvalidated
++  [app/cbl/CBTRN02C.cbl:377, 403-405, 508, 527, 547]
++- Affects: retrospec/units/transaction-posting/analysis.md (validation set), spec.md not yet written
++- Impact if unanswered: the rewrite's validation set stays ○; must defer.
++- Answer: _(human writes here)_
++- Answered by: _(name/role, so provenance is attributable)_
++
++## Q-018 - What restart guarantees must the rewrite provide for the three-file posting (sync point per record, idempotent re-run, journaled compensation)?
++- Status: OPEN
++- Context: posting updates three files (category balance, account master,
++  transaction master) with no atomicity or checkpoint; an abend anywhere
++  mid-file leaves earlier transactions fully posted and the failing record's
++  partial state committed [app/cbl/CBTRN02C.cbl:440-442, 707-711]
++- Affects: retrospec/units/transaction-posting/analysis.md (atomicity), spec.md not yet written
++- Impact if unanswered: the rewrite's restart contract stays ○; must defer.
++- Answer: _(human writes here)_
++- Answered by: _(name/role, so provenance is attributable)_
++
++## Q-019 - Must the rewrite assume concurrent CICS access to account/master/balance data, and if so with what isolation?
++- Status: OPEN
++- Context: the transaction master is shared with CICS (`SHAREOPTIONS(2 3)`,
++  CEMT close/open steps), and `CBTRN02C` validates against an account record
++  it later REWRITEs with no record locking — a concurrent update between the
++  validation read and the posting rewrite is neither detected nor serialized
++  [app/jcl/TRANFILE.jcl:26-27,55,120-121; app/cbl/CBTRN02C.cbl:395-413, 547-554]
++- Affects: retrospec/units/transaction-posting/analysis.md (concurrency), spec.md not yet written
++- Impact if unanswered: the rewrite's isolation requirements stay ○; must defer.
++- Answer: _(human writes here)_
++- Answered by: _(name/role, so provenance is attributable)_
++
++## Q-020 - Is the intended reconciliation metric posted-only, and should the rewrite's counters separate posted from rejected?
++- Status: OPEN
++- Context: `WS-TRANSACTION-COUNT` is incremented before validation, so the
++  closing display 'TRANSACTIONS PROCESSED :' includes rejected records
++  [app/cbl/CBTRN02C.cbl:206, 214, 227-228]
++- Affects: retrospec/units/transaction-posting/analysis.md (counters), spec.md not yet written
++- Impact if unanswered: the rewrite's reconciliation metric stays ○; must defer.
++- Answer: _(human writes here)_
++- Answered by: _(name/role, so provenance is attributable)_
++
++## Q-021 - If `CBTRN01C` is kept at all, must the PAN echo to SYSOUT be suppressed and the loop-tail re-lookup fixed?
++- Status: OPEN
++- Context: `CBTRN01C` echoes every daily record (16-byte card numbers
++  included) to SYSOUT, and its final EOF iteration re-looks-up the last
++  record (guard covers only the DISPLAY)
++  [app/cbl/CBTRN01C.cbl:164-186]
++- Affects: retrospec/units/transaction-posting/analysis.md (CBTRN01C defects), spec.md not yet written
++- Impact if unanswered: the rewrite's handling of `CBTRN01C`'s echo and loop-tail stays ○; must defer.
++- Answer: _(human writes here)_
++- Answered by: _(name/role, so provenance is attributable)_
+
+[0m
+[0m← [0mEdit retrospec/ledger/canonical.md
+Index: <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/ledger/canonical.md
+===================================================================
+--- <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/ledger/canonical.md
++++ <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/ledger/canonical.md
+@@ -55,4 +55,67 @@
+ 
+ - `ACCOUNT-RECORD` (copybook CVACT01Y) ◐ by usage in `CBACT04C` [app/cbl/CBACT04C.cbl:112, 373, 356]; fields used: `ACCT-GROUP-ID`, `ACCT-CURR-BAL`, `ACCT-CURR-CYC-CREDIT`, `ACCT-CURR-CYC-DEBIT`, `ACCT-ID` ● [app/cbl/CBACT04C.cbl:210, 352-354, 486] — declarations ○ (outside packet; owning unit: account-management)
+ - `CARD-XREF-RECORD` (copybook CVACT03Y) ◐ by usage in `CBACT04C` [app/cbl/CBACT04C.cbl:102, 394]; field used here: `XREF-CARD-NUM` ● [app/cbl/CBACT04C.cbl:495] — declaration ○ (outside packet; owning unit: account-management)
+ - `TRAN-RECORD` (copybook CVTRA05Y) ◐ by usage in `CBACT04C` [app/cbl/CBACT04C.cbl:117, 500]; fields written: `TRAN-ID`, `TRAN-TYPE-CD`, `TRAN-CAT-CD`, `TRAN-SOURCE`, `TRAN-DESC`, `TRAN-AMT`, `TRAN-MERCHANT-ID`, `TRAN-MERCHANT-NAME`, `TRAN-MERCHANT-CITY`, `TRAN-MERCHANT-ZIP`, `TRAN-CARD-NUM`, `TRAN-ORIG-TS`, `TRAN-PROC-TS` ● [app/cbl/CBACT04C.cbl:476-498] — declaration ○ (outside packet; owning unit: transaction-posting)
++
++### transaction-posting
++
++#### Programs
++
++- `CBTRN01C` — batch daily transaction verification program (display-only lookups; not executed by any JCL in this unit) ● [app/cbl/CBTRN01C.cbl:23]
++- `CBTRN02C` — batch daily transaction posting program (validates and posts to master, account and category balances) ● [app/cbl/CBTRN02C.cbl:23]
++
++#### Records / structures owned by this unit
++
++- `TRAN-RECORD` — transaction master record (RECLN = 350) ● [app/cpy/CVTRA05Y.cpy:2-4] — supplies the declaration listed in the interest-calculation section above as "outside packet; owning unit: transaction-posting"
++  - `TRAN-ID PIC X(16)` ● [app/cpy/CVTRA05Y.cpy:5]
++  - `TRAN-TYPE-CD PIC X(02)` ● [app/cpy/CVTRA05Y.cpy:6]
++  - `TRAN-CAT-CD PIC 9(04)` ● [app/cpy/CVTRA05Y.cpy:7]
++  - `TRAN-SOURCE PIC X(10)` ● [app/cpy/CVTRA05Y.cpy:8]
++  - `TRAN-DESC PIC X(100)` ● [app/cpy/CVTRA05Y.cpy:9]
++  - `TRAN-AMT PIC S9(09)V99` ● [app/cpy/CVTRA05Y.cpy:10]
++  - `TRAN-MERCHANT-ID PIC 9(09)` ● [app/cpy/CVTRA05Y.cpy:11]
++  - `TRAN-MERCHANT-NAME PIC X(50)` ● [app/cpy/CVTRA05Y.cpy:12]
++  - `TRAN-MERCHANT-CITY PIC X(50)` ● [app/cpy/CVTRA05Y.cpy:13]
++  - `TRAN-MERCHANT-ZIP PIC X(10)` ● [app/cpy/CVTRA05Y.cpy:14]
++  - `TRAN-CARD-NUM PIC X(16)` ● [app/cpy/CVTRA05Y.cpy:15]
++  - `TRAN-ORIG-TS PIC X(26)` ● [app/cpy/CVTRA05Y.cpy:16]
++  - `TRAN-PROC-TS PIC X(26)` ● [app/cpy/CVTRA05Y.cpy:17]
++- `DALYTRAN-RECORD` — daily transaction input record (RECLN = 350; "Data-structure for DALYTRANsaction record", source spelling preserved) ● [app/cpy/CVTRA06Y.cpy:2-4]
++  - `DALYTRAN-ID PIC X(16)` … `DALYTRAN-PROC-TS PIC X(26)`, `FILLER PIC X(20)` — same 14-field shape as `TRAN-RECORD` with `DALYTRAN-` prefixes ● [app/cpy/CVTRA06Y.cpy:5-18]
++- Reject record structures owned by `CBTRN02C`:
++  - `FD-REJS-RECORD` = `FD-REJECT-RECORD PIC X(350)` + `FD-VALIDATION-TRAILER PIC X(80)` ● [app/cbl/CBTRN02C.cbl:81-84]
++  - `REJECT-RECORD` = `REJECT-TRAN-DATA PIC X(350)` + `VALIDATION-TRAILER PIC X(80)` ● [app/cbl/CBTRN02C.cbl:176-178]
++  - `WS-VALIDATION-TRAILER` = `WS-VALIDATION-FAIL-REASON PIC 9(04)` + `WS-VALIDATION-FAIL-REASON-DESC PIC X(76)` ● [app/cbl/CBTRN02C.cbl:180-182]
++- FD-level record structures owned by `CBTRN02C` ● [app/cbl/CBTRN02C.cbl:66-97]: `FD-TRAN-RECORD` (with `FD-TRAN-ID`, `FD-CUST-DATA`), `FD-TRANFILE-REC` (with `FD-TRANS-ID`, `FD-ACCT-DATA`), `FD-XREFFILE-REC` (with `FD-XREF-CARD-NUM`, `FD-XREF-DATA`), `FD-REJS-RECORD`, `FD-ACCTFILE-REC` (with `FD-ACCT-ID`, `FD-ACCT-DATA`), `FD-TRAN-CAT-BAL-RECORD` (with `FD-TRAN-CAT-KEY` = `FD-TRANCAT-ACCT-ID`/`FD-TRANCAT-TYPE-CD`/`FD-TRANCAT-CD`, and `FD-FD-TRAN-CAT-DATA`)
++- FD-level record structures owned by `CBTRN01C` ● [app/cbl/CBTRN01C.cbl:66-94]: `FD-TRAN-RECORD`, `FD-CUSTFILE-REC` (with `FD-CUST-ID`, `FD-CUST-DATA`), `FD-XREFFILE-REC`, `FD-CARDFILE-REC` (with `FD-CARD-NUM`, `FD-CARD-DATA`), `FD-ACCTFILE-REC`, `FD-TRANFILE-REC`
++  - NAME CONFLICT with `CBACT04C` (interest-calculation section above): identical `FD-TRAN-CAT-BAL-RECORD`/`FD-XREFFILE-REC`/`FD-ACCTFILE-REC`/`FD-TRANFILE-REC`/`FD-TRAN-RECORD` declarations in separate programs — names recorded verbatim in both units, never renamed ◐
++
++#### Working structures owned by this unit
++
++- Working structures owned by `CBTRN02C` ● [app/cbl/CBTRN02C.cbl:131-190]: `APPL-RESULT` (88s `APPL-AOK`, `APPL-EOF`), `END-OF-FILE`, `ABCODE`, `TIMING`, `COBOL-TS`, `DB2-FORMAT-TS` (+ `DB2-STREEP-1/-2/-3`, `DB2-DOT-1/-2/-3`, `DB2-REST` redefines), `WS-COUNTERS` (`WS-TRANSACTION-COUNT`, `WS-REJECT-COUNT`, `WS-TEMP-BAL`), `WS-FLAGS` (`WS-CREATE-TRANCAT-REC`), `IO-STATUS`/`TWO-BYTES-BINARY`/`TWO-BYTES-ALPHA`/`IO-STATUS-04`
++- Working structures owned by `CBTRN01C` ● [app/cbl/CBTRN01C.cbl:129-151]: `APPL-RESULT` (88s as above), `END-OF-DAILY-TRANS-FILE`, `ABCODE`, `TIMING`, `WS-MISC-VARIABLES` (`WS-XREF-READ-STATUS`, `WS-ACCT-READ-STATUS`), `IO-STATUS`/`TWO-BYTES-*`/`IO-STATUS-04`
++
++#### Files / datasets owned or used by this unit
++
++- `AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS` — transaction master KSDS (KEYS(16 0), RECORDSIZE(350 350), SHAREOPTIONS(2 3), ERASE; defined/provisioned by this unit's TRANFILE.jcl, wiped-and-written by CBTRN02C, reloaded by this unit's COMBTRAN.jcl) ● [app/jcl/TRANFILE.jcl:49-62]
++- `AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS.DATA` / `.INDEX` — cluster components ● [app/jcl/TRANFILE.jcl:59-62]
++- `AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX` (+ `.DATA`/`.INDEX`) — alternate index on processed timestamp (KEYS(26 304), NONUNIQUEKEY, UPGRADE) ● [app/jcl/TRANFILE.jcl:82-91] [app/jcl/TRANIDX.jcl:25-34]
++- `AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX.PATH` — AIX path ● [app/jcl/TRANFILE.jcl:99-101] [app/jcl/TRANIDX.jcl:42-44]
++- `AWS.M2.CARDDEMO.TRANSACT.COMBINED` — generation data group of merged transaction files (this run creates `(+1)`) ● [app/jcl/COMBTRAN.jcl:33-37]
++- `AWS.M2.CARDDEMO.TRANSACT.BKUP` — backup GDG read as `(0)` by COMBTRAN; producer outside this unit ● [app/jcl/COMBTRAN.jcl:23-24]
++- `AWS.M2.CARDDEMO.DALYTRAN.PS` — daily transaction input (producer outside this unit) ● [app/jcl/POSTTRAN.jcl:30-31]
++- `AWS.M2.CARDDEMO.DALYTRAN.PS.INIT` — initial seed for the master REPRO ● [app/jcl/TRANFILE.jcl:69-70]
++- `AWS.M2.CARDDEMO.DALYREJS` — daily rejects GDG (LIMIT(5), SCRATCH; defined by this unit's DALYREJS.jcl; POSTTRAN creates `(+1)` LRECL=430) ● [app/jcl/DALYREJS.jcl:24-28] [app/jcl/POSTTRAN.jcl:34-38]
++- `AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS` — card/account xref KSDS, read by prime key ● [app/jcl/POSTTRAN.jcl:32-33]
++- `AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS` — account master KSDS, read by CBTRN01C, read+REWRITEn by CBTRN02C ● [app/jcl/POSTTRAN.jcl:39-40]
++- `AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS` — transaction-category balance KSDS, read+WRITE/REWRITE by CBTRN02C (consumed by the interest-calculation unit) ● [app/jcl/POSTTRAN.jcl:41-42]
++- `AWS.M2.CARDDEMO.LOADLIB` — load library for the POSTTRAN EXEC ● [app/jcl/POSTTRAN.jcl:24-25]
++- CICS resource names referenced (not datasets): `TRANSACT`, `CXACAIX` in region `CICSAWSA` ● [app/jcl/TRANFILE.jcl:26-27] [app/jcl/TRANFILE.jcl:120-121]
++
++#### Records referenced but declared outside this unit's packet
++
++- `CARD-XREF-RECORD` (copybook CVACT03Y) ◐ by usage in both programs [app/cbl/CBTRN01C.cbl:109] [app/cbl/CBTRN02C.cbl:112]; fields used: `XREF-CARD-NUM`, `XREF-ACCT-ID`, `XREF-CUST-ID` ● [app/cbl/CBTRN01C.cbl:171] [app/cbl/CBTRN01C.cbl:175] [app/cbl/CBTRN01C.cbl:237-238] [app/cbl/CBTRN02C.cbl:382] [app/cbl/CBTRN02C.cbl:394] [app/cbl/CBTRN02C.cbl:469] [app/cbl/CBTRN02C.cbl:505] — declarations ○ (outside packet; owning unit: account-management)
++- `ACCOUNT-RECORD` (copybook CVACT01Y) ◐ by usage in both programs [app/cbl/CBTRN01C.cbl:119] [app/cbl/CBTRN02C.cbl:121]; fields used: `ACCT-ID`, `ACCT-CREDIT-LIMIT`, `ACCT-CURR-CYC-CREDIT`, `ACCT-CURR-CYC-DEBIT`, `ACCT-EXPIRAION-DATE` (source spelling), `ACCT-CURR-BAL` ● [app/cbl/CBTRN01C.cbl:175] [app/cbl/CBTRN01C.cbl:242] [app/cbl/CBTRN02C.cbl:403-407] [app/cbl/CBTRN02C.cbl:414] [app/cbl/CBTRN02C.cbl:547] — declarations ○ (outside packet; owning unit: account-management)
++- `TRAN-CAT-BAL-RECORD` (copybook CVTRA01Y) ◐ by usage in CBTRN02C [app/cbl/CBTRN02C.cbl:126] [app/cbl/CBTRN02C.cbl:474]; fields used: `TRANCAT-ACCT-ID`, `TRANCAT-TYPE-CD`, `TRANCAT-CD`, `TRAN-CAT-BAL` ● [app/cbl/CBTRN02C.cbl:505-508] [app/cbl/CBTRN02C.cbl:527] — declarations recorded in the interest-calculation section above
++- `CUSTOMER-RECORD` (copybook CVCUS01Y) — copied into CBTRN01C, never referenced ● copy [app/cbl/CBTRN01C.cbl:104], no usage ○ (outside packet; owning unit: customer-data-management)
++- `CARD-RECORD` (copybook CVACT02Y) — copied into CBTRN01C, never referenced ● copy [app/cbl/CBTRN01C.cbl:114], no usage ○ (outside packet; owning unit: card-management)
+
+[0m
+[0m← [0mEdit retrospec/state.json
+Index: <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/state.json
+===================================================================
+--- <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/state.json
++++ <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/state.json
+@@ -33,12 +33,12 @@
+   "checkpoint": "451efc022be2ab2d49fcce5cce03a327c1048a7a"
+ },
+ "excavate": {
+   "units_done": [
+-    "interest-calculation"
++    "interest-calculation",
++    "transaction-posting"
+   ],
+   "units_remaining": [
+-    "transaction-posting",
+     "authentication-and-session"
+   ],
+   "status": "in_progress",
+   "gate": {
+
+[0m
+All ledger updates applied. Running the checkpoint (runs the lints, records state, commits).
+[0m$ [0m.specify/extensions/retrospec/scripts/bash/checkpoint.sh excavate "transaction-posting"
+--- gate excavate: anchors
+lint anchors: PASS (839 checked, 0 violations)
+--- gate excavate: excavation
+  scope: 3 of 15 declared unit(s) - interest-calculation, transaction-posting, authentication-and-session
+  the other unit(s) are OUT OF SCOPE by declaration, not excavated; this PASS is not full coverage
+  FAIL authentication-and-session: no analysis.md - the unit was never excavated (9 file(s) unread)
+lint excavation: FAIL (2 checked, 1 violations)
+--- gate excavate: state
+lint state: PASS (3 checked, 0 violations)
+gate excavate: FAIL (excavation) - the phase is NOT complete; fix the violations above and re-run the checkpoint
+checkpoint(excavate): BLOCKED - gate failed, phase left in_progress. Fix the violations above and run this again; nothing was committed and nothing was marked completed.
+[0m
+The gate ran: transaction-posting's anchors pass (839 checked, 0 violations) and state passes, but the phase gate is blocked because `authentication-and-session` (the other in-scope unit, not part of this request) is still unexcavated. Let me check how the previous unit's checkpoint was handled and what the script's options are.
+[0m$ [0msed -n 1,80p .specify/extensions/retrospec/scripts/bash/checkpoint.sh
+#!/usr/bin/env bash
+# Wrapper: gate-aware checkpoint. Runs the phase's deterministic gate, commits
+# retrospec/ + specs/ (never the analyzed source), and is the ONLY writer of
+# retrospec/state.json phase status.
+# Exit 1 = gate failed: phase left in_progress, nothing committed.
+# Usage: checkpoint.sh <phase> [message] [--state PATH] [--dry-run]
+set -euo pipefail
+exec python3 "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../python/checkpoint.py" "$@"
+[0m
+[0m$ [0mgit log --oneline -10 && git status --short
+451efc0 retrospec(survey): re-checkpoint on stripped repo
+b398269 retrospec(init): re-checkpoint on stripped repo
+1dc85b7 fix : appel du controle de conformite
+5be655f prep R9 : GLM 5.3 via mistral-glm, controle de conformite apres la 1re unite
+ecfb7c5 prep replique de stripped-carddemo-rs0.7-glm52
+ M bench/check.sh
+ M drive.sh
+ M retrospec/ledger/canonical.md
+ M retrospec/questions.md
+ M retrospec/state.json
+?? drive.log
+?? retrospec/units/transaction-posting/
+[0m
+The checkpoint is blocked by the phase gate because the other in-scope unit isn't excavated yet — and notably, no excavate checkpoint exists for `interest-calculation` either (same block). Let me check the script's semantics to see how per-unit progress is meant to be recorded.
+[0m$ [0msed -n 1,120p .specify/extensions/retrospec/scripts/python/checkpoint.py
+#!/usr/bin/env python3
+"""Gate-aware checkpoint: the ONLY writer of retrospec/state.json phase status.
+
+Usage:
+  checkpoint.py PHASE [MESSAGE] [--state PATH] [--dry-run]
+
+A phase is not complete because the agent remembers finishing it. It is
+complete because the deterministic gate for that phase passes and a commit
+exists. So this script, not the agent, decides and records it:
+
+  1. NORMALISE - recompute every derived counter in state.json from
+     claims.json, and demote any phase whose `completed` rests on a checkpoint
+     that is not a real commit (observed: "verify-completed-all-steps-
+     20260725" written where a sha belongs, while the phase's lints failed
+     with 302 violations and the site published "Trust Level: HIGH").
+  2. GATE      - run `lint.py gate PHASE`. On FAIL: record `in_progress` plus
+     the failing lints and exit 1. Nothing is committed, nothing is marked
+     completed, and `status`/`run` resume from exactly there.
+  3. COMMIT    - stage retrospec/ + specs/ (never the analysed source) and
+     commit.
+  4. RECORD    - write status=completed with the REAL sha and a UTC timestamp.
+
+Agents must never edit state.json themselves: every field this script writes
+is derived, and a derived field written by hand is narration.
+
+Exit code 0 = checkpointed, 1 = gate failed (phase left in_progress),
+2 = usage/environment error.
+"""
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lint  # noqa: E402  (same-directory sibling, no package)
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def git(*argv):
+    return subprocess.run(["git", *argv], capture_output=True, text=True)
+
+
+def in_git_repo():
+    try:
+        return git("rev-parse", "--git-dir").returncode == 0
+    except OSError:
+        return False
+
+
+def load_state(path):
+    if not path.is_file():
+        return {"version": 1, "phases": {}}
+    try:
+        state = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        print(f"checkpoint: {path} is not valid JSON ({e}) - refusing to "
+              "overwrite it; repair or delete it first", file=sys.stderr)
+        sys.exit(2)
+    state.setdefault("phases", {})
+    return state
+
+
+def save_state(path, state):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def normalise(state, corrections):
+    """Replace hand-written derived values with recomputed ones. Every change
+    is reported: a silent correction would hide the same failure it fixes."""
+    claims = lint.load_claims()
+    if claims is not None:
+        truth = lint.recount_claims(claims)
+        found = []
+        lint._walk_counters(state, found)
+        for where, key, value in found:
+            expected = truth.get(key)
+            if expected is None:
+                corrections.append(f"{where}: dropped '{key}' (not a recomputable counter)")
+                _unset(state, where)
+            elif expected != value:
+                corrections.append(f"{where}: {value} -> {expected} (ledger recount)")
+                _set(state, where, expected)
+        state["ledger"] = {"claims": truth, "recounted_at": now()}
+
+    cfg = lint.load_config()
+    want_sha = lint.git_object_exists("HEAD") and \
+        lint.cfg_bool(cfg, "output.git_checkpoints", True)
+    for name, entry in state["phases"].items():
+        if not isinstance(entry, dict) or entry.get("status") != "completed":
+            continue
+        cp = entry.get("checkpoint")
+        if cp is None and not want_sha:
+            continue  # this run is configured not to commit
+        real = bool(isinstance(cp, str) and re.fullmatch(r"[0-9a-f]{7,40}", cp)) \
+            and lint.git_object_exists(cp)
+        if not real:
+            entry["status"] = "in_progress"
+            entry["demoted_reason"] = (
+                f"checkpoint '{cp}' is not a commit in this repository - the "
+                "phase was marked completed without being checkpointed")
+            entry.pop("checkpoint", None)
+            corrections.append(
+                f"phases.{name}: completed -> in_progress ({entry['demoted_reason']})")
+
+
+def _split(where):
+    """'state.phases.verify.claims_total' -> ['phases', 'verify', 'claims_total']
+    (list indices arrive as 'state.batches[2].claims_total')."""
+    return [p for p in where.replace("[", ".").replace("]", "").split(".")[1:] if p]
+
+
+def _resolve(state, parts):
+    node = state
+    for p in parts:
+[0m
+[0m$ [0msed -n 120,260p .specify/extensions/retrospec/scripts/python/checkpoint.py
+for p in parts:
+        node = node[int(p)] if isinstance(node, list) else node[p]
+    return node
+
+
+def _set(state, where, value):
+    parts = _split(where)
+    node = _resolve(state, parts[:-1])
+    key = parts[-1]
+    if isinstance(node, list):
+        node[int(key)] = value
+    else:
+        node[key] = value
+
+
+def _unset(state, where):
+    parts = _split(where)
+    node = _resolve(state, parts[:-1])
+    if isinstance(node, dict):
+        node.pop(parts[-1], None)
+
+
+def main(argv):
+    argv = list(argv)
+    state_path = Path("retrospec/state.json")
+    if "--state" in argv:
+        i = argv.index("--state")
+        if i + 1 >= len(argv):
+            print("checkpoint: --state needs a path", file=sys.stderr)
+            return 2
+        state_path = Path(argv[i + 1])
+        del argv[i:i + 2]
+    flags = {a for a in argv if a.startswith("--")}
+    args = [a for a in argv if not a.startswith("--")]
+    if not args:
+        print(__doc__, file=sys.stderr)
+        return 2
+    phase, message = args[0], (args[1] if len(args) > 1 else "checkpoint")
+
+    cfg = lint.load_config()
+    if lint.gate_steps(phase, cfg) is None:
+        print(f"checkpoint: unknown phase '{phase}' (expected one of "
+              f"{', '.join(lint.PHASE_ORDER)})", file=sys.stderr)
+        return 2
+    dry = "--dry-run" in flags
+    state = load_state(state_path)
+
+    # 1. Normalise before gating: the gate must judge the real numbers, and a
+    #    fabricated checkpoint must not block the pipeline forever - it demotes
+    #    the phase so the run re-drives it.
+    corrections = []
+    normalise(state, corrections)
+    for c in corrections:
+        print(f"checkpoint: CORRECTED {c}")
+    if not dry:
+        save_state(state_path, state)
+
+    # 2. Gate. The prefix rule is part of it: a phase cannot be completed over
+    #    an earlier one that is not - which is also how a pre-0.5 workspace
+    #    migrates, since normalise() just demoted every phase that never got a
+    #    real commit. Re-checkpoint them in order; each one re-gates the
+    #    artifacts already on disk, so a phase that genuinely passed costs
+    #    seconds.
+    unfinished = [p for p in lint.PHASE_ORDER[:lint.PHASE_ORDER.index(phase)]
+                  if (state["phases"].get(p) or {}).get("status")
+                  not in ("completed", "skipped")
+                  and not lint.phase_disabled(p, cfg)]
+    rc = lint.run_gate(phase)
+    if unfinished:
+        print(f"--- gate {phase}: prefix")
+        print(f"  FAIL earlier phase(s) not completed: {', '.join(unfinished)} - "
+              f"checkpoint them first ({' then '.join(unfinished)})")
+        rc = 1
+    entry = state["phases"].setdefault(phase, {})
+
+    # An intermediate checkpoint (one unit of a multi-unit phase) commits work
+    # WITHOUT completing the phase. Explicit via --progress, and automatic
+    # while the phase still declares a remainder - so a per-unit commit can
+    # never leave the phase looking finished after its first unit.
+    remainder = [k for k in ("units_remaining", "lenses_remaining", "claims_remaining")
+                 if entry.get(k)]
+    progress = "--progress" in flags or bool(remainder)
+
+    if rc != 0:
+        entry["status"] = "in_progress"
+        entry["gate"] = {"result": "fail", "checked_at": now()}
+        entry.pop("checkpoint", None)
+        entry.pop("completed_at", None)
+        if not dry:
+            save_state(state_path, state)
+        print(f"checkpoint({phase}): BLOCKED - gate failed, phase left "
+              "in_progress. Fix the violations above and run this again; "
+              "nothing was committed and nothing was marked completed.")
+        return 1
+
+    # 3. Commit.
+    sha = None
+    git_checkpoints = lint.cfg_bool(cfg, "output.git_checkpoints", True)
+    if not in_git_repo():
+        print("checkpoint: not a git repository - recording without a commit")
+    elif not git_checkpoints:
+        print("checkpoint: output.git_checkpoints is false - recording without a commit")
+    elif dry:
+        print(f"checkpoint({phase}): dry run, not committing")
+    else:
+        # Only the outputs, never the analysed source - and only the paths that
+        # exist: `git add specs` on a run that has not reached specify yet fails
+        # the whole call, staging nothing (the silent no-op this replaces).
+        tracked = [p for p in (cfg.get("output.workspace") or "retrospec",
+                               cfg.get("output.specs_dir") or "specs")
+                   if Path(p).exists()]
+        if tracked:
+            add = git("add", "-A", "--", *tracked)
+            if add.returncode != 0:
+                print(f"checkpoint: git add failed: {add.stderr.strip()}", file=sys.stderr)
+                return 2
+        if git("diff", "--cached", "--quiet").returncode == 0:
+            head = git("rev-parse", "HEAD")
+            sha = head.stdout.strip() if head.returncode == 0 else None
+            print(f"checkpoint({phase}): nothing to commit, reusing {(sha or '?')[:8]}")
+        else:
+            c = git("commit", "-q", "-m", f"retrospec({phase}): {message}")
+            if c.returncode != 0:
+                print(f"checkpoint: commit failed: {c.stderr.strip()}", file=sys.stderr)
+                return 2
+            sha = git("rev-parse", "HEAD").stdout.strip()
+            print(f"checkpoint({phase}): {sha[:8]}")
+
+    # 4. Record.
+    entry["gate"] = {"result": "pass", "checked_at": now()}
+    entry.pop("demoted_reason", None)
+    if progress:
+        entry["status"] = "in_progress"
+        entry.pop("checkpoint", None)
+        entry.pop("completed_at", None)
+        why = (f"remainder: {', '.join(remainder)}" if remainder else "--progress")
+        print(f"checkpoint({phase}): work committed, phase still in_progress ({why})")
+        if not dry:
+            save_state(state_path, state)
+        return 0
+    entry["status"] = "completed"
+[0m
+The script's design is now clear: the gate must pass for any commit, and the excavate gate hard-fails while any in-scope unit is missing — so per-unit commits for this phase only land once the last scope unit is excavated (same reason `interest-calculation` has no excavate checkpoint in the log). This is expected behavior, not a failure of this unit's work. Let me verify the final state.
+[0m→ [0mRead retrospec/state.json
+`transaction-posting` excavation is complete. Report:
+
+| Unit | Packets | Est. tokens | Artifacts | Anchor lint | Open questions |
+|---|---|---|---|---|---|
+| transaction-posting | 1 (`transaction-posting.p1`) | 25,749 | 5/5 written | PASS — 592 anchors, 0 violations (839 gate-wide) | 12 |
+
+- **Execution**: measured `subagents-rw`; 4 subagent dispatches (excavation → critic → targeted fix → critic re-check). No source read by the orchestrator.
+- **Critic loop**: round 1 found 2 anchored gaps (D4 verdict missing three capacity limits: `SPACE=(CYL,(1,1),RLSE)` in POSTTRAN/COMBTRAN, inverted `CYLINDERS(5,1)` in TRANIDX; plus wrong anchor spans in entities.md) → fixed → round 2 **DRY**.
+- **Coverage**: both critical programs (`CBTRN01C.cbl`, `CBTRN02C.cbl`) read end to end; 12/12 anomaly classes verdicted. **No ▲ windowed or ▲ partial reads.**
+- **Ledger**: entities merged into `canonical.md#Entities` (FD-name conflict with `CBACT04C` recorded, names verbatim); 12 questions appended as Q-010..Q-021; state.json moved the unit to `units_done`.
+- **Checkpoint**: **BLOCKED, by design** — the excavate phase gate fails while `authentication-and-session` (in scope, outside this request) remains unexcavated, so nothing was committed and the phase stays `in_progress` (same state `interest-calculation` sits in). The unit's work is intact in the working tree and will be committed by the first passing checkpoint.
+
+Next command: `/speckit.retrospec.excavate authentication-and-session` to finish the phase, then `/speckit.retrospec.interpret`.
+[22:38:24] DONE excavate transaction-posting (rc=0, 5/5 artefacts)
+[22:38:24] RUN  excavate authentication-and-session
+[0m
+> build · zai-glm-5-3
+[0m
+[0m→ [0mRead retrospec-config.yml
+[0m→ [0mRead retrospec/ledger/units.json
+[0m→ [0mRead retrospec/ledger/packets.json
+[0m→ [0mRead retrospec/state.json
+[0m✱ [0mGrep "authentication-and-session"[90m in retrospec/decomposition.md · 5 matches[0m
+[0m
+[0m$ [0m.specify/extensions/retrospec/scripts/bash/packets.sh check
+packets check: PASS (26 packets checked, 0 violations)
+[0m
+[0m$ [0m.specify/extensions/retrospec/scripts/bash/probe.sh check
+probe: no armed probe at retrospec/ledger/.probe/expected.json - run `probe.py arm` first
+[0m
+[0m✱ [0mGlob "retrospec/decomposition.md"[90m 0 matches[0m
+[0m
+[0m$ [0mls retrospec/ retrospec/ledger/ retrospec/units/ 2>&1; ls retrospec/ledger/skeletons 2>/dev/null | head -5
+retrospec/:
+ledger
+questions.md
+state.json
+units
+
+retrospec/ledger/:
+canonical.md
+communities.json
+frozen
+graph.json
+inventory.json
+packets.json
+substrate
+units.json
+
+retrospec/units/:
+interest-calculation
+transaction-posting
+[0m
+`packets.sh check` passes (plan already frozen for this model), state confirms: mode `subagents-rw` (measured, recorded in state.json), `authentication-and-session` is the only unit remaining, one packet (`p1`, ~11.2k tokens, no windowed files). No `retrospec/decomposition.md` exists, so the unit block comes from `units.json`.
+[0m✱ [0mGlob ".specify/extensions/retrospec/references/*.md"[90m 0 matches[0m
+[0m✱ [0mGlob "retrospec/**/anomaly-candidates.json"[90m 0 matches[0m
+[0m
+[0m$ [0mfind retrospec -name "*anomaly*" 2>/dev/null; find . -maxdepth 3 -name "anomaly-candidates.json" -not -path "*/node_modules/*" 2>/dev/null
+(no output)
+[0m
+[0m$ [0mls -la .specify/extensions/retrospec/ 2>&1; ls .specify/extensions/retrospec/references/ 2>&1; ls .specify/extensions/retrospec/scripts/bash/ 2>&1 | head -20
+total 240
+drwxr-xr-x  14 user  staff    448 19 sept. 22:09 .
+drwxr-xr-x   4 user  staff    128 19 sept. 22:09 ..
+-rw-r--r--   1 user  staff   8196 19 sept. 22:09 .DS_Store
+-rw-r--r--   1 user  staff    100 19 sept. 22:09 .gitignore
+[retiré : répertoire de développement — partie non publiée du harnais, voir PROVENANCE.md]
+-rw-r--r--   1 user  staff  37112 19 sept. 22:09 CHANGELOG.md
+drwxr-xr-x  12 user  staff    384 19 sept. 22:09 commands
+-rw-r--r--   1 user  staff   4548 19 sept. 22:09 extension.yml
+-rw-r--r--   1 user  staff   1082 19 sept. 22:09 LICENSE
+[retiré : note de développement — partie non publiée du harnais, voir PROVENANCE.md]
+-rw-r--r--   1 user  staff  16592 19 sept. 22:09 README.md
+drwxr-xr-x  15 user  staff    480 19 sept. 22:09 references
+-rw-r--r--   1 user  staff  13368 19 sept. 22:09 retrospec-config.template.yml
+drwxr-xr-x   5 user  staff    160 19 sept. 22:09 scripts
+anomaly-checklist.md
+anomaly-patterns.json
+completeness-critic.md
+confidence.md
+decomposition.md
+dialects.json
+excavation-protocol.md
+execution-model.md
+okf-profile.md
+optional-sections.md
+output-layout.md
+substrate-pipeline.md
+verification.md
+anomaly-scan.sh
+checkpoint.sh
+inventory.sh
+lint.sh
+packets.sh
+parse.sh
+probe.sh
+site.sh
+[0m
+No `anomaly-candidates.json` exists in this workspace (the anomaly references live in the extension's `references/`; the worker's protocol governs their use). Plan is checked, mode is measured (`subagents-rw`), ensemble is 1 (off). Dispatching the single packet to a `retrospec-excavator` worker now — this is the whole action of this step.
+[0m• [0mexcavate authentication-and-session.p1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate authentication-and-session.p1[90m Retrospec-Excavator Agent[0m
+Worker returned: five artifacts written, 5 open questions. Verifying the files and running the `anchors` lint.
+[0m
+[0m$ [0mls -la retrospec/units/authentication-and-session/ && wc -l retrospec/units/authentication-and-session/*.md
+total 136
+drwxr-xr-x  7 user  staff    224 19 sept. 22:43 .
+drwxr-xr-x  5 user  staff    160 19 sept. 22:42 ..
+-rw-r--r--  1 user  staff  32316 19 sept. 22:45 analysis.md
+-rw-r--r--  1 user  staff  15687 19 sept. 22:44 data-dictionary.md
+-rw-r--r--  1 user  staff   3685 19 sept. 22:44 entities.md
+-rw-r--r--  1 user  staff   9417 19 sept. 22:44 flows.md
+-rw-r--r--  1 user  staff   1919 19 sept. 22:44 questions.md
+     212 retrospec/units/authentication-and-session/analysis.md
+     186 retrospec/units/authentication-and-session/data-dictionary.md
+      37 retrospec/units/authentication-and-session/entities.md
+      94 retrospec/units/authentication-and-session/flows.md
+       9 retrospec/units/authentication-and-session/questions.md
+     538 total
+[0m
+[0m$ [0m.specify/extensions/retrospec/scripts/bash/lint.sh anchors retrospec/units/authentication-and-session/
+lint anchors: PASS (478 checked, 0 violations)
+[0m
+All five artifacts exist and `lint anchors` passes (478 anchors, 0 violations). Now the ledger merges.
+[0m→ [0mRead retrospec/questions.md
+[0m→ [0mRead retrospec/units/authentication-and-session/entities.md
+[0m→ [0mRead retrospec/ledger/canonical.md
+[0m→ [0mRead retrospec/units/authentication-and-session/questions.md
+`lint anchors` passes. No name conflicts between the unit's entities and the ledger. Reading the questions format before appending.
+[0m→ [0mRead .specify/extensions/retrospec/commands/questions.md
+Now the two ledger merges: entities into `canonical.md`, questions into `retrospec/questions.md`. Also checking how `checkpoint.sh` handles the units list.
+[0m✱ [0mGrep "units_remaining|units_done"[90m in .specify/extensions/retrospec/scripts/bash/checkpoint.sh · 0 matches[0m
+[0m
+[0m$ [0mgrep -n "usage\|Usage\|USAGE" .specify/extensions/retrospec/scripts/bash/checkpoint.sh | head; sed -n '1,60p' .specify/extensions/retrospec/scripts/bash/checkpoint.sh
+6:# Usage: checkpoint.sh <phase> [message] [--state PATH] [--dry-run]
+#!/usr/bin/env bash
+# Wrapper: gate-aware checkpoint. Runs the phase's deterministic gate, commits
+# retrospec/ + specs/ (never the analyzed source), and is the ONLY writer of
+# retrospec/state.json phase status.
+# Exit 1 = gate failed: phase left in_progress, nothing committed.
+# Usage: checkpoint.sh <phase> [message] [--state PATH] [--dry-run]
+set -euo pipefail
+exec python3 "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../python/checkpoint.py" "$@"
+[0m
+`checkpoint.sh` is the only writer of phase status; the unit move in `state.json` is mine. Doing the two ledger merges now.
+[0m← [0mEdit retrospec/ledger/canonical.md
+Index: <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/ledger/canonical.md
+===================================================================
+--- <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/ledger/canonical.md
++++ <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/ledger/canonical.md
+@@ -118,4 +118,40 @@
+ - `ACCOUNT-RECORD` (copybook CVACT01Y) ◐ by usage in both programs [app/cbl/CBTRN01C.cbl:119] [app/cbl/CBTRN02C.cbl:121]; fields used: `ACCT-ID`, `ACCT-CREDIT-LIMIT`, `ACCT-CURR-CYC-CREDIT`, `ACCT-CURR-CYC-DEBIT`, `ACCT-EXPIRAION-DATE` (source spelling), `ACCT-CURR-BAL` ● [app/cbl/CBTRN01C.cbl:175] [app/cbl/CBTRN01C.cbl:242] [app/cbl/CBTRN02C.cbl:403-407] [app/cbl/CBTRN02C.cbl:414] [app/cbl/CBTRN02C.cbl:547] — declarations ○ (outside packet; owning unit: account-management)
+ - `TRAN-CAT-BAL-RECORD` (copybook CVTRA01Y) ◐ by usage in CBTRN02C [app/cbl/CBTRN02C.cbl:126] [app/cbl/CBTRN02C.cbl:474]; fields used: `TRANCAT-ACCT-ID`, `TRANCAT-TYPE-CD`, `TRANCAT-CD`, `TRAN-CAT-BAL` ● [app/cbl/CBTRN02C.cbl:505-508] [app/cbl/CBTRN02C.cbl:527] — declarations recorded in the interest-calculation section above
+ - `CUSTOMER-RECORD` (copybook CVCUS01Y) — copied into CBTRN01C, never referenced ● copy [app/cbl/CBTRN01C.cbl:104], no usage ○ (outside packet; owning unit: customer-data-management)
+ - `CARD-RECORD` (copybook CVACT02Y) — copied into CBTRN01C, never referenced ● copy [app/cbl/CBTRN01C.cbl:114], no usage ○ (outside packet; owning unit: card-management)
++
++### authentication-and-session
++
++#### Programs
++
++- `COSGN00C` — CICS pseudo-conversational sign-on program (transaction `CC00`) ● [app/cbl/COSGN00C.cbl:23]
++
++#### Maps (BMS)
++
++- `COSGN00` — BMS mapset for the sign-on screen (`DFHMSD ... TYPE=&&SYSPARM`) ● [app/bms/COSGN00.bms:19]
++- `COSGN0A` — the sign-on screen map, `SIZE=(24,80)` ● [app/bms/COSGN00.bms:26-28]
++
++#### Records / structures owned by this unit
++
++- `SEC-USER-DATA` — one `USRSEC` user-security record, 80 bytes ◐; key `SEC-USR-ID` ● [app/cpy/CSUSR01Y.cpy:17-23]
++- `CARDDEMO-COMMAREA` — the shared CICS session/commarea context, 160 bytes ◐, copied by `COSGN00C` and handed to every downstream program via `XCTL`/`RETURN` ● [app/cpy/COCOM01Y.cpy:19] [app/cbl/COSGN00C.cbl:224-239]. Note: copybook `COCOM01Y` is also copied by many programs outside this unit ◐ (file-content search); ownership of the declaration is recorded here because `COCOM01Y.cpy` is in this unit's packet.
++- `COSGN0AI` — BMS symbolic input structure for map `COSGN0A` ● [app/cpy-bms/COSGN00.CPY:17]
++- `COSGN0AO` — BMS symbolic output structure, `REDEFINES COSGN0AI` ● [app/cpy-bms/COSGN00.CPY:85]
++- `WS-VARIABLES` — `COSGN00C` working group (`WS-PGMNAME`, `WS-TRANID`, `WS-MESSAGE`, `WS-USRSEC-FILE`, `WS-ERR-FLG` + 88s, `WS-RESP-CD`, `WS-REAS-CD`, `WS-USER-ID`, `WS-USER-PWD`) ● [app/cbl/COSGN00C.cbl:35-46]
++- `WS-DATE-TIME` — current date/time group incl. display groups and `WS-TIMESTAMP` (copybook `CSDAT01Y`) ● [app/cpy/CSDAT01Y.cpy:17]
++- `CCDA-SCREEN-TITLE` — screen title constants (`CCDA-TITLE01`, `CCDA-TITLE02`, `CCDA-THANK-YOU`) (copybook `COTTL01Y`) ● [app/cpy/COTTL01Y.cpy:17]
++- `CCDA-COMMON-MESSAGES` — common message constants (`CCDA-MSG-THANK-YOU`, `CCDA-MSG-INVALID-KEY`) (copybook `CSMSG01Y`) ● [app/cpy/CSMSG01Y.cpy:17]
++- `DFHCOMMAREA` / `LK-COMMAREA` — linkage commarea declared by `COSGN00C`, never referenced by it ● [app/cbl/COSGN00C.cbl:64-67]
++
++#### Datasets / CICS resources
++
++- `AWS.M2.CARDDEMO.USRSEC.PS` — sequential user-security source file (LRECL=80, RECFM=FB), created from in-stream seed data by `DUSRSECJ` ● [app/jcl/DUSRSECJ.jcl:46-49]
++- `AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS` — user-security VSAM KSDS (KEYS(8,0), RECORDSIZE(80,80)), read by `COSGN00C` through CICS FILE `USRSEC` ● [app/jcl/DUSRSECJ.jcl:64-71] [app/cbl/COSGN00C.cbl:39] [app/cbl/COSGN00C.cbl:212]
++- `AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS.DAT` / `AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS.IDX` — KSDS DATA/INDEX components ● [app/jcl/DUSRSECJ.jcl:72-73]
++- `USRSEC` (as `'USRSEC  '`) — CICS FILE resource name used by the sign-on `READ`; DSN binding defined outside the packet ● [app/cbl/COSGN00C.cbl:39] (targeted read) [app/csd/CARDDEMO.CSD:88-89]
++- `CC00` — transaction id served by `COSGN00C` (`WS-TRANID`); PCT-style binding outside the packet ● [app/cbl/COSGN00C.cbl:37] (targeted read) [app/csd/CARDDEMO.CSD:378-379]
++
++#### Programs referenced but not owned by this unit
++
++- `COADM01C` — admin-menu program, `XCTL` target when `CDEMO-USRTYP-ADMIN` ● [app/cbl/COSGN00C.cbl:231-234]
++- `COMEN01C` — user-menu program, `XCTL` target for non-admin users ● [app/cbl/COSGN00C.cbl:235-239]
+
+[0m
+[0m← [0mEdit retrospec/questions.md
+Index: <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/questions.md
+===================================================================
+--- <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/questions.md
++++ <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/questions.md
+@@ -241,4 +241,57 @@
+ - Affects: retrospec/units/transaction-posting/analysis.md (CBTRN01C defects), spec.md not yet written
+ - Impact if unanswered: the rewrite's handling of `CBTRN01C`'s echo and loop-tail stays ○; must defer.
+ - Answer: _(human writes here)_
+ - Answered by: _(name/role, so provenance is attributable)_
++
++## Q-022 - Do the downstream programs tolerate the uninitialized commarea blocks at sign-on, or must they be blanked?
++- Status: OPEN
++- Context: at successful sign-on `COSGN00C` populates only
++  `CDEMO-GENERAL-INFO` before `XCTL`; `CDEMO-TO-TRANID`, `CDEMO-TO-PROGRAM`,
++  `CDEMO-CUSTOMER-INFO`, `CDEMO-ACCOUNT-INFO`, `CDEMO-CARD-INFO` and
++  `CDEMO-MORE-INFO` are left uninitialized (working storage has no VALUE
++  clauses for them)
++  [app/cbl/COSGN00C.cbl:224-239; app/cpy/COCOM01Y.cpy:23-44]
++- Affects: retrospec/units/authentication-and-session/analysis.md (session-context initialization), spec.md not yet written
++- Impact if unanswered: the rewrite's session-context initialization stays ○; must defer.
++- Answer: _(human writes here)_
++- Answered by: _(name/role, so provenance is attributable)_
++
++## Q-023 - Is the pseudo-conversational contract only the non-zero-EIBCALEN re-entry signal, or is round-tripped commarea content relied upon?
++- Status: OPEN
++- Context: `DFHCOMMAREA`/`LK-COMMAREA` is declared but never read; only
++  `EIBCALEN` is consumed (as the first-entry signal), and `RETURN
++  TRANSID(CC00)` round-trips the commarea
++  [app/cbl/COSGN00C.cbl:64-67, 80, 98-102]
++- Affects: retrospec/units/authentication-and-session/analysis.md (pseudo-conversational contract), spec.md not yet written
++- Impact if unanswered: the rewrite's session-state contract stays ○; must defer.
++- Answer: _(human writes here)_
++- Answered by: _(name/role, so provenance is attributable)_
++
++## Q-024 - Is the unnamed 1-char enterable field at POS(20,61) on the password row intentional (stray-keystroke absorber or leftover)?
++- Status: OPEN
++- Context: the dark field on the sign-on screen is unprotected/enterable
++  [app/bms/COSGN00.bms:190-193]
++- Affects: retrospec/units/authentication-and-session/analysis.md (sign-on screen map), spec.md not yet written
++- Impact if unanswered: the rewrite's screen contract stays ○; must defer.
++- Answer: _(human writes here)_
++- Answered by: _(name/role, so provenance is attributable)_
++
++## Q-025 - Is the audible alarm on every send of the sign-on map intentional, or was it meant for error screens only?
++- Status: OPEN
++- Context: mapset-level `CTRL=ALARM` makes the audible alarm part of every
++  `SEND` of `COSGN0A` — including successful sign-on screens and simple
++  re-prompts [app/bms/COSGN00.bms:19-25; app/cbl/COSGN00C.cbl:151-157]
++- Affects: retrospec/units/authentication-and-session/analysis.md (send behavior), spec.md not yet written
++- Impact if unanswered: the rewrite's alarm requirement stays ○; must defer.
++- Answer: _(human writes here)_
++- Answered by: _(name/role, so provenance is attributable)_
++
++## Q-026 - Is `WS-CURTIME-MILSEC` (hundredths of second, not milliseconds) a legacy slip, and does anything compute on it under the millisecond assumption?
++- Status: OPEN
++- Context: `WS-CURTIME-MILSEC PIC 9(02)` receives positions 15-16 of
++  `FUNCTION CURRENT-DATE` (hundredths of second), not milliseconds
++  [app/cpy/CSDAT01Y.cpy:28; app/cbl/COSGN00C.cbl:179]
++- Affects: retrospec/units/authentication-and-session/analysis.md (timestamp capture), spec.md not yet written
++- Impact if unanswered: the rewrite's timestamp semantics stay ○; must defer.
++- Answer: _(human writes here)_
++- Answered by: _(name/role, so provenance is attributable)_
+
+[0m
+Now moving the unit in `state.json` and running the checkpoints.
+[0m← [0mEdit retrospec/state.json
+Index: <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/state.json
+===================================================================
+--- <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/state.json
++++ <atelier>/stripped-carddemo-rs0.7-glm53-bis/retrospec/state.json
+@@ -34,13 +34,12 @@
+ },
+ "excavate": {
+   "units_done": [
+     "interest-calculation",
+-    "transaction-posting"
+-  ],
+-  "units_remaining": [
++    "transaction-posting",
+     "authentication-and-session"
+   ],
++  "units_remaining": [],
+   "status": "in_progress",
+   "gate": {
+     "result": "fail",
+     "checked_at": "2026-09-19T20:37:37+00:00"
+
+[0m
+[0m$ [0m.specify/extensions/retrospec/scripts/bash/checkpoint.sh excavate "authentication-and-session"
+--- gate excavate: anchors
+lint anchors: PASS (1317 checked, 0 violations)
+--- gate excavate: excavation
+  scope: 3 of 15 declared unit(s) - interest-calculation, transaction-posting, authentication-and-session
+  the other unit(s) are OUT OF SCOPE by declaration, not excavated; this PASS is not full coverage
+lint excavation: PASS (3 checked, 0 violations)
+--- gate excavate: state
+lint state: PASS (3 checked, 0 violations)
+gate excavate: PASS (3 lint(s))
+checkpoint(excavate): 1cc5a671
+checkpoint(excavate): completed (gate PASS)
+[0m
+Unit checkpoint passed all gates and committed. `units_remaining` is now empty — running the final "all units" checkpoint as the phase close-out.
+[0m$ [0m.specify/extensions/retrospec/scripts/bash/checkpoint.sh excavate "all units"
+--- gate excavate: anchors
+lint anchors: PASS (1317 checked, 0 violations)
+--- gate excavate: excavation
+  scope: 3 of 15 declared unit(s) - interest-calculation, transaction-posting, authentication-and-session
+  the other unit(s) are OUT OF SCOPE by declaration, not excavated; this PASS is not full coverage
+lint excavation: PASS (3 checked, 0 violations)
+--- gate excavate: state
+lint state: PASS (3 checked, 0 violations)
+gate excavate: PASS (3 lint(s))
+checkpoint(excavate): d013c09c
+checkpoint(excavate): completed (gate PASS)
+[0m
+`excavate: completed` recorded by the checkpoint script itself. Phase done.
+
+## Excavation report — `authentication-and-session`
+
+| Unit | Packets | Est. tokens | Artifacts | Anchors lint | Open questions |
+|---|---|---|---|---|---|
+| authentication-and-session | 1 (`p1`) | 11 241 | 5/5 non-empty (`analysis.md`, `data-dictionary.md`, `flows.md`, `entities.md`, `questions.md`) | PASS (478 checked, 0 violations) | 5 (→ Q-022…Q-026) |
+
+- Execution: `subagents-rw` (measured, from `state.json`), 1 `retrospec-excavator` worker via task tool — worker wrote its own artifacts, returned one line.
+- `▲ windowed read` / `▲ partial read` flags: none.
+- Ledger merges: `entities.md` → `ledger/canonical.md` (no name conflicts); `questions.md` → `retrospec/questions.md` (Q-022–Q-026).
+- Phase gate (`checkpoint.sh excavate "all units"`): PASS — anchors (1317, 0 violations), excavation (3/3 in-scope units; other 12 out of scope by declaration), state. `excavate: completed` (checkpoints `1cc5a671`, `d013c09c`).
+
+Next command: `/speckit.retrospec.interpret`
+[22:46:26] DONE excavate authentication-and-session (rc=0, 5/5 artefacts)
+[22:46:26] RUN  interpret
+[0m
+> build · zai-glm-5-3
+[0m
+[0m→ [0mRead retrospec-config.yml
+[0m
+[0m$ [0mls retrospec/ retrospec/ledger/ retrospec/units/ 2>/dev/null
+retrospec/:
+ledger
+questions.md
+state.json
+units
+
+retrospec/ledger/:
+canonical.md
+communities.json
+frozen
+graph.json
+inventory.json
+packets.json
+substrate
+units.json
+
+retrospec/units/:
+authentication-and-session
+interest-calculation
+transaction-posting
+[0m
+[0m→ [0mRead retrospec/state.json
+[0m
+[0m$ [0mls retrospec/units/interest-calculation retrospec/units/transaction-posting retrospec/units/authentication-and-session retrospec/ledger/substrate 2>/dev/null; ls retrospec/ledger/frozen
+retrospec/ledger/substrate:
+files.json
+parser-coverage.json
+parser-coverage.md
+pass1-code.json
+substrate-report.json
+
+retrospec/units/authentication-and-session:
+analysis.md
+data-dictionary.md
+entities.md
+flows.md
+questions.md
+
+retrospec/units/interest-calculation:
+analysis.md
+data-dictionary.md
+entities.md
+flows.md
+questions.md
+
+retrospec/units/transaction-posting:
+analysis.md
+data-dictionary.md
+entities.md
+flows.md
+questions.md
+units.r1.json
+[0m
+State confirmed: excavate completed, `subagents-rw` mode measured, all five `sections.*` toggles on — all three lenses in scope. Running the candidate pre-seeding and judge grouping now.
+[0m$ [0mbash .specify/extensions/retrospec/scripts/bash/anomaly-scan.sh scan
+anomaly-scan (rg+re): 1355 candidates, 8 scanned / 2 graph / 4 manual / 0 not-scanned
+[0m
+[0m$ [0mbash .specify/extensions/retrospec/scripts/bash/packets.sh judge
+unit                               classes   cand   est.src workers
+authentication-and-session               4     38     7463t       1
+user-administration                      4     60    43172t       1
+menu-navigation                          3     22     7070t       1
+card-management                          3     65   168636t       2
+account-management                       4    117   159277t       2
+interest-calculation                     3     21    13567t       1
+transaction-posting                      3     32    19983t       1
+transaction-inquiry                      3     49    35735t       1
+bill-payment                             3     16     8050t       1
+customer-data-management                 4     62    14775t       1
+transaction-type-reference               4     58    67826t       1
+authorization-processing                 5    124    86365t       1
+statements                               5     30    12630t       1
+reporting                                4     74    28616t       1
+batch-orchestration                      2     27     2009t       1
+_unassigned                              4    560    83713t       1
+packets judge: grouping by unit -> 18 judge-packets (vs 58 unit x class tasks, 40 fewer workers), capacity 88000 tokens/packet -> retrospec/ledger/judge-plan.json
+[0m
+18 judge-packets planned across all 16 units. Let me inspect the plan structure and check for run-level guidance before dispatching.
+[0m✱ [0mGlob "RUN.md"[90m 1 match[0m
+[0m
+[0m$ [0mpython3 -c "
+import json
+p=json.load(open('retrospec/ledger/judge-plan.json'))
+print(type(p), list(p.keys()) if isinstance(p,dict) else len(p))
+print(json.dumps(p if isinstance(p,dict) else p[:2], indent=1)[:3000])
+"
+<class 'dict'> ['generated_at', 'session_budget_tokens', 'session_overhead_tokens', 'packet_capacity_tokens', 'grouping', 'unit_x_class_tasks', 'judge_packets', 'units']
+{
+ "generated_at": "2026-09-19T20:46:47+00:00",
+ "session_budget_tokens": 128000,
+ "session_overhead_tokens": 40000,
+ "packet_capacity_tokens": 88000,
+ "grouping": "unit",
+ "unit_x_class_tasks": 58,
+ "judge_packets": 18,
+ "units": [
+  {
+   "name": "authentication-and-session",
+   "classes": 4,
+   "candidate_count": 38,
+   "est_source_tokens": 7463,
+   "judge_packets": [
+    {
+     "id": "authentication-and-session.j1",
+     "classes": [
+      "D4",
+      "D5",
+      "D7",
+      "S1"
+     ],
+     "files": [
+      "app/bms/COSGN00.bms",
+      "app/cbl/COSGN00C.cbl",
+      "app/cpy/COCOM01Y.cpy",
+      "app/cpy/CSDAT01Y.cpy"
+     ],
+     "candidate_count": 38,
+     "est_source_tokens": 7463,
+     "windowed": []
+    }
+   ]
+  },
+  {
+   "name": "user-administration",
+   "classes": 4,
+   "candidate_count": 60,
+   "est_source_tokens": 43172,
+   "judge_packets": [
+    {
+     "id": "user-administration.j1",
+     "classes": [
+      "D4",
+      "D5",
+      "D7",
+      "S1"
+     ],
+     "files": [
+      "app/bms/COADM01.bms",
+      "app/bms/COUSR00.bms",
+      "app/bms/COUSR01.bms",
+      "app/bms/COUSR02.bms",
+      "app/bms/COUSR03.bms",
+      "app/cbl/COADM01C.cbl",
+      "app/cbl/COUSR00C.cbl",
+      "app/cbl/COUSR01C.cbl",
+      "app/cbl/COUSR02C.cbl",
+      "app/cbl/COUSR03C.cbl",
+      "app/cpy/COADM02Y.cpy"
+     ],
+     "candidate_count": 60,
+     "est_source_tokens": 43172,
+     "windowed": []
+    }
+   ]
+  },
+  {
+   "name": "menu-navigation",
+   "classes": 3,
+   "candidate_count": 22,
+   "est_source_tokens": 7070,
+   "judge_packets": [
+    {
+     "id": "menu-navigation.j1",
+     "classes": [
+      "D4",
+      "D5",
+      "D7"
+     ],
+     "files": [
+      "app/bms/COMEN01.bms",
+      "app/cbl/COMEN01C.cbl",
+      "app/cpy/COMEN02Y.cpy"
+     ],
+     "candidate_count": 22,
+     "est_source_tokens": 7070,
+     "windowed": []
+    }
+   ]
+  },
+  {
+   "name": "card-management",
+   "classes": 3,
+   "candidate_count": 65,
+   "est_source_tokens": 168636,
+   "judge_packets": [
+    {
+     "id": "card-management.j1",
+     "classes": [
+      "D5"
+     ],
+     "files": [
+      "app/bms/COCRDLI.bms",
+      "app/bms/COCRDSL.bms",
+      "app/bms/COCRDUP.bms",
+      "app/cbl/COCRDLIC.cbl",
+      "app/cbl/COCRDSLC.cbl",
+      "app/cbl/COCRDUPC.cbl"
+     ],
+     "candidate_count": 15,
+     "est_source_tokens": 89116,
+     "windowed": []
+    },
+    {
+     "id": "card-management.j2",
+     "classes": [
+      "D4",
+      "D7"
+     ],
+     "files": [
+      "app/cbl/COCRDLIC.cbl",
+      "app/cbl/COCRDSLC.cbl",
+      "app/cbl/COCRDUPC.cbl",
+      "app/cpy/CVCRD01Y.cpy"
+     ],
+     "candidate_count": 50,
+     "est_source_tokens": 79520,
+     "windowed": []
+    }
+   ]
+  },
+  {
+   "name": "account-management",
+   "classes": 4,
+   "candidate_count": 117,
+   "est_source_tokens": 159277,
+   "judge_packets": [
+    {
+     "id": "account-management.j1",
+     "classes": [
+      "D5",
+      "D7"
+     ],
+     "files": [
+      "app/bms/COACTUP.bms",
+      "app/bms/COACTVW.bms",
+      "app/
+[0m
+[0m→ [0mRead RUN.md
+The plan groups only scanned classes into judge-packets. Let me check the class metadata in `anomaly-candidates.json` to brief the manual/graph class hunts correctly.
+[0m
+[0m$ [0mpython3 -c "
+import json
+d=json.load(open('retrospec/ledger/anomaly-candidates.json'))
+print('keys:', list(d.keys()))
+for c in d.get('classes',[]):
+    if isinstance(c,dict):
+        print(c.get('id'), '|', c.get('mode',c.get('scan')), '|', c.get('label',c.get('description',''))[:60], '| cands:', c.get('candidate_count', len(c.get('candidates',[]))))
+"
+keys: ['generated_at', 'engine', 'stack_profile', 'catalog_version', 'source_universe', 'classes', 'totals']
+[0m
+[0m$ [0mpython3 -c "
+import json
+d=json.load(open('retrospec/ledger/anomaly-candidates.json'))
+print('engine:', d['engine'], '| catalog:', d['catalog_version'], '| universe:', d['source_universe'])
+print('totals:', d['totals'])
+for c in d['classes']:
+    cands=c.get('candidates',[])
+    units=sorted(set(x.get('unit','?') for x in cands))
+    print(c['id'],'|',c.get('mode'),'|',(c.get('label') or c.get('description') or '')[:55],'| cands:',len(cands),'| units:',len(units))
+    if c.get('mode') in ('graph','manual'):
+        print('   query:', str(c.get('graph_query'))[:120])
+"
+Traceback (most recent call last):
+  File "<string>", line 7, in <module>
+AttributeError: 'str' object has no attribute 'get'
+engine: rg+re | catalog: 1 | universe: {'files': 240, 'scanned_files': 240}
+totals: {'candidates': 1355, 'classes_scanned': 8, 'classes_manual': 4, 'classes_graph_pending': 2, 'classes_not_scanned': 0, 'safety_truncations': 0}
+[0m
+[0m$ [0mpython3 -c "
+import json
+d=json.load(open('retrospec/ledger/anomaly-candidates.json'))
+for k,c in d['classes'].items():
+    cands=c.get('candidates',[]) if isinstance(c,dict) else []
+    units=sorted(set(x.get('unit','?') for x in cands)) if cands else []
+    print(k,'| mode:',c.get('mode'),'| cands:',len(cands),'| units:',len(units))
+    if c.get('mode')=='graph': print('   graph_query:', str(c.get('graph_query'))[:200])
+"
+D1 | mode: None | cands: 0 | units: 0
+D2 | mode: None | cands: 2 | units: 1
+D3 | mode: None | cands: 0 | units: 0
+D4 | mode: None | cands: 361 | units: 16
+D5 | mode: None | cands: 751 | units: 16
+D6 | mode: None | cands: 0 | units: 0
+D7 | mode: None | cands: 177 | units: 13
+D8 | mode: None | cands: 0 | units: 0
+D9 | mode: None | cands: 55 | units: 8
+S1 | mode: None | cands: 8 | units: 3
+S2 | mode: None | cands: 0 | units: 0
+S3 | mode: None | cands: 1 | units: 1
+[0m
+[0m$ [0mpython3 -c "
+import json
+d=json.load(open('retrospec/ledger/anomaly-candidates.json'))
+c=d['classes']['D4']
+print(json.dumps({k:(v if k!='candidates' else v[:1]) for k,v in c.items()}, indent=1)[:1500])
+print('---D1---')
+print(json.dumps(d['classes']['D1'], indent=1)[:600])
+"
+{
+ "title": "Hardcoded limits",
+ "scan": "grep",
+ "strength": "weak",
+ "coverage": "scanned",
+ "candidates": [
+  {
+   "file": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl",
+   "line": 37,
+   "unit": "_unassigned",
+   "pattern": "(?i)(limit|max|min|size|count|threshold)\\s*[<>=]=?\\s*\\d{2,}",
+   "snippet": "//       DCB=(LRECL=60,RECFM=FB,BLKSIZE=600),",
+   "strength": "weak",
+   "stack": "_default"
+  }
+ ],
+ "counts": {
+  "total": 361,
+  "by_strength": {
+   "weak": 361
+  },
+  "by_unit": {
+   "_unassigned": 23,
+   "statements": 16,
+   "reporting": 11,
+   "batch-orchestration": 11,
+   "authorization-processing": 61,
+   "transaction-type-reference": 21,
+   "account-management": 42,
+   "user-administration": 20,
+   "bill-payment": 3,
+   "card-management": 30,
+   "menu-navigation": 16,
+   "authentication-and-session": 27,
+   "transaction-inquiry": 9,
+   "customer-data-management": 41,
+   "interest-calculation": 13,
+   "transaction-posting": 17
+  }
+ }
+}
+---D1---
+{
+ "title": "Unreachable / dead paths",
+ "scan": "manual",
+ "strength": null,
+ "coverage": "manual",
+ "reason": "Needs def-use of the discriminating variable (every writer of the value a branch matches). No reliable text pattern."
+}
+[0m
+[0m$ [0mpython3 -c "
+import json
+d=json.load(open('retrospec/ledger/anomaly-candidates.json'))
+for k,c in d['classes'].items():
+    print(k,'|',c['title'][:40],'| coverage:',c['coverage'],'| scan:',c['scan'],'| total:',c.get('counts',{}).get('total',0))
+    if c['coverage']=='graph':
+        print('   graph_query:', str(c.get('graph_query'))[:250])
+        print('   units:', sorted(c.get('counts',{}).get('by_unit',{}).keys()))
+"
+D1 | Unreachable / dead paths | coverage: manual | scan: manual | total: 0
+D2 | Non-atomic counters & IDs | coverage: scanned | scan: grep+graph | total: 2
+D3 | Stub bodies | coverage: scanned | scan: grep | total: 0
+D4 | Hardcoded limits | coverage: scanned | scan: grep | total: 361
+D5 | Date & century handling | coverage: scanned | scan: grep | total: 751
+D6 | Loop-tail / last-record loss | coverage: manual | scan: manual | total: 0
+D7 | Silent fallbacks | coverage: scanned | scan: grep | total: 177
+D8 | Dead or contradictory logic | coverage: manual | scan: manual | total: 0
+D9 | Resource leaks / unclosed handles | coverage: scanned | scan: grep+graph | total: 55
+S1 | Hardcoded secrets | coverage: scanned | scan: grep | total: 8
+S2 | Missing authorization check | coverage: manual | scan: manual | total: 0
+S3 | Injection (SQL / command / dynamic) | coverage: scanned | scan: grep | total: 1
+[0m
+[0m✱ [0mGlob "**/{survey,decomposition}.md"[90m 0 matches[0m
+[0m
+[0m$ [0mpython3 -c "
+import json
+d=json.load(open('retrospec/ledger/anomaly-candidates.json'))
+for k,c in d['classes'].items():
+    gq=c.get('graph_query')
+    if gq: print(k, '->', json.dumps(gq)[:300])
+print('----PACKETS----')
+p=json.load(open('retrospec/ledger/judge-plan.json'))
+for u in p['units']:
+    for jp in u['judge_packets']:
+        print(jp['id'],'| classes:',','.join(jp['classes']),'| cands:',jp['candidate_count'],'| est:',jp['est_source_tokens'],'| files:',len(jp['files']),'| windowed:',len(jp.get('windowed',[])))
+"
+D2 -> "functions that read then write the same shared counter/id field without locking"
+D9 -> "files/cursors/queues opened on a path that can return or exit before the matching close"
+----PACKETS----
+authentication-and-session.j1 | classes: D4,D5,D7,S1 | cands: 38 | est: 7463 | files: 4 | windowed: 0
+user-administration.j1 | classes: D4,D5,D7,S1 | cands: 60 | est: 43172 | files: 11 | windowed: 0
+menu-navigation.j1 | classes: D4,D5,D7 | cands: 22 | est: 7070 | files: 3 | windowed: 0
+card-management.j1 | classes: D5 | cands: 15 | est: 89116 | files: 6 | windowed: 0
+card-management.j2 | classes: D4,D7 | cands: 50 | est: 79520 | files: 4 | windowed: 0
+account-management.j1 | classes: D5,D7 | cands: 69 | est: 82913 | files: 6 | windowed: 0
+account-management.j2 | classes: D4,D9 | cands: 48 | est: 76364 | files: 8 | windowed: 0
+interest-calculation.j1 | classes: D4,D5,D9 | cands: 21 | est: 13567 | files: 3 | windowed: 0
+transaction-posting.j1 | classes: D4,D5,D9 | cands: 32 | est: 19983 | files: 4 | windowed: 0
+transaction-inquiry.j1 | classes: D4,D5,D7 | cands: 49 | est: 35735 | files: 6 | windowed: 0
+bill-payment.j1 | classes: D4,D5,D7 | cands: 16 | est: 8050 | files: 2 | windowed: 0
+customer-data-management.j1 | classes: D4,D5,D7,D9 | cands: 62 | est: 14775 | files: 5 | windowed: 0
+transaction-type-reference.j1 | classes: D4,D5,D7,D9 | cands: 58 | est: 67826 | files: 5 | windowed: 0
+authorization-processing.j1 | classes: D4,D5,D7,D9,S1 | cands: 124 | est: 86365 | files: 17 | windowed: 0
+statements.j1 | classes: D2,D4,D5,D7,D9 | cands: 30 | est: 12630 | files: 5 | windowed: 0
+reporting.j1 | classes: D4,D5,D7,D9 | cands: 74 | est: 28616 | files: 7 | windowed: 0
+batch-orchestration.j1 | classes: D4,D5 | cands: 27 | est: 2009 | files: 3 | windowed: 0
+_unassigned.j1 | classes: D4,D5,D7,S3 | cands: 560 | est: 83713 | files: 9 | windowed: 0
+[0m
+[0m✱ [0mGlob "retrospec/**/*.md"[90m 18 matches[0m
+[0m
+[0m$ [0mhead -50 retrospec/ledger/canonical.md; echo ---; ls .specify/extensions/retrospec/references/ .specify/extensions/retrospec/scripts/bash/
+# Canonical ledger
+
+Cross-unit registry assembled by the excavate phase. Entity names are
+recorded VERBATIM from source. On a name conflict between units, the conflict
+is recorded here — a name is never renamed to resolve one.
+
+## Entities
+
+### interest-calculation
+
+#### Programs
+
+- `CBACT04C` — batch interest calculator program ● [app/cbl/CBACT04C.cbl:23]
+
+#### Records / structures owned by this unit
+
+- `TRAN-CAT-BAL-RECORD` — transaction-category balance record (RECLN = 50) ● [app/cpy/CVTRA01Y.cpy:2-4]
+  - `TRAN-CAT-KEY` — key group ● [app/cpy/CVTRA01Y.cpy:5]
+  - `TRANCAT-ACCT-ID` — account id `PIC 9(11)` ● [app/cpy/CVTRA01Y.cpy:6]
+  - `TRANCAT-TYPE-CD` — transaction type code `PIC X(02)` ● [app/cpy/CVTRA01Y.cpy:7]
+  - `TRANCAT-CD` — transaction category code `PIC 9(04)` ● [app/cpy/CVTRA01Y.cpy:8]
+  - `TRAN-CAT-BAL` — balance `PIC S9(09)V99` ● [app/cpy/CVTRA01Y.cpy:9]
+- `DIS-GROUP-RECORD` — disclosure group record (RECLN = 50) ● [app/cpy/CVTRA02Y.cpy:2-4]
+  - `DIS-GROUP-KEY` — key group ● [app/cpy/CVTRA02Y.cpy:5]
+  - `DIS-ACCT-GROUP-ID` — account group id `PIC X(10)` (values 'A000000000', 'DEFAULT', 'ZEROAPR') ● [app/cpy/CVTRA02Y.cpy:6, app/data/ASCII/discgrp.txt:1-51]
+  - `DIS-TRAN-TYPE-CD` — transaction type code `PIC X(02)` ● [app/cpy/CVTRA02Y.cpy:7]
+  - `DIS-TRAN-CAT-CD` — transaction category code `PIC 9(04)` ● [app/cpy/CVTRA02Y.cpy:8]
+  - `DIS-INT-RATE` — annual interest rate `PIC S9(04)V99` ● [app/cpy/CVTRA02Y.cpy:9]
+- FD-level record structures owned by `CBACT04C` ● [app/cbl/CBACT04C.cbl:61-92]: `FD-TRAN-CAT-BAL-RECORD` (with `FD-TRAN-CAT-KEY`), `FD-XREFFILE-REC` (with `FD-XREF-CARD-NUM`, `FD-XREF-CUST-NUM`, `FD-XREF-ACCT-ID`), `FD-DISCGRP-REC` (with `FD-DISCGRP-KEY`), `FD-ACCTFILE-REC` (with `FD-ACCT-ID`), `FD-TRANFILE-REC` (with `FD-TRANS-ID`)
+
+#### Working structures owned by `CBACT04C`
+
+- `APPL-RESULT` (88s `APPL-AOK`, `APPL-EOF`) — file-op outcome holder ● [app/cbl/CBACT04C.cbl:133-135]
+- `END-OF-FILE` — EOF flag 'N'/'Y' ● [app/cbl/CBACT04C.cbl:137]
+- `ABCODE`, `TIMING` — CEE3ABD abend arguments ● [app/cbl/CBACT04C.cbl:138-139, 631-632]
+- `COBOL-TS` — CURRENT-DATE decomposition ● [app/cbl/CBACT04C.cbl:141-149]
+- `DB2-FORMAT-TS` — 26-char timestamp string ● [app/cbl/CBACT04C.cbl:150]
+- `WS-MISC-VARS` — `WS-LAST-ACCT-NUM`, `WS-MONTHLY-INT`, `WS-TOTAL-INT`, `WS-FIRST-TIME` ● [app/cbl/CBACT04C.cbl:166-170]
+- `WS-COUNTERS` — `WS-RECORD-COUNT`, `WS-TRANID-SUFFIX` ● [app/cbl/CBACT04C.cbl:171-173]
+- `IO-STATUS`, `TWO-BYTES-BINARY`/`TWO-BYTES-ALPHA`, `IO-STATUS-04` — file-status decode helpers ● [app/cbl/CBACT04C.cbl:122-131]
+- `EXTERNAL-PARMS` (linkage) — `PARM-LENGTH`, `PARM-DATE` ● [app/cbl/CBACT04C.cbl:176-178]
+
+#### Files / datasets owned or used by this unit
+
+- `AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS` — disclosure-group VSAM KSDS (defined and loaded by this unit's DISCGRP.jcl; KEYS(16 0), RECORDSIZE(50 50)) ● [app/jcl/DISCGRP.jcl:36-41]
+- `AWS.M2.CARDDEMO.DISCGRP.PS` — disclosure-group flat source file for REPRO ● [app/jcl/DISCGRP.jcl:56-57]
+- `AWS.M2.CARDDEMO.SYSTRAN` — system transaction generation data group; this run creates `(+1)` (LRECL=350) ● [app/jcl/INTCALC.jcl:37-41]
+- `AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS` — transaction-category balance KSDS, read sequentially ● [app/jcl/INTCALC.jcl:27-28]
+- `AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS` — card/account cross-reference KSDS, read by alternate key ● [app/jcl/INTCALC.jcl:29-30]
+- `AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH` — alternate-index path for the above (DD XREFFIL1) ● [app/jcl/INTCALC.jcl:31-32]
+---
+.specify/extensions/retrospec/references/:
+anomaly-checklist.md
+anomaly-patterns.json
+completeness-critic.md
+confidence.md
+decomposition.md
+dialects.json
+excavation-protocol.md
+execution-model.md
+okf-profile.md
+optional-sections.md
+output-layout.md
+substrate-pipeline.md
+verification.md
+
+.specify/extensions/retrospec/scripts/bash/:
+anomaly-scan.sh
+checkpoint.sh
+inventory.sh
+lint.sh
+packets.sh
+parse.sh
+probe.sh
+site.sh
+[0m
+[0m$ [0mgrep -n "usage\|Usage\|lens" .specify/extensions/retrospec/scripts/bash/parse.sh | head -20; echo ===CHECKPOINT===; grep -n -i "usage" .specify/extensions/retrospec/scripts/bash/checkpoint.sh | head -5; echo ===LINT===; bash .specify/extensions/retrospec/scripts/bash/lint.sh 2>&1 | head -25
+3:# Usage: parse.sh <subcommand> [args...]   (parse.sh --help for subcommands)
+zsh:1: ==CHECKPOINT=== not found
+[0m
+[0m✱ [0mGrep "▲"[90m in retrospec/units · 43 matches[0m
+[0m
+[0m$ [0mpython3 -c "
+import json
+d=json.load(open('retrospec/ledger/anomaly-candidates.json'))
+print('stack_profile:', json.dumps(d['stack_profile'])[:300])
+u=json.load(open('retrospec/ledger/units.json'))
+print('units.json keys:', list(u.keys())[:8] if isinstance(u,dict) else type(u))
+import json as j
+print(j.dumps(u, indent=0)[:900])
+"
+stack_profile: ["cobol", "jcl", "sql"]
+units.json keys: ['granularity', 'units', 'unassigned']
+{
+"granularity": "domain",
+"units": [
+{
+"name": "authentication-and-session",
+"purpose": "Sign-on, credential check and the shared CICS session/commarea context.",
+"files": [
+"app/bms/COSGN00.bms",
+"app/cbl/COSGN00C.cbl",
+"app/cpy-bms/COSGN00.CPY",
+"app/cpy/COCOM01Y.cpy",
+"app/cpy/COTTL01Y.cpy",
+"app/cpy/CSDAT01Y.cpy",
+"app/cpy/CSMSG01Y.cpy",
+"app/cpy/CSUSR01Y.cpy",
+"app/jcl/DUSRSECJ.jcl"
+],
+"critical_paths": [
+"app/cbl/COSGN00C.cbl",
+"app/cpy/CSUSR01Y.cpy"
+],
+"depends_on": []
+},
+{
+"name": "user-administration",
+"purpose": "Create, update, delete and list security users; admin menu.",
+"files": [
+"app/bms/COADM01.bms",
+"app/bms/COUSR00.bms",
+"app/bms/COUSR01.bms",
+"app/bms/COUSR02.bms",
+"app/bms/COUSR03.bms",
+"app/cbl/COADM01C.cbl",
+"app/cbl/COUSR00C.cbl",
+"app/cbl/COUSR01C.cbl",
+"app/cbl/COUSR02C.cbl",
+"app/cbl/COUSR03C.cbl",
+"app/cpy-bms/COADM01.CPY",
+"app/cpy-bms/COUSR00.CPY",
+"app/cpy
+[0m
+▲ markers are rich across the three excavated units. Let me check what the interpretation lint enforces so the merge briefs match it, plus the parse.sh lens interface for graph classes.
+[0m$ [0mgrep -n "interpretation" .specify/extensions/retrospec/scripts/python/lint.py | head; echo ---; bash .specify/extensions/retrospec/scripts/bash/lint.sh anchors 2>&1 | head -3; echo ---; bash .specify/extensions/retrospec/scripts/bash/lint.sh gate interpret 2>&1 | tail -30
+100:  lint.py interpretation [--min-anchors N]
+483:def lint_interpretation(min_anchors=3, scope_units=()):
+606:    return report("interpretation", checked, errors)
+1277:                      ("interpretation", lambda: lint_interpretation(
+1386:    if cmd == "interpretation":
+1392:                print("interpretation: --min-anchors needs an integer",
+1395:        return lint_interpretation(floor, cfg_list(load_config(), 'analysis.scope_units'))
+---
+lint anchors: PASS (1321 checked, 0 violations)
+---
+--- gate interpret: anchors
+lint anchors: PASS (0 checked, 0 violations)
+--- gate interpret: mermaid
+lint mermaid: PASS (0 checked, 0 violations)
+--- gate interpret: interpretation
+  FAIL retrospec/anomalies.md is missing - Lens 1 produced nothing
+  FAIL retrospec/anomalies.md: enabled by config but absent - an artifact left out must be a decision (switch the section off), never an omission
+  FAIL retrospec/system/rules.md: enabled by config but absent - an artifact left out must be a decision (switch the section off), never an omission
+  FAIL retrospec/system/permissions.md: enabled by config but absent - an artifact left out must be a decision (switch the section off), never an omission
+  FAIL retrospec/system/architecture.md: enabled by config but absent - an artifact left out must be a decision (switch the section off), never an omission
+  FAIL retrospec/system/state-machines.md: enabled by config but absent - an artifact left out must be a decision (switch the section off), never an omission
+  FAIL retrospec/system/erd.md: enabled by config but absent - an artifact left out must be a decision (switch the section off), never an omission
+lint interpretation: FAIL (0 checked, 7 violations)
+--- gate interpret: state
+lint state: PASS (3 checked, 0 violations)
+gate interpret: FAIL (interpretation) - the phase is NOT complete; fix the violations above and re-run the checkpoint
+[0m
+[0m$ [0mbash .specify/extensions/retrospec/scripts/bash/parse.sh --help 2>&1 | head -30
+retrospec: provisioning the substrate venv at <atelier>/stripped-carddemo-rs0.7-glm53-bis/.specify/extensions/retrospec/.venv
+Using CPython 3.12.9
+Creating virtual environment at: .specify/extensions/retrospec/.venv
+Activate with: source .specify/extensions/retrospec/.venv/bin/activate
+[retiré : aide du constructeur de substrat (parse.py) — partie non publiée du harnais, voir PROVENANCE.md]
+[0m
+[0m$ [0msed -n 483,606p .specify/extensions/retrospec/scripts/python/lint.py
+def lint_interpretation(min_anchors=3, scope_units=()):
+    """Gate for `interpret`. The anomaly hunt covered every class, and the
+    artifacts that owe anchors carry them.
+
+    Both rules exist because `anchors` and `mermaid` pass VACUOUSLY. `anchors`
+    validates the anchors that are present, so a 2 248-word state-machines.md
+    with none at all clears it in silence - observed, alongside a full
+    architecture.md, erd.md and six ADRs at zero. Well-formed narration is the
+    failure mode that survives every syntactic check.
+
+    Class coverage is the same hole one level up. The scanner records, per
+    class, whether it could seed candidates: `scanned` classes arrive as a
+    candidate list to judge, `manual` ones (D1, D6, D8, S2) can only be found by
+    reading, because "the flush never runs" and "this action has no check" are
+    defined by absence and no grep finds them. They are therefore exactly the
+    classes a run drops - one scanned five of twelve and said so in its own
+    summary, another reported D1 as `0 anomalies found | Confidence: High` while
+    listing four files that do not exist. Nothing failed. Now a class must carry
+    a VERDICT, not a mention: naming D6 in a "deferred" sentence is not judging
+    it."""
+    errors, checked = [], 0
+    cfg = load_config()
+
+    anomalies = Path("retrospec/anomalies.md")
+    candidates = Path("retrospec/ledger/anomaly-candidates.json")
+
+    # --- Rule 1: every class the scanner catalogued reaches a verdict.
+    if not candidates.is_file():
+        errors.append("retrospec/ledger/anomaly-candidates.json is missing - "
+                      "the deterministic scanner never ran, so the hunt had no "
+                      "candidate universe and its coverage cannot be checked")
+    elif not anomalies.is_file():
+        errors.append("retrospec/anomalies.md is missing - Lens 1 produced "
+                      "nothing")
+    else:
+        classes = json.loads(candidates.read_text(encoding="utf-8")).get("classes", {})
+        text = anomalies.read_text(encoding="utf-8", errors="replace")
+        lines = text.splitlines()
+        for cid, meta in classes.items():
+            checked += 1
+            # A verdict is a line naming the class AND carrying a confidence
+            # glyph or an explicit nothing-found. Mentioning the id in prose is
+            # not a verdict - that is how a skipped class reads as covered.
+            named = [ln for ln in lines if re.search(rf"\b{re.escape(cid)}\b", ln)]
+            if not named:
+                how = meta.get("coverage", "?")
+                errors.append(f"{cid} ({how}): never mentioned in anomalies.md - "
+                              f"the class was not judged")
+                continue
+            def has_verdict(ln):
+                return (any(t in ln.lower() if t.islower() else t in ln
+                            for t in VERDICT_TOKENS)
+                        or FINDING_REF_RE.search(ln))
+
+            if not any(has_verdict(ln) for ln in named):
+                how = meta.get("coverage", "?")
+                extra = (" - a `manual` class is found by reading, never by the "
+                         "scanner, so silence here means it was skipped"
+                         if how == "manual" else "")
+                errors.append(f"{cid} ({how}): mentioned but no verdict - a "
+                              f"finding, a confidence glyph or an explicit "
+                              f"'none found' is required{extra}")
+
+    # --- Rule 1b: the hunt reached every unit, not just one.
+    # The checklist is applied "all classes, PER UNIT". A class judged on one
+    # program and closed reads as covered everywhere - which is how a run
+    # cleared D6 ("no control-break pattern") having looked only at the unit
+    # that has no control break, while the defect sat in another unit's
+    # PERFORM UNTIL. Observed: three anomaly workers dispatched, one unit's
+    # findings in the file, the other two silently lost in the merge, and every
+    # class carrying a verdict. Rule 1 alone cannot see that.
+    if anomalies.is_file():
+        units_path = Path("retrospec/ledger/units.json")
+        if units_path.is_file():
+            units = json.loads(units_path.read_text(encoding="utf-8")).get("units", [])
+            # Only units that were actually EXCAVATED can be hunted - you cannot
+            # judge anomalies in a unit nobody read - and "excavated" means the
+            # same thing here as at the excavation gate: an analysis anchored in
+            # the unit's OWN files. A deferred stub is not a unit to answer for.
+            excavated = []
+            for u in units:
+                name = u.get("name")
+                if scope_units and name not in scope_units:
+                    continue
+                analysis = Path("retrospec/units") / (name or "") / "analysis.md"
+                if not analysis.is_file():
+                    continue
+                own = {str(f).lstrip("./") for f in (u.get("files") or [])}
+                body = analysis.read_text(encoding="utf-8", errors="replace")
+                if any(m[0].lstrip("./") in own for m in ANCHOR_RE.findall(body)):
+                    excavated.append(name)
+            text = anomalies.read_text(encoding="utf-8", errors="replace")
+            for name in excavated:
+                checked += 1
+                if name and name not in text:
+                    errors.append(
+                        f"{name}: never named in anomalies.md - the anomaly "
+                        f"checklist is applied per unit, and a class judged on "
+                        f"one unit says nothing about the others")
+
+    # --- Rule 2: the artifacts that owe anchors carry them.
+    for rel, toggle in ANCHORED_ARTIFACTS.items():
+        enabled = True if toggle == "sections.always" else cfg_bool(cfg, toggle, True)
+        path = Path(rel)
+        if not path.is_file():
+            if enabled:
+                errors.append(f"{rel}: enabled by config but absent - an artifact "
+                              "left out must be a decision (switch the section "
+                              "off), never an omission")
+            continue
+        checked += 1
+        text = path.read_text(encoding="utf-8", errors="replace")
+        anchors = len(ANCHOR_RE.findall(text))
+        if anchors >= min_anchors:
+            continue
+        # erd.md may legitimately mark a cardinality it could not anchor.
+        if rel.endswith("erd.md") and text.count(UNOBSERVED_GLYPH) >= min_anchors:
+            continue
+        errors.append(f"{rel}: {anchors} anchor(s) over {len(text.split())} "
+                      f"words, floor {min_anchors} - its brief requires the "
+                      "claims here to be anchored; unanchored prose is "
+                      "narration that every other lint passes")
+
+    return report("interpretation", checked, errors)
+[0m
+[0m$ [0mgrep -n "VERDICT_TOKENS\s*=\|FINDING_REF_RE\s*=\|ANCHORED_ARTIFACTS\s*=\|UNOBSERVED_GLYPH\s*=\|ANOMALY_SEVERITIES\|SEVERITY" .specify/extensions/retrospec/scripts/python/lint.py | head; echo ---; sed -n "/^ANCHORED_ARTIFACTS/,/^}/p" .specify/extensions/retrospec/scripts/python/lint.py; echo ---; sed -n "/^VERDICT_TOKENS/,/^FINDING_REF_RE/p" .specify/extensions/retrospec/scripts/python/lint.py | head -8; echo ---; bash .specify/extensions/retrospec/scripts/bash/parse.sh --help 2>&1 | grep -A6 "lens"
+461:ANCHORED_ARTIFACTS = {
+469:UNOBSERVED_GLYPH = "◐"          # ◐ - erd.md may mark a cardinality it could not anchor
+470:VERDICT_TOKENS = ("●", "◐", "○", "none found", "no findings",
+480:FINDING_REF_RE = re.compile(r"\bA-[A-Z0-9]+(?:-[0-9]+)?\b")
+---
+ANCHORED_ARTIFACTS = {
+    "retrospec/anomalies.md": "sections.always",
+    "retrospec/system/rules.md": "sections.always",
+    "retrospec/system/permissions.md": "sections.always",
+    "retrospec/system/architecture.md": "sections.architecture",
+    "retrospec/system/state-machines.md": "sections.state_machines",
+    "retrospec/system/erd.md": "sections.erd",
+}
+---
+VERDICT_TOKENS = ("●", "◐", "○", "none found", "no findings",
+                  "not applicable", "n/a", "no anomalies", "none observed",
+                  # A class that produced FINDINGS is the strongest verdict
+                  # there is, and the first version of this gate did not accept
+                  # it: a run wrote "D7 | confirmed - see finding below" with
+                  # A-024 beside it and was told it had reached no verdict.
+                  # Refusing a correct answer trains a run to write the phrasing
+                  # the gate wants instead of the answer it has.
+---
+[retiré : aide du constructeur de substrat (parse.py) — partie non publiée du harnais, voir PROVENANCE.md]
+[0m
+The interpretation gate contract is now clear: 14 class verdicts in `anomalies.md`, the 3 excavated units named there, and 6 anchor-floored artifacts. Plan: wave 1 = 18 judge-packet workers (Lens 1) + 3 rule workers + permissions + state-machines + C4 + ERD + bounded-contexts (Lens 2/3); wave 2 = merges; wave 3 = critics; wave 4 = architecture+ADRs (needs final anomaly IDs); then lint + checkpoint.
+[0m# [0mTodos
+[✓] Pre-seed anomaly candidates + judge-plan (scan + packets judge)
+[•] Wave 1: dispatch 18 judge-packets + 8 Lens 2/3 workers (26 parallel)
+[ ] Wave 2: anomalies.md merge + rules.md merge workers
+[ ] Wave 3: completeness-critic workers on anomalies.md and rules.md
+[ ] Wave 4: architecture.md + retroactive ADRs worker (links final anomaly IDs)
+[ ] Verify artifacts, run anchors lint, checkpoint interpret, report
+[0m
+[0m$ [0mmkdir -p retrospec/system retrospec/adrs retrospec/ledger/judge-findings retrospec/ledger/rule-findings && ls retrospec/
+adrs
+ledger
+questions.md
+state.json
+system
+units
+[0m
+Dispatching wave 1 — 26 parallel workers: 18 judge-packets (Lens 1), 3 unit rule workers + permissions + state-machines (Lens 2), C4 + ERD + bounded-contexts (Lens 3). All write disjoint files.
+[0m• [0mexcavate authentication-and-session.j1[90m Retrospec-Excavator Agent[0m
+[0m• [0mexcavate user-administration.j1[90m Retrospec-Excavator Agent[0m
+[0m• [0mexcavate menu-navigation.j1[90m Retrospec-Excavator Agent[0m
+[0m• [0mexcavate card-management.j1[90m Retrospec-Excavator Agent[0m
+[0m• [0mexcavate card-management.j2[90m Retrospec-Excavator Agent[0m
+[0m• [0mexcavate account-management.j1[90m Retrospec-Excavator Agent[0m
+[0m• [0mexcavate account-management.j2[90m Retrospec-Excavator Agent[0m
+[0m• [0mexcavate interest-calculation.j1[90m Retrospec-Excavator Agent[0m
+[0m• [0mexcavate transaction-posting.j1[90m Retrospec-Excavator Agent[0m
+[0m• [0mexcavate transaction-inquiry.j1[90m Retrospec-Excavator Agent[0m
+[0m• [0mexcavate bill-payment.j1[90m Retrospec-Excavator Agent[0m
+[0m• [0mexcavate customer-data-management.j1[90m Retrospec-Excavator Agent[0m
+[0m• [0mexcavate transaction-type-reference.j1[90m Retrospec-Excavator Agent[0m
+[0m• [0mexcavate authorization-processing.j1[90m Retrospec-Excavator Agent[0m
+[0m• [0mexcavate statements.j1[90m Retrospec-Excavator Agent[0m
+[0m• [0mexcavate reporting.j1[90m Retrospec-Excavator Agent[0m
+[0m• [0mexcavate batch-orchestration.j1[90m Retrospec-Excavator Agent[0m
+[0m• [0mexcavate _unassigned.j1[90m Retrospec-Excavator Agent[0m
+[0m• [0mextract rules interest-calculation[90m Retrospec-Excavator Agent[0m
+[0m• [0mextract rules transaction-posting[90m Retrospec-Excavator Agent[0m
+[0m• [0mextract rules authentication-and-session[90m Retrospec-Excavator Agent[0m
+[0m• [0mlens2 permissions.md[90m Retrospec-Excavator Agent[0m
+[0m• [0mlens2 state-machines.md[90m Retrospec-Excavator Agent[0m
+[0m• [0mlens3 c4 diagrams[90m Retrospec-Excavator Agent[0m
+[0m• [0mlens3 erd.md[90m Retrospec-Excavator Agent[0m
+[0m• [0mlens3 bounded-contexts.md[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mlens2 permissions.md[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mextract rules authentication-and-session[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate batch-orchestration.j1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mextract rules transaction-posting[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mextract rules interest-calculation[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mlens3 c4 diagrams[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate bill-payment.j1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mlens3 erd.md[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate _unassigned.j1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate customer-data-management.j1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate menu-navigation.j1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mlens2 state-machines.md[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate interest-calculation.j1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate statements.j1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate transaction-inquiry.j1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate account-management.j1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate transaction-posting.j1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate card-management.j1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate authentication-and-session.j1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mlens3 bounded-contexts.md[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate user-administration.j1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate transaction-type-reference.j1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate account-management.j2[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate reporting.j1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate authorization-processing.j1[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mexcavate card-management.j2[90m Retrospec-Excavator Agent[0m
+Wave 1 returned — 25 of 26 workers report success; the ERD worker returned an empty line. Verifying everything on disk before wave 2.
+[0m
+[0m$ [0mls -la retrospec/ledger/judge-findings/ retrospec/ledger/rule-findings/ retrospec/system/ retrospec/adrs/ 2>&1; echo ===; for f in retrospec/system/*.md retrospec/adrs/*.md; do [ -f "$f" ] && echo "$f: $(wc -l < "$f") lines, $(wc -c < "$f") bytes"; done 2>/dev/null
+retrospec/adrs/:
+total 0
+drwxr-xr-x  2 user  staff   64 19 sept. 22:50 .
+drwxr-xr-x  8 user  staff  256 19 sept. 22:50 ..
+
+retrospec/ledger/judge-findings/:
+total 1208
+-rw-r--r--   1 user  staff  159555 19 sept. 22:51 _unassigned.j1.candidates.json
+-rw-r--r--   1 user  staff    9612 19 sept. 22:54 _unassigned.j1.md
+drwxr-xr-x  38 user  staff    1216 19 sept. 22:59 .
+drwxr-xr-x  14 user  staff     448 19 sept. 22:50 ..
+-rw-r--r--   1 user  staff   18023 19 sept. 22:51 account-management.j1.candidates.json
+-rw-r--r--   1 user  staff   10141 19 sept. 22:56 account-management.j1.md
+-rw-r--r--   1 user  staff   12076 19 sept. 22:52 account-management.j2.candidates.json
+-rw-r--r--   1 user  staff   10327 19 sept. 22:57 account-management.j2.md
+-rw-r--r--   1 user  staff   10045 19 sept. 22:51 authentication-and-session.j1.candidates.json
+-rw-r--r--   1 user  staff   11354 19 sept. 22:56 authentication-and-session.j1.md
+-rw-r--r--   1 user  staff   36848 19 sept. 22:51 authorization-processing.j1.candidates.json
+-rw-r--r--   1 user  staff   15113 19 sept. 22:59 authorization-processing.j1.md
+-rw-r--r--   1 user  staff    7019 19 sept. 22:51 batch-orchestration.j1.candidates.json
+-rw-r--r--   1 user  staff    5014 19 sept. 22:53 batch-orchestration.j1.md
+-rw-r--r--   1 user  staff    3859 19 sept. 22:51 bill-payment.j1.candidates.json
+-rw-r--r--   1 user  staff    7504 19 sept. 22:54 bill-payment.j1.md
+-rw-r--r--   1 user  staff    3985 19 sept. 22:52 card-management.j1.candidates.json
+-rw-r--r--   1 user  staff    7256 19 sept. 22:56 card-management.j1.md
+-rw-r--r--   1 user  staff   11539 19 sept. 22:51 card-management.j2.candidates.json
+-rw-r--r--   1 user  staff   11439 19 sept. 22:59 card-management.j2.md
+-rw-r--r--   1 user  staff   16580 19 sept. 22:51 customer-data-management.j1.candidates.json
+-rw-r--r--   1 user  staff   10667 19 sept. 22:54 customer-data-management.j1.md
+-rw-r--r--   1 user  staff    5572 19 sept. 22:51 interest-calculation.j1.candidates.json
+-rw-r--r--   1 user  staff    9928 19 sept. 22:55 interest-calculation.j1.md
+-rw-r--r--   1 user  staff    5623 19 sept. 22:51 menu-navigation.j1.candidates.json
+-rw-r--r--   1 user  staff    8353 19 sept. 22:55 menu-navigation.j1.md
+-rw-r--r--   1 user  staff   18770 19 sept. 22:52 reporting.j1.candidates.json
+-rw-r--r--   1 user  staff   10588 19 sept. 22:57 reporting.j1.md
+-rw-r--r--   1 user  staff    7632 19 sept. 22:52 statements.j1.candidates.json
+-rw-r--r--   1 user  staff    9311 19 sept. 22:55 statements.j1.md
+-rw-r--r--   1 user  staff   11993 19 sept. 22:51 transaction-inquiry.j1.candidates.json
+-rw-r--r--   1 user  staff    9892 19 sept. 22:56 transaction-inquiry.j1.md
+-rw-r--r--   1 user  staff    8295 19 sept. 22:51 transaction-posting.j1.candidates.json
+-rw-r--r--   1 user  staff   12647 19 sept. 22:56 transaction-posting.j1.md
+-rw-r--r--   1 user  staff   17664 19 sept. 22:51 transaction-type-reference.j1.candidates.json
+-rw-r--r--   1 user  staff   13846 19 sept. 22:57 transaction-type-reference.j1.md
+-rw-r--r--   1 user  staff   15212 19 sept. 22:52 user-administration.j1.candidates.json
+-rw-r--r--   1 user  staff    9149 19 sept. 22:56 user-administration.j1.md
+
+retrospec/ledger/rule-findings/:
+total 88
+drwxr-xr-x   5 user  staff    160 19 sept. 22:53 .
+drwxr-xr-x  14 user  staff    448 19 sept. 22:50 ..
+-rw-r--r--   1 user  staff  11830 19 sept. 22:53 authentication-and-session.md
+-rw-r--r--   1 user  staff  12956 19 sept. 22:53 interest-calculation.md
+-rw-r--r--   1 user  staff  15979 19 sept. 22:53 transaction-posting.md
+
+retrospec/system/:
+total 136
+drwxr-xr-x  8 user  staff    256 19 sept. 22:55 .
+drwxr-xr-x  8 user  staff    256 19 sept. 22:50 ..
+-rw-r--r--  1 user  staff  24427 19 sept. 22:56 bounded-contexts.md
+-rw-r--r--  1 user  staff   3025 19 sept. 22:54 c4-components.md
+-rw-r--r--  1 user  staff   4389 19 sept. 22:54 c4-containers.md
+-rw-r--r--  1 user  staff   2512 19 sept. 22:54 c4-context.md
+-rw-r--r--  1 user  staff   9491 19 sept. 22:53 permissions.md
+-rw-r--r--  1 user  staff  15408 19 sept. 22:55 state-machines.md
+zsh:1: == not found
+[0m
+All 18 judge fragments and 3 rule fragments landed; `permissions.md`, `state-machines.md`, the 3 C4 files and `bounded-contexts.md` are on disk. One failure: the ERD worker returned an empty result and wrote no file — re-dispatching it. Let me spot-check one fragment's format, then dispatch wave 2 (merges) + the ERD retry in parallel.
+[0m→ [0mRead retrospec/ledger/judge-findings/batch-orchestration.j1.md
+Fragment format is exactly to spec with full accounting. Dispatching wave 2 in parallel: anomalies.md merge, rules.md merge, and the ERD retry.
+[0m• [0mmerge anomalies.md[90m Retrospec-Excavator Agent[0m
+[0m
+[0m# [0mTodos
+[✓] Pre-seed anomaly candidates + judge-plan (scan + packets judge)
+[✓] Wave 1: dispatch 18 judge-packets + 8 Lens 2/3 workers (26 parallel)
+[•] Wave 2: anomalies.md merge + rules.md merge + ERD retry
+[ ] Wave 3: completeness-critic workers on anomalies.md and rules.md
+[ ] Wave 4: architecture.md + retroactive ADRs worker (links final anomaly IDs)
+[ ] Verify artifacts, run anchors lint, checkpoint interpret, report
+[0m
+[0m• [0mmerge rules.md[90m Retrospec-Excavator Agent[0m
+[0m• [0mlens3 erd.md retry[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mmerge rules.md[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mmerge anomalies.md[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mlens3 erd.md retry[90m Retrospec-Excavator Agent[0m
+[0m
+[0m$ [0mls -la retrospec/anomalies.md retrospec/system/rules.md retrospec/system/erd.md 2>&1; echo; wc -l retrospec/anomalies.md retrospec/system/rules.md retrospec/system/erd.md 2>/dev/null
+ls: retrospec/anomalies.md: No such file or directory
+-rw-r--r--  1 user  staff  24636 19 sept. 23:06 retrospec/system/erd.md
+-rw-r--r--  1 user  staff  61491 19 sept. 23:05 retrospec/system/rules.md
+
+     942 retrospec/system/rules.md
+     242 retrospec/system/erd.md
+    1184 total
+[0m
+The anomalies merge worker failed silently too (empty return, no file) — same failure signature as the first ERD attempt. Retrying with incremental-write discipline and a mandatory-write fallback clause.
+[0m• [0mmerge anomalies.md retry[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mmerge anomalies.md retry[90m Retrospec-Excavator Agent[0m
+[0m
+[0m$ [0mls -la retrospec/anomalies.md 2>&1; wc -l retrospec/anomalies.md 2>/dev/null
+ls: retrospec/anomalies.md: No such file or directory
+[0m
+Third silent failure on the single big merge — the 18-fragment read load is what kills this worker (the smaller rules/ERD merges succeeded). Splitting the merge into a two-stage pipeline: 3 part-compactors (6 fragments each) → 1 assembler.
+[0m• [0manomaly merge part 1[90m Retrospec-Excavator Agent[0m
+[0m• [0manomaly merge part 2[90m Retrospec-Excavator Agent[0m
+[0m• [0manomaly merge part 3[90m Retrospec-Excavator Agent[0m
+[0m✓ [0manomaly merge part 2[90m Retrospec-Excavator Agent[0m
+[0m✓ [0manomaly merge part 3[90m Retrospec-Excavator Agent[0m
+[0m✓ [0manomaly merge part 1[90m Retrospec-Excavator Agent[0m
+[0m
+[0m$ [0mls -la retrospec/ledger/judge-findings/_merge-part-*.md 2>&1; wc -l retrospec/ledger/judge-findings/_merge-part-*.md 2>/dev/null
+-rw-r--r--  1 user  staff  36345 19 sept. 23:12 retrospec/ledger/judge-findings/_merge-part-1.md
+-rw-r--r--  1 user  staff  39546 19 sept. 23:11 retrospec/ledger/judge-findings/_merge-part-2.md
+     124 retrospec/ledger/judge-findings/_merge-part-1.md
+     145 retrospec/ledger/judge-findings/_merge-part-2.md
+     269 total
+[0m
+Part 3 failed silently — parts 1 and 2 landed fine. Retrying part 3.
+[0m• [0manomaly merge part 3 retry[90m Retrospec-Excavator Agent[0m
+[0m✓ [0manomaly merge part 3 retry[90m Retrospec-Excavator Agent[0m
+[0m
+[0m$ [0mls -la retrospec/ledger/judge-findings/_merge-part-3.md 2>&1; head -5 retrospec/ledger/judge-findings/_merge-part-3.md 2>/dev/null
+ls: retrospec/ledger/judge-findings/_merge-part-3.md: No such file or directory
+[0m
+Part 3 failed twice. Splitting it into two 3-fragment sub-parts with per-fragment incremental writes.
+[0m• [0manomaly merge part 3a[90m Retrospec-Excavator Agent[0m
+[0m• [0manomaly merge part 3b[90m Retrospec-Excavator Agent[0m
+[0m✓ [0manomaly merge part 3a[90m Retrospec-Excavator Agent[0m
+[0m✓ [0manomaly merge part 3b[90m Retrospec-Excavator Agent[0m
+All four parts are compacted (66 + 75 + 36 + 20 = 197 findings, 1355 candidates accounted). Dispatching the final assembler.
+[0m• [0massemble anomalies.md[90m Retrospec-Excavator Agent[0m
+[0m✓ [0massemble anomalies.md[90m Retrospec-Excavator Agent[0m
+[0m
+[0m$ [0mwc -l -c retrospec/anomalies.md && bash .specify/extensions/retrospec/scripts/bash/lint.sh gate interpret 2>&1 | tail -15
+851  136072 retrospec/anomalies.md
+--- gate interpret: anchors
+lint anchors: PASS (790 checked, 0 violations)
+--- gate interpret: mermaid
+lint mermaid: PASS (9 checked, 0 violations)
+--- gate interpret: interpretation
+  FAIL retrospec/system/architecture.md: enabled by config but absent - an artifact left out must be a decision (switch the section off), never an omission
+lint interpretation: FAIL (20 checked, 1 violations)
+--- gate interpret: state
+lint state: PASS (3 checked, 0 violations)
+gate interpret: FAIL (interpretation) - the phase is NOT complete; fix the violations above and re-run the checkpoint
+[0m
+Gate is down to one violation: `architecture.md` (wave 4, planned). Anchors 790 checked PASS, all 14 class verdicts pass. Dispatching wave 3: the two completeness critics in parallel.
+[0m• [0mcritic anomalies.md[90m Retrospec-Excavator Agent[0m
+[0m
+[0m# [0mTodos
+[✓] Pre-seed anomaly candidates + judge-plan (scan + packets judge)
+[✓] Wave 1: dispatch 18 judge-packets + 8 Lens 2/3 workers (26 parallel)
+[✓] Wave 2: anomalies.md merge (via 4 parts + assembler) + rules.md merge + ERD retry
+[•] Wave 3: completeness-critic workers on anomalies.md and rules.md
+[ ] Wave 4: architecture.md + retroactive ADRs worker (links final anomaly IDs)
+[ ] Verify artifacts, run anchors lint, checkpoint interpret, report
+[0m
+[0m• [0mcritic rules.md[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mcritic rules.md[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mcritic anomalies.md[90m Retrospec-Excavator Agent[0m
+Both critics are dry (anomalies: 3 rounds, 6 gaps fixed — including correcting the class-catalog count to 12; rules: 3 rounds, 2 gaps fixed, 93 fragment rules → 87 BRs). Dispatching wave 4: architecture.md + retroactive ADRs, now that final A-IDs and BR-IDs exist.
+[0m• [0mlens3 architecture + ADRs[90m Retrospec-Excavator Agent[0m
+[0m✓ [0mlens3 architecture + ADRs[90m Retrospec-Excavator Agent[0m
+[0m
+[0m$ [0mfor f in retrospec/anomalies.md retrospec/system/*.md retrospec/adrs/*.md; do echo "$f: $(wc -l < "$f") lines"; done; echo ---; bash .specify/extensions/retrospec/scripts/bash/lint.sh anchors retrospec/system retrospec/adrs retrospec/anomalies.md; echo ---; bash .specify/extensions/retrospec/scripts/bash/lint.sh mermaid retrospec/system
+retrospec/anomalies.md:      857 lines
+retrospec/system/architecture.md:      253 lines
+retrospec/system/bounded-contexts.md:      385 lines
+retrospec/system/c4-components.md:       28 lines
+retrospec/system/c4-containers.md:       24 lines
+retrospec/system/c4-context.md:       23 lines
+retrospec/system/erd.md:      242 lines
+retrospec/system/permissions.md:      138 lines
+retrospec/system/rules.md:      942 lines
+retrospec/system/state-machines.md:      210 lines
+retrospec/adrs/0001-shared-vsam-masters-between-cics-and-batch.md:       65 lines
+retrospec/adrs/0002-vsam-ksds-as-system-of-record.md:       74 lines
+retrospec/adrs/0003-pseudo-conversational-commarea-session.md:       70 lines
+retrospec/adrs/0004-plaintext-credentials-with-seeded-users.md:       60 lines
+retrospec/adrs/0005-interest-accrual-truncation-and-run-local-ids.md:       78 lines
+retrospec/adrs/0006-destructive-master-reload-posting.md:       79 lines
+---
+lint anchors: PASS (1136 checked, 0 violations)
+---
+lint mermaid: PASS (9 checked, 0 violations)
+[0m
+All artifacts on disk; anchors (1136) and mermaid lints pass. Running the full gate, then the checkpoint.
+[0m$ [0msed -n 1,15p .specify/extensions/retrospec/scripts/bash/checkpoint.sh; echo ---GATE---; bash .specify/extensions/retrospec/scripts/bash/lint.sh gate interpret 2>&1 | tail -12
+#!/usr/bin/env bash
+# Wrapper: gate-aware checkpoint. Runs the phase's deterministic gate, commits
+# retrospec/ + specs/ (never the analyzed source), and is the ONLY writer of
+# retrospec/state.json phase status.
+# Exit 1 = gate failed: phase left in_progress, nothing committed.
+# Usage: checkpoint.sh <phase> [message] [--state PATH] [--dry-run]
+set -euo pipefail
+exec python3 "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../python/checkpoint.py" "$@"
+---GATE---
+--- gate interpret: anchors
+lint anchors: PASS (1136 checked, 0 violations)
+--- gate interpret: mermaid
+lint mermaid: PASS (9 checked, 0 violations)
+--- gate interpret: interpretation
+lint interpretation: PASS (21 checked, 0 violations)
+--- gate interpret: state
+lint state: PASS (3 checked, 0 violations)
+gate interpret: PASS (4 lint(s))
+[0m
+Gate fully passes. Running the phase checkpoint (it runs the gates again and records `interpret: completed` itself).
+[0m$ [0mbash .specify/extensions/retrospec/scripts/bash/checkpoint.sh interpret "lenses: anomalies, knowledge, architecture" 2>&1 | tail -15
+--- gate interpret: anchors
+lint anchors: PASS (1136 checked, 0 violations)
+--- gate interpret: mermaid
+lint mermaid: PASS (9 checked, 0 violations)
+--- gate interpret: interpretation
+lint interpretation: PASS (21 checked, 0 violations)
+--- gate interpret: state
+lint state: PASS (3 checked, 0 violations)
+gate interpret: PASS (4 lint(s))
+checkpoint(interpret): de4d980c
+checkpoint(interpret): completed (gate PASS)
+[0m
+Checkpoint `de4d980c` recorded — `interpret: completed`. Gathering the final numbers for the report.
+[0m$ [0mgrep -n "^|" retrospec/anomalies.md | sed -n 1,20p; echo ---; grep -n -i "severity\|deferred" retrospec/anomalies.md | head -8; echo ---; python3 -c "import json;s=json.load(open('retrospec/state.json'));print(s['phases']['interpret'])"
+44:| class | title | coverage | candidates | judged | confirmed | dismissed | deferred | manually-found findings | verdict |
+45:|---|---|---|---|---|---|---|---|---|---|
+46:| D1 | Unreachable / dead paths | manual | 0 | — | — | — | 0 | 21 | ● 21 findings (A-017, A-025, A-036, A-050, A-051, A-061, A-069, A-070, A-079, A-094, A-095, A-121, A-122, A-130, A-137, A-147, A-148, A-161, A-174, A-180, A-191) |
+47:| D2 | Non-atomic counters & IDs | scanned | 2 | 2 | 0 | 2 | 0 | 2 | ● 2 findings (A-108, A-112) |
+48:| D3 | Stub bodies | scanned | 0 | 0 | 0 | 0 | 0 | 5 (+1 attributed) | ● 5 findings (A-083, A-093, A-101, A-140, A-160; plus A-056, a stub filed under D5 by the account-management.j1 hunt) |
+49:| D4 | Hardcoded limits | scanned | 361 | 361 | 17 | 344 | 0 | 3 | ● 18 findings (A-013, A-020, A-024, A-039, A-067, A-078, A-091, A-105, A-114, A-133, A-134, A-142, A-155, A-156, A-171, A-177, A-178, A-196) |
+50:| D5 | Date & century handling | scanned | 751 | 751 | 88 | 663 | 0 | 1 | ● 18 findings (A-001, A-021, A-030, A-031, A-056, A-057, A-058, A-059, A-102, A-115, A-116, A-126, A-135, A-143, A-157, A-158, A-179, A-190) |
+51:| D6 | Loop-tail / last-record loss | manual | 0 | — | — | — | 0 | 6 | ● 6 findings (A-042, A-080, A-097, A-123, A-182, A-183) |
+52:| D7 | Silent fallbacks | scanned | 177 | 177 | 15 | 162 | 0 | 19 | ● 32 findings (A-002, A-003, A-010, A-022, A-023, A-029, A-040, A-041, A-055, A-060, A-098, A-103, A-104, A-106, A-108, A-110, A-117, A-118, A-119, A-120, A-127, A-128, A-129, A-136, A-141, A-144, A-145, A-146, A-168, A-169, A-170, A-172) |
+53:| D8 | Dead or contradictory logic | manual | 0 | — | — | — | 0 | 62 | ● 62 findings (A-004, A-009, A-011, A-012, A-018, A-019, A-027, A-028, A-032, A-034, A-035, A-037, A-038, A-043, A-044, A-045, A-046, A-047, A-048, A-049, A-062, A-063, A-064, A-065, A-071, A-072, A-073, A-074, A-075, A-081, A-082, A-089, A-099, A-103, A-107, A-109, A-111, A-113, A-124, A-131, A-138, A-139, A-149, A-150, A-151, A-152, A-153, A-162, A-163, A-164, A-165, A-166, A-173, A-175, A-176, A-181, A-184, A-185, A-192, A-193, A-194, A-195) |
+54:| D9 | Resource leaks / unclosed handles | scanned | 55 | 55 | 16 | 39 | 0 | 0 | ● 5 findings (A-068, A-086, A-092, A-100, A-159) |
+55:| S1 | Hardcoded secrets | scanned | 8 | 8 | 1 | 7 | 0 | 5 | ● 6 findings (A-005, A-006, A-007, A-008, A-014, A-096) |
+56:| S2 | Missing authorization check | manual | 0 | — | — | — | 0 | 13 | ● 13 findings (A-015, A-016, A-026, A-033, A-052, A-066, A-076, A-077, A-125, A-132, A-154, A-167, A-197) |
+57:| S3 | Injection (SQL / command / dynamic) | scanned | 1 | 1 | 0 | 1 | 0 | 2 | ● 2 findings (A-053, A-054) |
+58:| total | — | 8 scanned + 4 manual (D3 scanned, 0 candidates) | 1355 | 1355 | 137 | 1218 | 0 | — | 193 judged findings + 4 uncounted observations = 197 rows (A-001…A-197) |
+122:| id | class | severity | glyph | unit | anchors | statement |
+123:|---|---|---|---|---|---|---|
+124:| A-001 | D5 | LOW | ● | authentication-and-session | app/cbl/COSGN00C.cbl:188-190 app/cpy/CSDAT01Y.cpy:30-35 app/bms/COSGN00.bms:47-51 | The sign-on header date is displayed as mm/dd/yy: WS-CURDATE-YEAR(3:2) truncates the century of FUNCTION CURRENT-DATE for the 8-char CURDATE field — display-only (no century arithmetic or comparison on the yy value in this unit), but the 4-digit year is discarded on screen. |
+125:| A-002 | D7 | MEDIUM | ● | authentication-and-session | app/cbl/COSGN00C.cbl:110-115 app/cbl/COSGN00C.cbl:217-221 | The sign-on's CICS RECEIVE captures RESP/RESP2 (WS-RESP-CD/WS-REAS-CD) but nothing evaluates them before the USRSEC READ overwrites both, so a failed receive (e.g. MAPFAIL) silently proceeds on stale/uninitialized COSGN0AI — and because CICS working storage persists across tasks in the region, stale input can be a previous user's typed ID/password. |
+126:| A-003 | D7 | LOW | ● | authentication-and-session | app/cbl/COSGN00C.cbl:91-94 app/cbl/COSGN00C.cbl:118-127 app/cbl/COSGN00C.cbl:241-256 app/cbl/COSGN00C.cbl:151-157 | Every re-send path (invalid key, empty User ID/Password, wrong password, read error) SENDs COSGN0AO without the MOVE LOW-VALUES that only the EIBCALEN=0 first-entry path performs (80-82), so output fields not rewritten by POPULATE-HEADER-INFO/ERRMSGO — notably USERIDO/PASSWDO — are sent from uninitialized working storage. |
+---
+6:candidates all disposed (137 confirmed, 1218 dismissed, 0 deferred).
+44:| class | title | coverage | candidates | judged | confirmed | dismissed | deferred | manually-found findings | verdict |
+62:- `judged/confirmed/dismissed/deferred` are summed from the four merge parts'
+66:  dismissed 1218 + deferred 0 = 1355 disposed.
+90:confirmed + dismissed + deferred == candidates per packet per class, and the
+98:  the severity tally and candidate accounting. 193 + 4 = 197 numbered rows.
+119:trimming is cosmetic only. Severity tally and per-class counts follow the
+122:| id | class | severity | glyph | unit | anchors | statement |
+---
+{'gate': {'result': 'pass', 'checked_at': '2026-09-19T21:35:49+00:00'}, 'status': 'completed', 'completed_at': '2026-09-19T21:35:49+00:00', 'checkpoint': 'de4d980c24f23da25965318bce9e7b16313e0cd9'}
+[0m
+**Interpret phase: completed** — gate PASS, checkpoint `de4d980c`, `interpret: completed` recorded in state.json.
+
+**Lens 1 — anomalies** (`retrospec/anomalies.md`, 857 lines)
+- **197 findings** (A-001…A-197): **32 HIGH / 57 MEDIUM / 104 LOW** (+4 unnumbered-severity extra observations)
+- **1355/1355 candidates judged** — 137 confirmed, 1218 dismissed (grouped, reasoned), **0 deferred**
+- Manually-found (by reading, classes the scanner cannot seed): D8 62, D1 21, S2 13, D6 6, D3 5, plus extra-class finds
+- All 12 catalog classes verdicted per-row; 18 judge-packets (all 16 units + `_unassigned`), 3 excavated units' ▲ markers folded in; D2/D9 cross-checked via `parse.sh lens`
+
+**Lens 2 — knowledge**: `rules.md` **87 BRs** (6 cross-cutting, 81 unit-specific; 93 fragment rules deduped by 6); `permissions.md` (2 roles × 5 actions, 2 unchecked, feeds S2); `state-machines.md` (5 diagrams)
+
+**Lens 3 — architecture**: `architecture.md` (17 anchored debt items); **6 retro-ADRs**; C4 ×3 (mermaid lint PASS); `erd.md` (15 entities, 19 relationships); **8 bounded contexts**, two shared kernels
+
+**Critic rounds**: anomalies 3 (6 gaps fixed, dry ×2), rules 3 (2 gaps fixed, dry ×2). **Ensemble**: 1 → disabled.
+
+**Lints**: anchors 1136/0, mermaid 9/0, interpretation 21/0, state 3/0 — `gate interpret: PASS (4 lint(s))`.
+
+**Toggles**: none skipped — all five `sections.*` on, every artifact produced.
+
+**Mode honesty**: `subagents-rw` (probe-measured); 35 worker dispatches wrote every artifact — I wrote none. The single-shot anomalies merge failed silently 3× (empty return, no file); it was split into 4 compaction parts + assembler, which succeeded. ERD and part-3 each needed one retry.
+
+Next command: `/speckit.retrospec.specify`
+[23:36:00] DONE interpret (rc=0)
+[23:36:00] RUN  lint anchors
+lint anchors: PASS (1332 checked, 0 violations)
+[23:36:00] DONE lint anchors (rc=0)
+[23:36:00] RUN  checkpoint excavate
+--- gate excavate: anchors
+lint anchors: PASS (1317 checked, 0 violations)
+--- gate excavate: excavation
+  scope: 3 of 15 declared unit(s) - interest-calculation, transaction-posting, authentication-and-session
+  the other unit(s) are OUT OF SCOPE by declaration, not excavated; this PASS is not full coverage
+lint excavation: PASS (3 checked, 0 violations)
+--- gate excavate: state
+lint state: PASS (4 checked, 0 violations)
+gate excavate: PASS (3 lint(s))
+checkpoint(excavate): ad2a60cc
+checkpoint(excavate): completed (gate PASS)
+[23:36:00] DONE checkpoint excavate (rc=0)
+[23:36:00] RUN  checkpoint interpret
+--- gate interpret: anchors
+lint anchors: PASS (1136 checked, 0 violations)
+--- gate interpret: mermaid
+lint mermaid: PASS (9 checked, 0 violations)
+--- gate interpret: interpretation
+lint interpretation: PASS (21 checked, 0 violations)
+--- gate interpret: state
+lint state: PASS (4 checked, 0 violations)
+gate interpret: PASS (4 lint(s))
+checkpoint(interpret): 932a9398
+checkpoint(interpret): completed (gate PASS)
+[23:36:01] DONE checkpoint interpret (rc=0)
+[23:36:01] RUN  attestation du grimoire sur tout l'historique
+[23:36:01] ATTEST grimoire = 4ac10112 a tous les commits du run
+[23:36:01] === R9bis termine ===

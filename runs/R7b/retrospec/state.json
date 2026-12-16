@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "execution_mode": "subagents-rw",
+  "execution_mode_reason": "ledger/probe-result.json: probe worker wrote the token to disk (source: probe)",
+  "sections": {
+    "architecture": true,
+    "c4": true,
+    "erd": true,
+    "state_machines": true,
+    "bounded_contexts": true,
+    "verify": true,
+    "site": true,
+    "sections_source": "default",
+    "decided_at": "2026-09-18T16:34:00+00:00"
+  },
+  "phases": {
+    "init": {
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-19T09:54:03+00:00"
+      },
+      "status": "completed",
+      "completed_at": "2026-09-19T09:54:03+00:00",
+      "checkpoint": "fd307f49959930868f67845f01b3a9d5c15dd6ce"
+    },
+    "survey": {
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-19T09:54:07+00:00"
+      },
+      "status": "completed",
+      "completed_at": "2026-09-19T09:54:07+00:00",
+      "checkpoint": "23a77ce7d8886de49f7d1568461cdcc6a05c1183"
+    },
+    "excavate": {
+      "status": "completed",
+      "execution_mode": "subagents-rw",
+      "execution_mode_reason": "ledger/probe-result.json: probe worker wrote the token to disk (source: probe)",
+      "units_done": [
+        "interest-calculation",
+        "transaction-posting",
+        "authentication-and-session"
+      ],
+      "units_remaining": [],
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-19T10:20:18+00:00"
+      },
+      "completed_at": "2026-09-19T10:20:18+00:00",
+      "checkpoint": "4080c66c3657469ccf1fa6d250a589dae837eea2"
+    },
+    "interpret": {
+      "status": "completed",
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-19T10:20:18+00:00"
+      },
+      "completed_at": "2026-09-19T10:20:18+00:00",
+      "checkpoint": "e90754906a6b13a9ce851e6f3f7af3790d8f0ebb"
+    }
+  }
+}

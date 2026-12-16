@@ -1,0 +1,14 @@
+Verite terrain dans les transcripts de run — aucune occurrence attendue
+
+  R6   opencode    2598 parts — propre
+  R6b  opencode    4227 parts — propre
+  R7   opencode    1972 parts — propre
+  R7b  opencode    2314 parts — propre
+  R8   opencode    6930 parts — propre
+  R9   opencode    4871 parts — propre
+  R9b  opencode    5144 parts — propre
+  R8b  opencode     418 parts — propre
+  R8t  opencode     401 parts — propre
+  R10  claude        47 fichiers — propre
+
+AUCUNE FUITE DETECTEE

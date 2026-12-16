@@ -1,0 +1,209 @@
+# Zenika RetroSpec configuration
+# Copy semantics: defaults < this file < retrospec-config.local.yml < env SPECKIT_RETROSPEC_*
+# Every value has an autonomous-safe default: a run never blocks on a missing answer.
+
+source:
+  # Path to the legacy code to analyze, relative to the repo root.
+  # "." means the whole repository. May contain SEVERAL applications or
+  # components: /speckit.retrospec.init detects hierarchies and dependencies,
+  # it never assumes one folder == one system.
+  path: "app"
+  # Glob patterns excluded from analysis (in addition to .gitignore).
+  exclude:
+    - "node_modules/**"
+    - "retrospec/**"
+    - "specs/**"
+
+analysis:
+  # Decomposition axis for analysis units. The benchmark lever #1.
+  #   domain   - business domains/capabilities (default; best for rewrites)
+  #   component- detected components/apps (best for multi-app folders)
+  #   artifact - by artifact type (best for inventories/interface catalogs)
+  #   custom   - units listed under `units:` below
+  granularity: "domain"
+  # Execution model for every fan-out phase (excavate packets, interpret
+  # lenses, specify units, verify claim-batches; see references/execution-
+  # model.md). The two capabilities are MEASURED, not self-assessed: the run
+  # arms a token with scripts/*/probe.* and dispatches one probe worker that
+  # must write it to disk. Can the host SPAWN? Can the worker WRITE BACK? The
+  # resolved mode lands in state.json (capabilities + <phase>.execution_mode:
+  # subagents-rw | subagents-ro | sequential).
+  #   auto - (default) the probe decides: write-back proven -> rw, spawn
+  #          without write-back -> ro, no spawn -> sequential + WARN LOUDLY,
+  #          inconclusive -> ASK the user.
+  #   rw   - same probe, same outcome. Kept for readability of intent.
+  #   ro   - accept read-only fan-out. The probe still runs and still upgrades
+  #          to rw when write-back is proven: a measured capability outranks a
+  #          configured preference (this changed in 0.6 - `ro` no longer caps
+  #          the mode). Use `off` to force a single context.
+  #   off  - always sequential (single context), no probe.
+  # (`on` from older configs is accepted as an alias for `ro`.)
+  #
+  # NOTE the substrate's semantic passes (substrate.semantic) require a
+  # WRITE-CAPABLE mode - `subagents-rw` or `cli-worker` - and refuse to run
+  # under `ro`/`sequential` rather than degrade quietly. On a host whose
+  # subagents cannot write, the run ASKS for a one-shot subscription CLI
+  # (`vibe -m "..."`, `claude -p "..."`, `codex exec "..."`) and measures it
+  # with `probe.py cli`; that becomes the `cli-worker` mode. Set
+  # `substrate.semantic: off` to opt out of those passes entirely.
+  subagents: "auto"
+  # Language of the generated artifacts.
+  language: "en"
+  # --- Session budget (drives the excavate packet plan) ---
+  # Per-subagent-session context target, in tokens. Units are never resized
+  # to fit it: scripts/*/packets.* shards each unit into work packets
+  # (deterministic bin-packing; estimate = file bytes / 4 from inventory.json).
+  session_budget_tokens: 128000
+  # Reserve for everything that is not source reading: host system prompt,
+  # briefs, tool chatter, written artifacts, reasoning. ~90k measured on
+  # Claude Code; lower it for leaner harnesses. Packet capacity =
+  # session_budget_tokens - session_overhead_tokens.
+  session_overhead_tokens: 40000
+  # Optional stack-specific digest hook (language-agnostic contract): a
+  # command that writes one skeleton per source file (declarations, entry
+  # points, outgoing calls, with line numbers) under
+  # retrospec/ledger/skeletons/<path>.md, letting excavation target its
+  # reads on non-critical files. Empty = disabled; excavation then reads
+  # sources directly (the packet budget keeps that safe).
+  skeleton_command: ""
+  # Granularity gate: a decomposition unit spanning more than this many
+  # packets is too coarse to analyze deeply (observed failure: a 12-packet
+  # "core" unit under a small model, shallow everywhere). `survey` runs the
+  # `granularity` lint and must split such a unit or justify it as
+  # irreducible. Raise it only for genuinely monolithic domains.
+  max_unit_packets: 6
+  # Minimum source anchors an excavated unit's analysis.md must carry, before
+  # scaling. The `excavation` gate raises it to files/10 for large units: a
+  # 90-file unit owes more evidence than a 3-file one, and a fixed floor lets
+  # the large ones through on a paragraph. Observed failure this catches: a run
+  # recorded `excavate: completed` having produced 1 of 8 unit analyses and 376
+  # words - the `anchors` lint passed VACUOUSLY, with nothing to check.
+  min_unit_anchors: 2
+  # Protocol A: this comparative run excavates these three units and no others.
+  # They carry every ground-truth control. Declaring it is what lets the
+  # excavation gate report the two units still owed instead of fourteen it was
+  # never meant to read - and stops the remedy line inviting stub analyses.
+  scope_units: "interest-calculation, transaction-posting, authentication-and-session"
+  # Self-consistency ensemble for the highest-variance narrow tasks (anomaly
+  # class judgment, critical-packet excavation): run N independent workers on
+  # the same item and union+dedup their findings. 1 = off (default). Raise to
+  # 2-3 for small/noisy models on critical units; it multiplies token cost, so
+  # it is opt-in and applies only where the phase says it is worthwhile.
+  ensemble: 1
+  # Units for granularity=custom, e.g.:
+  # units:
+  #   - name: "billing"
+  #     hint: "everything that computes invoices"
+
+# Optional report sections (Tier 2 of README#what-is-mandatory-what-you-can-
+# turn-off). Everything here defaults to TRUE: a run with no answers produces
+# the full report. These artifacts have NO programmatic consumer - only the
+# static site renders them - so switching one off leaves every gate green and
+# costs nothing downstream. Turning one back on later needs a re-run of
+# `interpret` only, never a re-excavation.
+# /speckit.retrospec.run asks for these once, interactively, with everything
+# pre-selected, and records the answer in state.json so a resumed run never
+# re-asks. Contract: references/optional-sections.md.
+# Tier 0 (init/survey/excavate/questions) and Tier 1 (rules, permissions,
+# anomalies, specs, traceability) are deliberately absent: they are the base
+# of the analysis and have no toggle.
+sections:
+  # #2 Architecture overview + #10 retroactive ADRs (one toggle: an ADR links
+  # back to the debt table in architecture.md).
+  architecture: true
+  # #3 System context + containers, and #5 components: the three C4 levels
+  # (one toggle - same diagram set at three zooms, same evidence).
+  c4: true
+  # #6 Data model: the system-wide Mermaid ERD (per-unit data dictionaries and
+  # specs/*/data-model.md are Tier 0/1 and unaffected).
+  erd: true
+  # #7 (partial) one Mermaid stateDiagram per persisted, mutated entity.
+  state_machines: true
+  # #4 (partial) DDD bounded contexts mapped onto the units.
+  bounded_contexts: true
+
+specify:
+  # Deterministic quality gate for the generated specs, enforced by
+  # scripts/*/lint.{sh,ps1} {specs,traceability} at the end of
+  # /speckit.retrospec.specify (and re-checkable any time). The gate reads the
+  # artifacts on disk, so "specify: completed" and resume can never be faked by
+  # a run that shortcut the phase into placeholder specs.
+  # Absolute floor per spec.md; the gate SCALES these up with the unit's
+  # excavation depth (a richly-excavated unit must yield a richer spec), so
+  # keep them at the minimum that rejects a pure stub and let the scaling do
+  # the rest. Raising them forces a higher floor even on trivial units.
+  min_frs: 1              # minimum FR-NNN functional requirements
+  min_evidence: 1         # minimum `Legacy evidence:` source anchors
+  # traceability coverage: FAIL when more than this % of the discovered
+  # rules (rules.md) + anomalies (anomalies.md) are unaccounted-for (absent
+  # from the matrix, undisposed, or dispositioned not_accounted_for). Lower it
+  # for a stricter coverage bar; a catastrophic shortcut sits near 90%.
+  max_unaccounted_pct: 33
+  # `disposition: defer` accounts for a finding without acting on it - one
+  # line of YAML that turns an uncovered rule into a covered one. Capped so
+  # coverage means work: FAIL above this % of matrix entries (observed
+  # shortcut: 42 of 54 findings deferred, reported as 100% accounted), and
+  # every deferred entry must carry a `reason:` and a `Q-NNN` that exists in
+  # questions.md. The cap only applies from 5 entries up.
+  max_defer_pct: 40
+
+verification:
+  # adversarial   - claim extraction + fresh-context refutation fleet (default)
+  # single-context- batched re-derivation from source (hosts without subagents)
+  # off           - skip /speckit.retrospec.verify (not recommended)
+  mode: "adversarial"
+  # Independent verifier verdicts required for high-stakes claims.
+  consensus: 3
+  # Consecutive extraction passes with no new confirmed claim before stopping.
+  until_dry_passes: 2
+
+substrate:
+  # The knowledge graph every later phase reasons from, built by the pipeline
+  # shipped with this extension (references/substrate-pipeline.md). It has its
+  # own Python dependencies and provisions a private venv at
+  # .specify/extensions/retrospec/.venv on first use.
+  enabled: true
+  # Token cap passed to `parse lens ... --budget` (keep low for small models).
+  # The lenses truncate to it and say so; they never overflow silently.
+  query_budget: 1500
+  # Passes 2 and 3: semantic extraction from documents/PDFs and from interface
+  # screenshots, executed by the HOST (subagents, or the CLI worker recorded
+  # by `probe.py cli`). There is no API key anywhere in this pipeline.
+  #   both     - documents, screenshots, AND the code no parser could read
+  #              (Passe 2b) - the default, and what keeps the pipeline
+  #              stack-agnostic: a file with no grammar still enters the graph
+  #   docs     - documents and unreadable code, but no screenshot analysis
+  #   off      - code-only substrate: Passe 1 and the graph, nothing inferred.
+  #              Fastest and cheapest; the graph then covers structure only.
+  # These passes REQUIRE a write-capable execution mode and refuse to run
+  # without one - see analysis.subagents and references/execution-model.md.
+  semantic: "both"
+  # After /speckit.retrospec.specify, index the PRODUCED artifacts
+  # (retrospec/ + specs/ markdown) into a SEPARATE graph
+  # (ledger/specs-graph.json), so downstream plan/implement agents navigate
+  # the specs by traversal instead of loading them whole. Separate on purpose:
+  # ledger/graph.json describes the legacy system and its lint requires every
+  # node to sit on an inventory path. Inert when semantic is off.
+  graph_artifacts: true
+  # Parallelism for Passe 1 (0 = one worker per core).
+  jobs: 0
+  # Leiden seed. Fixed so a re-run on unchanged sources yields the same
+  # communities, and a changed decomposition means the code changed.
+  seed: 42
+
+output:
+  # Analysis workspace (intermediate, versioned).
+  workspace: "retrospec"
+  # Spec Kit specs directory (final deliverable consumed by /speckit.plan).
+  specs_dir: "specs"
+  # Commit after each phase checkpoint. false skips the COMMIT, never the
+  # gate: scripts/*/checkpoint.* still runs the phase's lints and remains the
+  # only writer of state.json phase status (a phase then records `completed`
+  # with no sha).
+  git_checkpoints: true
+  # Assemble a single self-contained static HTML report (workspace/index.html)
+  # at the end of the run: side-menu navigation over one long page, sections
+  # ordered from the whole-system view down to per-unit detail, Zenika palette.
+  # Script-assembled (deterministic) from the produced artifacts; the only
+  # interpreted input is workspace/summary.md (the executive summary).
+  site: true

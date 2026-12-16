@@ -1,0 +1,7 @@
+# Entities: authentication-and-session.p1
+
+## Entities
+
+- **SEC-USER-DATA** ● User security record stored in the `USRSEC` VSAM file. Defines user credentials and metadata. [`app/cpy/CSUSR01Y.cpy:17`]
+- **CARDDEMO-COMMAREA** ● Communication area used to pass user context between programs. [`app/cpy/COCOM01Y.cpy:19`]
+- **COSGN0A** ● Signon screen map for user authentication. [`app/bms/COSGN00.bms:26`]

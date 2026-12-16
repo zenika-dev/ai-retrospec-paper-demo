@@ -1,0 +1,22 @@
+inventory.json -- caviardage d'un chemin de construction
+=========================================================
+
+Le champ `root` portait le chemin absolu du plan de travail ou le substrat a
+ete construit. Il nomme un compte utilisateur et une arborescence locale :
+rien de secret, mais rien d'utile non plus, et hors du perimetre de
+publication. Il est remplace par `<corpus>/app`.
+
+C'est la SEULE modification apportee a un fichier du ledger. Elle ne touche
+aucun contenu mesure : `total_files`, `total_lines`, `by_extension` et
+`files` sont inchanges.
+
+  sha256 avant  e8a9094dc1e3b47dcbb6e1bd141243978e9e6db5731834588e9e052d867ae04d
+  sha256 apres  f6da37ca7a5b192726763f2eaf8bfb26b5b7e8ddc949c3c6b73d53c085a8afe2
+
+Verification : le champ `root` est le seul a differer.
+
+    python3 - <<'EOF'
+    import json
+    a = json.load(open('inventory.json'))
+    print([k for k in a if k == 'root'], a['root'])
+    EOF

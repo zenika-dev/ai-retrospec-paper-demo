@@ -1,0 +1,7 @@
+# Questions: authentication-and-session.p1
+
+- [Q] Is the `USRSEC` VSAM file always available? What happens if it is offline or corrupted? (context: [`app/cbl/COSGN00C.cbl:211-219`])
+- [Q] Are there any plans to encrypt or hash passwords stored in the `USRSEC` file? (context: [`app/cpy/CSUSR01Y.cpy:21`])
+- [Q] What are the password complexity requirements for user accounts? (context: [`app/cpy/CSUSR01Y.cpy:21`])
+- [Q] How are new users added to the `USRSEC` file? Is there an admin interface for user management? (context: [`app/jcl/DUSRSECJ.jcl:34-44`])
+- [Q] What is the expected behavior if the `USRSEC` file is empty or contains no records? (context: [`app/cbl/COSGN00C.cbl:209-257`])

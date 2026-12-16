@@ -1,0 +1,125 @@
+[12:30:48] === R10 demarre — claude-fable-5-1 (libelle lu dans .claude/settings.json) ===
+[12:30:48] etat de depart : units/ 5 fichier(s), anomalies.md absent
+[12:30:48] SKIP excavate interest-calculation (deja 5/5 artefacts — reprise)
+[12:30:48] CONF conformite OK apres la 1re unite
+[12:30:48] RUN  excavate transaction-posting
+Excavation of `transaction-posting` is complete and committed. Here is the recap.
+
+**Result**
+
+| unit | packets | est. source tokens | artifacts | anchors lint | open questions |
+|---|---|---|---|---|---|
+| transaction-posting | 1 (all files fit, 2 critical) | 25,749 | 5 of 5, non-empty | PASS, 391 anchors, 0 violations | 16 |
+
+No `▲ windowed read` and no `▲ partial read` flags. Both critical programs were read to the end.
+
+**What ran**
+
+- One excavation worker in `subagents-rw` mode wrote the five artifacts under `retrospec/units/transaction-posting/`.
+- One completeness-critic worker ran three passes until dry. It fixed ten gaps: one wrong anchor, missing derivation of the overlimit temp field, missing pass-through account fields in the data dictionary, the unvalidated type and category codes that silently create category-balance rows, and the upstream CA7 job chain around POSTTRAN.
+- The unit's 37 entity names were merged verbatim into the canonical ledger, with no name conflicts.
+- The 16 questions were emitted as Q-001 to Q-016 in `retrospec/questions.md`. The most consequential ones for a rewrite: the master file is opened in load mode rather than update mode, the overlimit rule ignores the current balance, a failed account rewrite after the category balance was updated is neither rejected nor abended, and there is no restart protection against double posting.
+
+**Checkpoint state, and one thing you should know**
+
+The formal `checkpoint.sh excavate` is blocked by design. The excavation gate demands an `analysis.md` for every unit in `scope_units`, including `authentication-and-session`, which is not excavated yet. So no per-unit excavate checkpoint can pass until all three scope units exist. The unit is nonetheless recorded in `units_done` and its work is committed directly as `64ef3e3`.
+
+Two side effects to be aware of:
+
+- Init and survey had been hand-marked `completed` with no commit sha at the R10 reset. The script demoted them and refused to proceed, so I re-checkpointed both in order. Their gates passed. Commits `4c1b202` and `398689c`.
+- The `interest-calculation` artifacts from the earlier session were untracked and got swept into the same commit. That unit is still in `units_remaining`, its entities are not yet merged into the ledger, and its questions are not in the global file. It needs its own merge and bookkeeping pass.
+
+**Next**: excavate `authentication-and-session`, then finish `interest-calculation`'s merge. Once those are done, `checkpoint.sh excavate "all units"` can pass the gate, and `/speckit.retrospec.interpret` can follow.
+[12:58:12] DONE excavate transaction-posting (5/5 artefacts)
+[12:58:13] RUN  excavate authentication-and-session
+You've hit your session limit · resets 5:20pm (Europe/Paris)
+[13:19:07] DONE excavate authentication-and-session (5/5 artefacts)
+[13:19:07] RUN  interpret
+You've hit your session limit · resets 5:20pm (Europe/Paris)
+[13:19:09] QUOTA bloque (tentative 1) : You've hit your session limit · resets 5:20pm (Europe/Paris)
+[13:19:09]       attente 30 min, cumul 0 min
+You've hit your session limit · resets 5:20pm (Europe/Paris)
+[13:49:11] QUOTA bloque (tentative 2) : You've hit your session limit · resets 5:20pm (Europe/Paris)
+[13:49:11]       attente 30 min, cumul 30 min
+You've hit your session limit · resets 5:20pm (Europe/Paris)
+[14:19:14] QUOTA bloque (tentative 3) : You've hit your session limit · resets 5:20pm (Europe/Paris)
+[14:19:14]       attente 30 min, cumul 60 min
+You've hit your session limit · resets 5:20pm (Europe/Paris)
+[14:49:16] QUOTA bloque (tentative 4) : You've hit your session limit · resets 5:20pm (Europe/Paris)
+[14:49:16]       attente 30 min, cumul 90 min
+You've hit your session limit · resets 5:20pm (Europe/Paris)
+[15:19:18] QUOTA bloque (tentative 5) : You've hit your session limit · resets 5:20pm (Europe/Paris)
+[15:19:18]       attente 30 min, cumul 120 min
+You've hit your session limit · resets 5:20pm (Europe/Paris)
+[15:49:21] QUOTA bloque (tentative 6) : You've hit your session limit · resets 5:20pm (Europe/Paris)
+[15:49:21]       attente 30 min, cumul 150 min
+You've hit your session limit · resets 5:20pm (Europe/Paris)
+[16:19:23] QUOTA bloque (tentative 7) : You've hit your session limit · resets 5:20pm (Europe/Paris)
+[16:19:23]       attente 30 min, cumul 180 min
+You've hit your session limit · resets 5:20pm (Europe/Paris)
+[16:49:26] QUOTA bloque (tentative 8) : You've hit your session limit · resets 5:20pm (Europe/Paris)
+[16:49:26]       attente 30 min, cumul 210 min
+You've hit your session limit · resets 5:20pm (Europe/Paris)
+[17:19:28] QUOTA bloque (tentative 9) : You've hit your session limit · resets 5:20pm (Europe/Paris)
+[17:19:28]       attente 30 min, cumul 240 min
+You've hit your session limit · resets 10:20pm (Europe/Paris)
+[18:02:42] QUOTA bloque (tentative 10) : You've hit your session limit · resets 10:20pm (Europe/Paris)
+[18:02:42]       attente 30 min, cumul 270 min
+You've hit your session limit · resets 10:20pm (Europe/Paris)
+[18:32:44] QUOTA bloque (tentative 11) : You've hit your session limit · resets 10:20pm (Europe/Paris)
+[18:32:44]       attente 30 min, cumul 300 min
+You've hit your session limit · resets 10:20pm (Europe/Paris)
+[19:02:47] QUOTA bloque (tentative 12) : You've hit your session limit · resets 10:20pm (Europe/Paris)
+[19:02:47]       attente 30 min, cumul 330 min
+You've hit your session limit · resets 10:20pm (Europe/Paris)
+[19:32:49] QUOTA bloque (tentative 13) : You've hit your session limit · resets 10:20pm (Europe/Paris)
+[19:32:49]       attente 30 min, cumul 360 min
+You've hit your session limit · resets 10:20pm (Europe/Paris)
+[20:02:51] QUOTA bloque (tentative 14) : You've hit your session limit · resets 10:20pm (Europe/Paris)
+[20:02:51]       attente 30 min, cumul 390 min
+You've hit your session limit · resets 10:20pm (Europe/Paris)
+[20:32:54] QUOTA bloque (tentative 15) : You've hit your session limit · resets 10:20pm (Europe/Paris)
+[20:32:54]       attente 30 min, cumul 420 min
+You've hit your session limit · resets 10:20pm (Europe/Paris)
+[21:02:56] QUOTA bloque (tentative 16) : You've hit your session limit · resets 10:20pm (Europe/Paris)
+[21:02:56]       attente 30 min, cumul 450 min
+You've hit your session limit · resets 10:20pm (Europe/Paris)
+[21:32:58] QUOTA bloque (tentative 17) : You've hit your session limit · resets 10:20pm (Europe/Paris)
+[21:32:58]       attente 30 min, cumul 480 min
+You've hit your session limit · resets 10:20pm (Europe/Paris)
+[22:03:00] QUOTA bloque (tentative 18) : You've hit your session limit · resets 10:20pm (Europe/Paris)
+[22:03:00]       attente 30 min, cumul 510 min
+You've hit your session limit · resets 3:30am (Europe/Paris)
+[22:55:35] DONE interpret (anomalies.md    91642 o)
+[22:55:36] RUN  lint anchors
+lint anchors: PASS (1256 checked, 0 violations)
+[22:55:36] DONE lint anchors (rc=0)
+[22:55:36] RUN  checkpoint excavate
+--- gate excavate: anchors
+lint anchors: PASS (1027 checked, 0 violations)
+--- gate excavate: excavation
+  scope: 3 of 15 declared unit(s) - interest-calculation, transaction-posting, authentication-and-session
+  the other unit(s) are OUT OF SCOPE by declaration, not excavated; this PASS is not full coverage
+lint excavation: PASS (3 checked, 0 violations)
+--- gate excavate: state
+lint state: PASS (7 checked, 0 violations)
+gate excavate: PASS (3 lint(s))
+checkpoint(excavate): f34516e6
+checkpoint(excavate): completed (gate PASS)
+[22:55:36] DONE checkpoint excavate (rc=0)
+[22:55:36] RUN  checkpoint interpret
+--- gate interpret: anchors
+lint anchors: PASS (1774 checked, 0 violations)
+--- gate interpret: mermaid
+lint mermaid: PASS (13 checked, 0 violations)
+--- gate interpret: interpretation
+lint interpretation: PASS (21 checked, 0 violations)
+--- gate interpret: state
+lint state: PASS (7 checked, 0 violations)
+gate interpret: PASS (4 lint(s))
+checkpoint(interpret): 4fceaf36
+checkpoint(interpret): completed (gate PASS)
+[22:55:36] DONE checkpoint interpret (rc=0)
+[22:55:36] RUN  attestation du grimoire sur tout l'historique
+[22:55:36] ATTEST grimoire = 4ac10112 a tous les commits du run
+[22:55:36] === R10 termine ===

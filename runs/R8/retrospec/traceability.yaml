@@ -1,0 +1,201 @@
+# Traceability Matrix: Rules and Anomalies to Requirements
+
+## Business Rules (BR-NNN)
+
+- id: BR-001
+  description: Card Validation
+  disposition: captured
+  anchors: [app/cbl/CBTRN01C.cbl:227]
+
+- id: BR-002
+  description: Account Existence
+  disposition: captured
+  anchors: [app/cbl/CBTRN01C.cbl:242]
+
+- id: BR-003
+  description: Credit Limit Enforcement
+  disposition: captured
+  anchors: [app/cbl/CBTRN01C.cbl:245]
+
+- id: BR-004
+  description: Expiration Check
+  disposition: captured
+  anchors: [app/cbl/CBTRN01C.cbl:230]
+
+- id: BR-005
+  description: Balance Update
+  disposition: captured
+  anchors: [app/cbl/CBTRN01C.cbl:245]
+
+- id: BR-006
+  description: Transaction Categorization
+  disposition: captured
+  anchors: [app/cbl/CBTRN01C.cbl:245]
+
+- id: BR-007
+  description: Idempotent Posting
+  disposition: captured
+  anchors: [app/cbl/CBTRN01C.cbl:58]
+
+- id: BR-008
+  description: Rejection Logging
+  disposition: captured
+  anchors: [app/cbl/CBTRN01C.cbl:219]
+
+- id: BR-009
+  description: Non-Zero Return Code
+  disposition: captured
+  anchors: [app/cbl/CBTRN01C.cbl:219]
+
+- id: BR-010
+  description: Timestamping
+  disposition: captured
+  anchors: [app/cbl/CBTRN01C.cbl:245]
+
+- id: BR-011
+  description: Atomic Updates
+  disposition: captured
+  anchors: [app/cbl/CBTRN01C.cbl:245]
+
+- id: BR-012
+  description: File Status Handling
+  disposition: captured
+  anchors: [app/cbl/CBTRN01C.cbl:219, app/cbl/CBTRN01C.cbl:338]
+
+- id: BR-013
+  description: Indexed File Constraints
+  disposition: captured
+  anchors: [app/cbl/CBTRN01C.cbl:34]
+
+- id: BR-014
+  description: User Authentication
+  disposition: captured
+  anchors: [app/cbl/COSGN00C.cbl:211-219]
+
+- id: BR-015
+  description: Session Initialization
+  disposition: captured
+  anchors: [app/cbl/COSGN00C.cbl:224-228]
+
+- id: BR-016
+  description: User Type Routing
+  disposition: captured
+  anchors: [app/cbl/COSGN00C.cbl:230-239]
+
+- id: BR-017
+  description: Input Validation
+  disposition: captured
+  anchors: [app/cbl/COSGN00C.cbl:118-130]
+
+- id: BR-018
+  description: Error Handling
+  disposition: captured
+  anchors: [app/cbl/COSGN00C.cbl:211-257]
+
+## Anomalies (A-NNN)
+
+- id: A-001
+  description: Non-atomic counter in CBSTM03A.CBL
+  disposition: fix
+  anchors: [app/cbl/CBSTM03A.CBL:76-80]
+
+- id: A-002
+  description: Non-atomic counter in CBSTM03B.CBL
+  disposition: fix
+  anchors: [app/cbl/CBSTM03B.CBL:105-109]
+
+- id: A-003
+  description: Non-atomic counter in CBACT04C.cbl (interest-calculation)
+  disposition: fix
+  anchors: [app/cbl/CBACT04C.cbl:356-369]
+
+- id: A-004
+  description: Stub procedure in CBACT04C.cbl
+  disposition: fix
+  anchors: [app/cbl/CBACT04C.cbl:518-520]
+
+- id: A-005
+  description: Hardcoded record length and block size in CREASTMT.JCL
+  disposition: fix
+  anchors: [app/jcl/CREASTMT.JCL:50]
+
+- id: A-006
+  description: Hardcoded OCCURS limits in CBSTM03A.CBL
+  disposition: fix
+  anchors: [app/cbl/CBSTM03A.CBL:226-232]
+
+- id: A-007
+  description: Hardcoded PIC clauses for balances and IDs
+  disposition: defer
+  reason: Requires architectural review for PIC clause adjustments.
+  Q-NNN: Q-001 (from authentication-and-session/questions.md.fragment)
+  anchors: [app/cbl/CBSTM03A.CBL:113]
+
+- id: A-008
+  description: Century window risk in CBACT04C.cbl
+  disposition: fix
+  anchors: [app/cbl/CBACT04C.cbl:141-165]
+
+- id: A-009
+  description: Non-atomic READ/REWRITE sequence in CBTRN02C.cbl
+  disposition: fix
+  anchors: [app/cbl/CBTRN02C.cbl:527-530]
+
+- id: A-010
+  description: Hardcoded record length in POSTTRAN.jcl
+  disposition: fix
+  anchors: [app/jcl/POSTTRAN.jcl:36]
+
+- id: A-011
+  description: Hardcoded Transaction ID Suffix Limit
+  disposition: fix
+  anchors: [app/cbl/CBACT04C.cbl:173]
+
+- id: A-012
+  description: Century window risk in CBTRN02C.cbl
+  disposition: fix
+  anchors: [app/cbl/CBTRN02C.cbl:160-174]
+
+- id: A-013
+  description: Last-record loss in CBACT04C.cbl
+  disposition: fix
+  anchors: [app/cbl/CBACT04C.cbl:188-222]
+
+- id: A-014
+  description: Silent fallback in CBACT04C.cbl
+  disposition: fix
+  anchors: [app/cbl/CBACT04C.cbl:416-439]
+
+- id: A-015
+  description: Unvalidated input in CBACT04C.cbl
+  disposition: fix
+  anchors: [app/cbl/CBACT04C.cbl:476-479]
+
+- id: A-016
+  description: Hardcoded commarea limit in COSGN00C.cbl
+  disposition: fix
+  anchors: [app/cbl/COSGN00C.cbl:67]
+
+- id: A-017
+  description: Last-record loss in CBTRN02C.cbl
+  disposition: fix
+  anchors: [app/cbl/CBTRN02C.cbl:202-219]
+
+- id: A-018
+  description: Silent fallback in CBTRN02C.cbl
+  disposition: fix
+  anchors: [app/cbl/CBTRN02C.cbl:474-479]
+
+- id: A-019
+  description: Unvalidated input in CBTRN02C.cbl
+  disposition: fix
+  anchors: [app/cbl/CBTRN02C.cbl:437-438]
+
+## Statistics
+- Total Rules: 18
+- Captured Rules: 18 (100%)
+- Unaccounted Rules: 0 (0%)
+- Total Anomalies: 19
+- Fix Anomalies: 18 (94.7%)
+- Defer Anomalies: 1 (5.3%)
+- Preserve Anomalies: 0 (0%)

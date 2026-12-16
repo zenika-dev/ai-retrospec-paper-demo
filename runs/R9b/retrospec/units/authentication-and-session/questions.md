@@ -1,0 +1,9 @@
+# authentication-and-session — questions
+
+Every `○` gap only a human can resolve. Format: `- [Q] <question> (context: <anchor or unit>)`.
+
+- [Q] At successful sign-on, `COSGN00C` populates only `CDEMO-GENERAL-INFO` before `XCTL`; `CDEMO-TO-TRANID`, `CDEMO-TO-PROGRAM`, `CDEMO-CUSTOMER-INFO`, `CDEMO-ACCOUNT-INFO`, `CDEMO-CARD-INFO` and `CDEMO-MORE-INFO` are left uninitialized (working storage has no VALUE clauses for them). Do `COADM01C`/`COMEN01C` (and further downstream programs) tolerate undefined content in those blocks, or do they require them blanked at sign-on? (context: [app/cbl/COSGN00C.cbl:224-239] [app/cpy/COCOM01Y.cpy:23-44])
+- [Q] `DFHCOMMAREA`/`LK-COMMAREA` is declared but never read; only `EIBCALEN` is consumed (as the first-entry signal). Is the commarea content round-tripped by `RETURN TRANSID(CC00)` relied upon anywhere, or is only the "non-zero EIBCALEN" re-entry signal the intended contract? (context: [app/cbl/COSGN00C.cbl:64-67] [app/cbl/COSGN00C.cbl:80] [app/cbl/COSGN00C.cbl:98-102])
+- [Q] What is the purpose of the unnamed 1-char enterable dark field at `POS(20,61)` on the password row (stray-keystroke absorber after the password field? leftover?), and is it intentionally unprotected/enterable? (context: [app/bms/COSGN00.bms:190-193])
+- [Q] Mapset-level `CTRL=ALARM` makes the audible alarm part of every `SEND` of `COSGN0A` — including successful sign-on screens and simple re-prompts. Is the alarm-on-every-send intentional, or was it meant for error screens only? (context: [app/bms/COSGN00.bms:19-25] [app/cbl/COSGN00C.cbl:151-157])
+- [Q] `WS-CURTIME-MILSEC PIC 9(02)` receives positions 15-16 of `FUNCTION CURRENT-DATE` (hundredths of second), not milliseconds. Is the name a legacy slip, and do any programs outside this unit display or compute on `WS-CURTIME-MILSEC` under the millisecond assumption? (context: [app/cpy/CSDAT01Y.cpy:28] [app/cbl/COSGN00C.cbl:179])

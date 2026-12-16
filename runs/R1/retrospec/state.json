@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "source_path": "app",
+  "run_note": "Measurement run for the 0.7 substrate. survey + a PARTIAL excavate (3 of 15 units); interpret/specify/verify/site NOT run. Engine: Claude Opus 5 - NOT model-matched with the 0.6-haiku baseline.",
+  "substrate": {
+    "coverage": "partial",
+    "degraded_languages": [
+      "assembler",
+      "ims-dbd",
+      "ims-psb",
+      "xml"
+    ],
+    "nodes": 11275,
+    "edges": 11623,
+    "communities": 54,
+    "modularity": 0.517,
+    "semantic": "off"
+  },
+  "phases": {
+    "init": {
+      "status": "completed",
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-17T14:51:11+00:00"
+      },
+      "completed_at": "2026-09-17T14:51:11+00:00",
+      "checkpoint": "6cb2276a4bfbd4cf846492d34167b0bb560798cc"
+    },
+    "survey": {
+      "status": "completed",
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-17T14:51:11+00:00"
+      },
+      "completed_at": "2026-09-17T14:51:11+00:00",
+      "checkpoint": "d1b9dc4760e52ed9caa5f997b9a6f364f487f5fa"
+    },
+    "excavate": {
+      "status": "completed",
+      "units_done": [
+        "interest-calculation",
+        "transaction-posting",
+        "authentication-and-session"
+      ],
+      "execution_mode": "subagents-rw",
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-17T14:53:07+00:00"
+      },
+      "completed_at": "2026-09-17T14:53:07+00:00",
+      "checkpoint": "984f59e8b4db80f5fa80d45e6735ba117922322d"
+    },
+    "interpret": {
+      "status": "completed",
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-17T14:53:07+00:00"
+      },
+      "completed_at": "2026-09-17T14:53:07+00:00",
+      "checkpoint": "979381e058b771b786b9311bae775013d31a8922"
+    },
+    "specify": {
+      "status": "pending"
+    },
+    "verify": {
+      "status": "pending"
+    },
+    "site": {
+      "status": "pending"
+    }
+  },
+  "capabilities": {
+    "spawn": true,
+    "write_back": true,
+    "probe_token": "RSP-C3D1320A2E43"
+  }
+}

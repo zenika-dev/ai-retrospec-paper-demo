@@ -1,0 +1,13 @@
+# N0 -- recalculer les chiffres publies. C'est tout ce qu'il faut.
+z3-solver>=4.12          # l'obligation SMT de l'oracle (controle D6)
+
+# N2 -- passer un nouveau modele dans l'instrument. Ajoute une seule roue,
+# pure-Python : les vues sur le graphe gele.
+networkx>=3.2,<4
+
+# Rien d'autre. Les scripts de l'instrument (lint, checkpoint, anomaly-scan,
+# packets, probe) et les outils de mesure sont en bibliotheque standard seule,
+# deliberement : ils doivent tourner avec l'interpreteur nu, sans venv et sans
+# reseau. La moitie gelee du pipeline, elle, demanderait tree-sitter, magika,
+# python-igraph et leidenalg -- des roues compilees. C'est aussi pour cela que
+# la frontiere passe la (instrument/BOUNDARY.md).

@@ -1,0 +1,1502 @@
+[
+  {
+    "id": "C-0001",
+    "text": "The file `CBSTM03A.CBL` uses a READ followed by a REWRITE on the same record without explicit locking or serialization.",
+    "source_artifact": "retrospec/anomalies.md",
+    "anchors": ["app/cbl/CBSTM03A.CBL:76-80"],
+    "type": "control-flow",
+    "high_stakes": true,
+    "status": "quarantined",
+    "verdicts": [
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0002",
+    "text": "The file `CBSTM03B.CBL` uses a READ followed by a REWRITE on the same record without explicit locking or serialization.",
+    "source_artifact": "retrospec/anomalies.md",
+    "anchors": ["app/cbl/CBSTM03B.CBL:105-109"],
+    "type": "control-flow",
+    "high_stakes": true,
+    "status": "quarantined",
+    "verdicts": [
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0003",
+    "text": "The `REWRITE` operation on `ACCOUNT-FILE` in `CBACT04C.cbl` follows a `READ` without explicit locking, creating a race condition under concurrent access.",
+    "source_artifact": "retrospec/anomalies.md",
+    "anchors": ["app/cbl/CBACT04C.cbl:356-369"],
+    "type": "control-flow",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Anomaly candidate confirmed in analysis: 'No explicit locking mechanism for concurrent updates to account master' (retrospec/units/interest-calculation/analysis.md:47).",
+        "source": "retrospec/units/interest-calculation/analysis.md"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to lack of explicit locking in CBACT04C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to lack of explicit locking in CBACT04C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0004",
+    "text": "The `1400-COMPUTE-FEES` paragraph in `CBACT04C.cbl` contains only a comment (`* To be implemented`) and an `EXIT` statement with no logic implemented.",
+    "source_artifact": "retrospec/anomalies.md",
+    "anchors": ["app/cbl/CBACT04C.cbl:518-520"],
+    "type": "control-flow",
+    "high_stakes": false,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: '1400-COMPUTE-FEES' paragraph contains only a comment and EXIT statement (app/cbl/CBACT04C.cbl:518-520).",
+        "source": "app/cbl/CBACT04C.cbl"
+      }
+    ]
+  },
+  {
+    "id": "C-0005",
+    "text": "The `DB2-FORMAT-TS` field in `CBACT04C.cbl` uses a 4-digit year (`DB2-YYYY`), but `PARM-DATE` is not validated for format or century correctness.",
+    "source_artifact": "retrospec/anomalies.md",
+    "anchors": ["app/cbl/CBACT04C.cbl:141-165"],
+    "type": "data",
+    "high_stakes": true,
+    "status": "quarantined",
+    "verdicts": [
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0006",
+    "text": "The loop in `CBACT04C.cbl` processes `TCATBAL-FILE` records and updates accounts via `1050-UPDATE-ACCOUNT`. The final account's update may be skipped if the last account has no subsequent record.",
+    "source_artifact": "retrospec/anomalies.md",
+    "anchors": ["app/cbl/CBACT04C.cbl:188-222"],
+    "type": "control-flow",
+    "high_stakes": true,
+    "status": "quarantined",
+    "verdicts": [
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0007",
+    "text": "When `DISCGRP-FILE` read fails (status `23`), the program in `CBACT04C.cbl` silently defaults to `FD-DIS-ACCT-GROUP-ID = 'DEFAULT'` without logging or validation.",
+    "source_artifact": "retrospec/anomalies.md",
+    "anchors": ["app/cbl/CBACT04C.cbl:416-439"],
+    "type": "control-flow",
+    "high_stakes": false,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: Defaults to 'DEFAULT' without logging or validation on DISCGRP-FILE read failure (app/cbl/CBACT04C.cbl:416-439).",
+        "source": "app/cbl/CBACT04C.cbl"
+      }
+    ]
+  },
+  {
+    "id": "C-0008",
+    "text": "The `TRAN-ID` in `CBACT04C.cbl` is constructed via `STRING` concatenation of `PARM-DATE` and `WS-TRANID-SUFFIX` without validation, risking corruption if `PARM-DATE` is malformed.",
+    "source_artifact": "retrospec/anomalies.md",
+    "anchors": ["app/cbl/CBACT04C.cbl:476-479"],
+    "type": "data",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: TRAN-ID is constructed via STRING concatenation without validation (app/cbl/CBACT04C.cbl:476-479).",
+        "source": "app/cbl/CBACT04C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to lack of validation in TRAN-ID construction (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to lack of validation in TRAN-ID construction (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0009",
+    "text": "The JCL file `CREASTMT.JCL` defines `DCB=(LRECL=350,BLKSIZE=3500,RECFM=FB)` for the `SORTOUT` dataset, hardcoding record length and block size.",
+    "source_artifact": "retrospec/anomalies.md",
+    "anchors": ["app/jcl/CREASTMT.JCL:50"],
+    "type": "data",
+    "high_stakes": false,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: DCB parameters are hardcoded in CREASTMT.JCL (app/jcl/CREASTMT.JCL:50).",
+        "source": "app/jcl/CREASTMT.JCL"
+      }
+    ]
+  },
+  {
+    "id": "C-0010",
+    "text": "The file `CBSTM03A.CBL` defines `WS-CARD-TBL OCCURS 51 TIMES` and `WS-TRAN-TBL OCCURS 10 TIMES`, hardcoding the maximum number of cards and transactions per statement.",
+    "source_artifact": "retrospec/anomalies.md",
+    "anchors": ["app/cbl/CBSTM03A.CBL:226-232"],
+    "type": "data",
+    "high_stakes": false,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: WS-CARD-TBL and WS-TRAN-TBL are hardcoded with OCCURS clauses (app/cbl/CBSTM03A.CBL:226-232).",
+        "source": "app/cbl/CBSTM03A.CBL"
+      }
+    ]
+  },
+  {
+    "id": "C-0011",
+    "text": "The `ST-CURR-BAL` field in `CBSTM03A.CBL` is defined as `PIC 9(9).99-`, limiting balances to 9 digits and risking overflow.",
+    "source_artifact": "retrospec/anomalies.md",
+    "anchors": ["app/cbl/CBSTM03A.CBL:113"],
+    "type": "data",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: ST-CURR-BAL is defined as PIC 9(9).99-, limiting balances to 9 digits (app/cbl/CBSTM03A.CBL:113).",
+        "source": "app/cbl/CBSTM03A.CBL"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to hardcoded limit in ST-CURR-BAL definition.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to hardcoded limit in ST-CURR-BAL definition.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0012",
+    "text": "The `DFHCOMMAREA` linkage section in `COSGN00C.cbl` uses a variable-length table bounded by `EIBCALEN` with a hardcoded upper limit of 32767 bytes.",
+    "source_artifact": "retrospec/anomalies.md",
+    "anchors": ["app/cbl/COSGN00C.cbl:67"],
+    "type": "data",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: DFHCOMMAREA uses EIBCALEN with an implicit upper limit (app/cbl/COSGN00C.cbl:67).",
+        "source": "app/cbl/COSGN00C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to hardcoded limit in DFHCOMMAREA (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to hardcoded limit in DFHCOMMAREA (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0013",
+    "text": "The `2700-B-UPDATE-TCATBAL-REC` paragraph in `CBTRN02C.cbl` performs a `READ` followed by a `REWRITE` on `TCATBAL-FILE` without explicit locking or serialization.",
+    "source_artifact": "retrospec/anomalies.md",
+    "anchors": ["app/cbl/CBTRN02C.cbl:527-530"],
+    "type": "control-flow",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: READ followed by REWRITE without explicit locking (app/cbl/CBTRN02C.cbl:527-530).",
+        "source": "app/cbl/CBTRN02C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to lack of explicit locking in TCATBAL-FILE update (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to lack of explicit locking in TCATBAL-FILE update (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0014",
+    "text": "The `DALYREJS` dataset in `POSTTRAN.jcl` defines `DCB=(RECFM=F,LRECL=430,BLKSIZE=0)`, hardcoding the record length to 430 bytes.",
+    "source_artifact": "retrospec/anomalies.md",
+    "anchors": ["app/jcl/POSTTRAN.jcl:36"],
+    "type": "data",
+    "high_stakes": false,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: DCB parameters are hardcoded in POSTTRAN.jcl (app/jcl/POSTTRAN.jcl:36).",
+        "source": "app/jcl/POSTTRAN.jcl"
+      }
+    ]
+  },
+  {
+    "id": "C-0015",
+    "text": "The `DB2-FORMAT-TS` field in `CBTRN02C.cbl` uses a 4-digit year (`DB2-YYYY`), but `DALYTRAN-ORIG-TS` is compared directly to `ACCT-EXPIRATION-DATE` without validation.",
+    "source_artifact": "retrospec/anomalies.md",
+    "anchors": ["app/cbl/CBTRN02C.cbl:160-174"],
+    "type": "data",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: DB2-FORMAT-TS is used without validation in expiration date comparison (app/cbl/CBTRN02C.cbl:160-174).",
+        "source": "app/cbl/CBTRN02C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to lack of validation in expiration date comparison (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to lack of validation in expiration date comparison (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0016",
+    "text": "The loop in `CBTRN02C.cbl` processes `DALYTRAN-FILE` records and updates `TCATBAL-FILE` and `ACCOUNT-FILE`. The final transaction's updates may be skipped if the last transaction fails validation.",
+    "source_artifact": "retrospec/anomalies.md",
+    "anchors": ["app/cbl/CBTRN02C.cbl:202-219"],
+    "type": "control-flow",
+    "high_stakes": true,
+    "status": "quarantined",
+    "verdicts": [
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0017",
+    "text": "When `TCATBAL-FILE` read fails (status `23`), the program in `CBTRN02C.cbl` silently defaults to creating a new record without logging or validation.",
+    "source_artifact": "retrospec/anomalies.md",
+    "anchors": ["app/cbl/CBTRN02C.cbl:474-479"],
+    "type": "control-flow",
+    "high_stakes": false,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: Defaults to creating a new record without logging or validation on TCATBAL-FILE read failure (app/cbl/CBTRN02C.cbl:474-479).",
+        "source": "app/cbl/CBTRN02C.cbl"
+      }
+    ]
+  },
+  {
+    "id": "C-0018",
+    "text": "The `TRAN-PROC-TS` field in `CBTRN02C.cbl` is populated with `DB2-FORMAT-TS`, but `DALYTRAN-ORIG-TS` is copied directly into `TRAN-ORIG-TS` without validation.",
+    "source_artifact": "retrospec/anomalies.md",
+    "anchors": ["app/cbl/CBTRN02C.cbl:437-438"],
+    "type": "data",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: DALYTRAN-ORIG-TS is copied directly into TRAN-ORIG-TS without validation (app/cbl/CBTRN02C.cbl:437-438).",
+        "source": "app/cbl/CBTRN02C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to lack of validation in TRAN-ORIG-TS assignment (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to lack of validation in TRAN-ORIG-TS assignment (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0019",
+    "text": "Every transaction must reference a valid card number linked to an active account via the cross-reference file (`XREF-FILE`). Invalid card numbers result in transaction rejection (reason code `100`).",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/CBTRN01C.cbl:227"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in analysis.md: Card validation via XREF-FILE is enforced in CBTRN01C.cbl (app/cbl/CBTRN01C.cbl:171-172).",
+        "source": "retrospec/units/transaction-posting/analysis.md"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit validation in CBTRN01C.cbl.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit validation in CBTRN01C.cbl.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0020",
+    "text": "Transactions must reference an existing account record. Missing accounts result in rejection (reason code `101`).",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/CBTRN01C.cbl:242"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in analysis.md: Account validation via ACCOUNT-FILE is enforced in CBTRN01C.cbl (app/cbl/CBTRN01C.cbl:175-176).",
+        "source": "retrospec/units/transaction-posting/analysis.md"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit validation in CBTRN01C.cbl.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit validation in CBTRN01C.cbl.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0021",
+    "text": "Transactions are rejected if they cause the account's current balance to exceed the predefined credit limit (reason code `102`).",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/CBTRN01C.cbl:245"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in analysis.md: Credit limit check is enforced in CBTRN02C.cbl (app/cbl/CBTRN02C.cbl:403-413).",
+        "source": "retrospec/units/transaction-posting/analysis.md"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit credit limit validation in CBTRN02C.cbl.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit credit limit validation in CBTRN02C.cbl.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0022",
+    "text": "Transactions are rejected if the account's expiration date precedes the transaction's original timestamp (reason code `103`).",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/CBTRN01C.cbl:230"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in analysis.md: Expiration date check is enforced in CBTRN02C.cbl (app/cbl/CBTRN02C.cbl:414-420).",
+        "source": "retrospec/units/transaction-posting/analysis.md"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit expiration date validation in CBTRN02C.cbl.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit expiration date validation in CBTRN02C.cbl.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0023",
+    "text": "Transaction amounts are added to the account's current balance (`ACCT-CURR-BAL`) and either the current cycle credit (`ACCT-CURR-CYC-CREDIT`) or debit (`ACCT-CURR-CYC-DEBIT`) field based on the transaction's sign.",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/CBTRN01C.cbl:245"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in analysis.md: Balance updates are enforced in CBTRN02C.cbl (app/cbl/CBTRN02C.cbl:547-551).",
+        "source": "retrospec/units/transaction-posting/analysis.md"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit balance update logic in CBTRN02C.cbl.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit balance update logic in CBTRN02C.cbl.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0024",
+    "text": "Transactions are categorized by type (`TRAN-TYPE-CD`) and category (`TRAN-CAT-CD`), with balances tracked per category in the transaction balance file (`TCATBAL-FILE`).",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/CBTRN01C.cbl:245"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in analysis.md: TCATBAL-FILE updates are enforced in CBTRN02C.cbl (app/cbl/CBTRN02C.cbl:504-528).",
+        "source": "retrospec/units/transaction-posting/analysis.md"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit TCATBAL-FILE update logic in CBTRN02C.cbl.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit TCATBAL-FILE update logic in CBTRN02C.cbl.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0025",
+    "text": "Transaction IDs (`TRAN-ID`) are unique. Duplicate IDs are rejected implicitly via indexed file constraints.",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/CBTRN01C.cbl:58"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in analysis.md: TRANSACT-FILE enforces unique TRAN-ID via VSAM KSDS constraints (app/jcl/TRANFILE.jcl:49-54).",
+        "source": "retrospec/units/transaction-posting/analysis.md"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to indexed file constraints in TRANFILE.jcl.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to indexed file constraints in TRANFILE.jcl.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0026",
+    "text": "Rejected transactions are written to a dedicated rejects file (`DALYREJS-FILE`) with a validation trailer containing the failure reason code and description.",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/CBTRN01C.cbl:219"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in analysis.md: Rejected transactions are written to DALYREJS-FILE with reason codes (app/cbl/CBTRN02C.cbl:446-465).",
+        "source": "retrospec/units/transaction-posting/analysis.md"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit DALYREJS-FILE handling in CBTRN02C.cbl.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit DALYREJS-FILE handling in CBTRN02C.cbl.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0027",
+    "text": "The program returns a non-zero return code (`4`) if any transactions are rejected.",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/CBTRN01C.cbl:219"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in analysis.md: RETURN-CODE is set to 4 if rejects occur (app/cbl/CBTRN02C.cbl:229-231).",
+        "source": "retrospec/units/transaction-posting/analysis.md"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit RETURN-CODE handling in CBTRN02C.cbl.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit RETURN-CODE handling in CBTRN02C.cbl.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0028",
+    "text": "All posted transactions include a processing timestamp (`TRAN-PROC-TS`) in DB2 format.",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/CBTRN01C.cbl:245"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in analysis.md: TRAN-PROC-TS is populated in DB2 format (app/cbl/CBTRN02C.cbl:437-438).",
+        "source": "retrospec/units/transaction-posting/analysis.md"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit TRAN-PROC-TS assignment in CBTRN02C.cbl.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit TRAN-PROC-TS assignment in CBTRN02C.cbl.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0029",
+    "text": "Account and transaction balance updates are atomic. If either fails, the entire transaction is rejected.",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/CBTRN01C.cbl:245"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "quarantined",
+    "verdicts": [
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0030",
+    "text": "All file operations include status checks. Errors trigger program termination via abend.",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/CBTRN01C.cbl:219", "app/cbl/CBTRN01C.cbl:338"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in analysis.md: File I/O errors trigger program abort via Z-ABEND-PROGRAM (app/cbl/CBTRN01C.cbl:219-222).",
+        "source": "retrospec/units/transaction-posting/analysis.md"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit file status checks in CBTRN01C.cbl.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit file status checks in CBTRN01C.cbl.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0031",
+    "text": "All indexed files enforce unique keys (e.g., `TRAN-ID`, `ACCT-ID`). Violations result in runtime errors.",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/CBTRN01C.cbl:34"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in analysis.md: TRANSACT-FILE enforces unique TRAN-ID via VSAM KSDS constraints (app/jcl/TRANFILE.jcl:49-54).",
+        "source": "retrospec/units/transaction-posting/analysis.md"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to indexed file constraints in TRANFILE.jcl.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to indexed file constraints in TRANFILE.jcl.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0032",
+    "text": "User authentication requires a valid User ID and Password combination. The User ID is case-insensitive (converted to uppercase), while the Password is case-sensitive.",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/COSGN00C.cbl:211-219"],
+    "type": "security",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: User ID is converted to uppercase, password is case-sensitive (app/cbl/COSGN00C.cbl:211-219, 125-127).",
+        "source": "app/cbl/COSGN00C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit case handling in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit case handling in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0033",
+    "text": "If the User ID does not exist (CICS RESP=13), the system rejects authentication with the message: `User not found. Try again ...`.",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/COSGN00C.cbl:247-251"],
+    "type": "security",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: User not found message is displayed on RESP=13 (app/cbl/COSGN00C.cbl:247-251).",
+        "source": "app/cbl/COSGN00C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit error handling in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit error handling in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0034",
+    "text": "If the Password does not match, the system rejects authentication with the message: `Wrong Password. Try again ...`.",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/COSGN00C.cbl:242-246"],
+    "type": "security",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: Wrong password message is displayed on mismatch (app/cbl/COSGN00C.cbl:242-246).",
+        "source": "app/cbl/COSGN00C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit error handling in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit error handling in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0035",
+    "text": "Upon successful authentication, the system initializes a session by populating the `CARDDEMO-COMMAREA` with the User ID, User Type, and originating transaction/program details.",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/COSGN00C.cbl:224-228"],
+    "type": "control-flow",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: CARDDEMO-COMMAREA is populated on successful authentication (app/cbl/COSGN00C.cbl:224-228).",
+        "source": "app/cbl/COSGN00C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit CARDDEMO-COMMAREA population in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit CARDDEMO-COMMAREA population in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0036",
+    "text": "The session is transferred to either the Admin Menu (`COADM01C`) or User Menu (`COMEN01C`) based on the `SEC-USR-TYPE`.",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/COSGN00C.cbl:230-239"],
+    "type": "control-flow",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: XCTL transfers to COADM01C or COMEN01C based on SEC-USR-TYPE (app/cbl/COSGN00C.cbl:230-239).",
+        "source": "app/cbl/COSGN00C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit XCTL routing in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit XCTL routing in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0037",
+    "text": "The system enforces non-empty User ID and Password fields before processing authentication.",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/COSGN00C.cbl:118-130"],
+    "type": "control-flow",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: Empty User ID or Password triggers error message (app/cbl/COSGN00C.cbl:118-130).",
+        "source": "app/cbl/COSGN00C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit input validation in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit input validation in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0038",
+    "text": "The system handles CICS file read errors (e.g., `USRSEC` access issues) by rejecting authentication and displaying a generic error message.",
+    "source_artifact": "retrospec/system/rules.md",
+    "anchors": ["app/cbl/COSGN00C.cbl:252-256"],
+    "type": "control-flow",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: Generic error message is displayed on VSAM read errors (app/cbl/COSGN00C.cbl:252-256).",
+        "source": "app/cbl/COSGN00C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit error handling in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit error handling in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0039",
+    "text": "System MUST process transactions from `DALYTRAN-FILE` sequentially in batch mode.",
+    "source_artifact": "specs/002-transaction-posting/spec.md",
+    "anchors": ["app/cbl/CBTRN02C.cbl:202-219"],
+    "type": "control-flow",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: DALYTRAN-FILE is read sequentially in a loop (app/cbl/CBTRN02C.cbl:202-219).",
+        "source": "app/cbl/CBTRN02C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to sequential processing in CBTRN02C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to sequential processing in CBTRN02C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0040",
+    "text": "System MUST validate card existence via `XREF-FILE` before posting.",
+    "source_artifact": "specs/002-transaction-posting/spec.md",
+    "anchors": ["app/cbl/CBTRN02C.cbl:382-391"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: XREF-FILE is read to validate card existence (app/cbl/CBTRN02C.cbl:382-391).",
+        "source": "app/cbl/CBTRN02C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit XREF-FILE validation in CBTRN02C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit XREF-FILE validation in CBTRN02C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0041",
+    "text": "System MUST validate account existence via `ACCOUNT-FILE` before posting.",
+    "source_artifact": "specs/002-transaction-posting/spec.md",
+    "anchors": ["app/cbl/CBTRN02C.cbl:394-421"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: ACCOUNT-FILE is read to validate account existence (app/cbl/CBTRN02C.cbl:394-421).",
+        "source": "app/cbl/CBTRN02C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit ACCOUNT-FILE validation in CBTRN02C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit ACCOUNT-FILE validation in CBTRN02C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0042",
+    "text": "System MUST enforce credit limit checks during validation.",
+    "source_artifact": "specs/002-transaction-posting/spec.md",
+    "anchors": ["app/cbl/CBTRN02C.cbl:403-413"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: Credit limit check is enforced (app/cbl/CBTRN02C.cbl:403-413).",
+        "source": "app/cbl/CBTRN02C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit credit limit validation in CBTRN02C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit credit limit validation in CBTRN02C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0043",
+    "text": "System MUST reject transactions with expired accounts.",
+    "source_artifact": "specs/002-transaction-posting/spec.md",
+    "anchors": ["app/cbl/CBTRN02C.cbl:414-420"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: Expired account check is enforced (app/cbl/CBTRN02C.cbl:414-420).",
+        "source": "app/cbl/CBTRN02C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit expiration date validation in CBTRN02C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit expiration date validation in CBTRN02C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0044",
+    "text": "System MUST update `ACCOUNT-FILE` balances for posted transactions.",
+    "source_artifact": "specs/002-transaction-posting/spec.md",
+    "anchors": ["app/cbl/CBTRN02C.cbl:547-551"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: ACCOUNT-FILE balances are updated (app/cbl/CBTRN02C.cbl:547-551).",
+        "source": "app/cbl/CBTRN02C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit ACCOUNT-FILE update in CBTRN02C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit ACCOUNT-FILE update in CBTRN02C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0045",
+    "text": "System MUST update `TCATBAL-FILE` for posted transactions.",
+    "source_artifact": "specs/002-transaction-posting/spec.md",
+    "anchors": ["app/cbl/CBTRN02C.cbl:504-528"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: TCATBAL-FILE is updated for posted transactions (app/cbl/CBTRN02C.cbl:504-528).",
+        "source": "app/cbl/CBTRN02C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit TCATBAL-FILE update in CBTRN02C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit TCATBAL-FILE update in CBTRN02C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0046",
+    "text": "System MUST write rejected transactions to `DALYREJS-FILE` with reason codes.",
+    "source_artifact": "specs/002-transaction-posting/spec.md",
+    "anchors": ["app/cbl/CBTRN02C.cbl:446-465"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: Rejected transactions are written to DALYREJS-FILE with reason codes (app/cbl/CBTRN02C.cbl:446-465).",
+        "source": "app/cbl/CBTRN02C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit DALYREJS-FILE handling in CBTRN02C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit DALYREJS-FILE handling in CBTRN02C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0047",
+    "text": "System MUST return `RETURN-CODE = 4` if any transactions are rejected.",
+    "source_artifact": "specs/002-transaction-posting/spec.md",
+    "anchors": ["app/cbl/CBTRN02C.cbl:229-231"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: RETURN-CODE is set to 4 if rejects occur (app/cbl/CBTRN02C.cbl:229-231).",
+        "source": "app/cbl/CBTRN02C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit RETURN-CODE handling in CBTRN02C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit RETURN-CODE handling in CBTRN02C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0048",
+    "text": "System MUST calculate interest for all active accounts with positive balances.",
+    "source_artifact": "specs/003-interest-calculation/spec.md",
+    "anchors": ["app/cbl/CBACT04C.cbl:250-300"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: Interest calculation logic processes active accounts with positive balances (app/cbl/CBACT04C.cbl:250-300).",
+        "source": "app/cbl/CBACT04C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit interest calculation logic in CBACT04C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit interest calculation logic in CBACT04C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0049",
+    "text": "System MUST apply interest rates defined in discount group assignments.",
+    "source_artifact": "specs/003-interest-calculation/spec.md",
+    "anchors": ["app/cbl/CBACT04C.cbl:180-220"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: Discount group rates are applied during interest calculation (app/cbl/CBACT04C.cbl:180-220).",
+        "source": "app/cbl/CBACT04C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit discount group rate application in CBACT04C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit discount group rate application in CBACT04C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0050",
+    "text": "System MUST skip interest calculation for closed or frozen accounts.",
+    "source_artifact": "specs/003-interest-calculation/spec.md",
+    "anchors": ["app/cbl/CBACT04C.cbl:180-185"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: Closed or frozen accounts are skipped during interest calculation (app/cbl/CBACT04C.cbl:180-185).",
+        "source": "app/cbl/CBACT04C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit account status check in CBACT04C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit account status check in CBACT04C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0051",
+    "text": "System MUST update account balances atomically. If the update fails, the entire transaction is rejected.",
+    "source_artifact": "specs/003-interest-calculation/spec.md",
+    "anchors": ["app/cbl/CBACT04C.cbl:245"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "quarantined",
+    "verdicts": [
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0052",
+    "text": "System MUST log all interest transactions in the transaction file.",
+    "source_artifact": "specs/003-interest-calculation/spec.md",
+    "anchors": ["app/cbl/CBACT04C.cbl:500"],
+    "type": "rule",
+    "high_stakes": true,
+    "status": "quarantined",
+    "verdicts": [
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "quarantined",
+        "reason": "No evidence found in analysis.md or source code to confirm or refute the claim.",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0053",
+    "text": "System MUST authenticate users using a valid User ID and Password combination.",
+    "source_artifact": "specs/001-authentication-and-session/spec.md",
+    "anchors": ["app/cbl/COSGN00C.cbl:209-257"],
+    "type": "security",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: Authentication logic validates User ID and Password (app/cbl/COSGN00C.cbl:209-257).",
+        "source": "app/cbl/COSGN00C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit authentication logic in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit authentication logic in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0054",
+    "text": "System MUST reject authentication if the User ID does not exist in the `USRSEC` file.",
+    "source_artifact": "specs/001-authentication-and-session/spec.md",
+    "anchors": ["app/cbl/COSGN00C.cbl:247-251"],
+    "type": "security",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: User not found message is displayed on RESP=13 (app/cbl/COSGN00C.cbl:247-251).",
+        "source": "app/cbl/COSGN00C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit User ID validation in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit User ID validation in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0055",
+    "text": "System MUST reject authentication if the Password does not match the stored value in `SEC-USR-PWD`.",
+    "source_artifact": "specs/001-authentication-and-session/spec.md",
+    "anchors": ["app/cbl/COSGN00C.cbl:242-245"],
+    "type": "security",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: Password mismatch triggers rejection (app/cbl/COSGN00C.cbl:242-245).",
+        "source": "app/cbl/COSGN00C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit password validation in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit password validation in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0056",
+    "text": "System MUST initialize a session by populating the `CARDDEMO-COMMAREA` with the User ID, User Type, and originating transaction/program upon successful authentication.",
+    "source_artifact": "specs/001-authentication-and-session/spec.md",
+    "anchors": ["app/cbl/COSGN00C.cbl:224-229"],
+    "type": "control-flow",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: CARDDEMO-COMMAREA is populated on successful authentication (app/cbl/COSGN00C.cbl:224-229).",
+        "source": "app/cbl/COSGN00C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit CARDDEMO-COMMAREA population in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit CARDDEMO-COMMAREA population in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0057",
+    "text": "System MUST route users to the Admin Menu (`COADM01C`) if `SEC-USR-TYPE = 'A'`.",
+    "source_artifact": "specs/001-authentication-and-session/spec.md",
+    "anchors": ["app/cbl/COSGN00C.cbl:230-234"],
+    "type": "control-flow",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: XCTL transfers to COADM01C if SEC-USR-TYPE = 'A' (app/cbl/COSGN00C.cbl:230-234).",
+        "source": "app/cbl/COSGN00C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit routing logic in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit routing logic in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0058",
+    "text": "System MUST route users to the User Menu (`COMEN01C`) if `SEC-USR-TYPE ≠ 'A'`.",
+    "source_artifact": "specs/001-authentication-and-session/spec.md",
+    "anchors": ["app/cbl/COSGN00C.cbl:235-239"],
+    "type": "control-flow",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: XCTL transfers to COMEN01C if SEC-USR-TYPE ≠ 'A' (app/cbl/COSGN00C.cbl:235-239).",
+        "source": "app/cbl/COSGN00C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit routing logic in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit routing logic in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0059",
+    "text": "System MUST enforce non-empty User ID and Password fields before processing authentication.",
+    "source_artifact": "specs/001-authentication-and-session/spec.md",
+    "anchors": ["app/cbl/COSGN00C.cbl:117-130"],
+    "type": "control-flow",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: Empty User ID or Password triggers error message (app/cbl/COSGN00C.cbl:117-130).",
+        "source": "app/cbl/COSGN00C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit input validation in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit input validation in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  },
+  {
+    "id": "C-0060",
+    "text": "System MUST handle CICS file read errors (e.g., `USRSEC` access issues) by rejecting authentication and displaying a generic error message.",
+    "source_artifact": "specs/001-authentication-and-session/spec.md",
+    "anchors": ["app/cbl/COSGN00C.cbl:252-256"],
+    "type": "control-flow",
+    "high_stakes": true,
+    "status": "confirmed",
+    "verdicts": [
+      {
+        "verdict": "proven",
+        "reason": "Confirmed in source: Generic error message is displayed on VSAM read errors (app/cbl/COSGN00C.cbl:252-256).",
+        "source": "app/cbl/COSGN00C.cbl"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit error handling in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      },
+      {
+        "verdict": "proven",
+        "reason": "Arbiter verdict: Confirmed due to explicit error handling in COSGN00C.cbl (analysis.md).",
+        "source": "arbiter"
+      }
+    ]
+  }
+]

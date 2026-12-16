@@ -1,0 +1,156 @@
+{
+  "generated_at": "2026-08-08T09:23:15+00:00",
+  "code_files": 204,
+  "ctags_available": false,
+  "grammars": "bundled (no download needed)",
+  "grammars_unavailable": {},
+  "languages": {
+    "cobol-copybook": {
+      "files": 62,
+      "symbols": 7834,
+      "tiers": {
+        "ast-profile": 59,
+        "none": 2,
+        "heuristic": 1
+      },
+      "errors": [],
+      "grammar": "cobol"
+    },
+    "jcl": {
+      "files": 46,
+      "symbols": 369,
+      "tiers": {
+        "native": 46
+      },
+      "errors": [],
+      "grammar": "jcl"
+    },
+    "cobol": {
+      "files": 44,
+      "symbols": 3422,
+      "tiers": {
+        "ast-profile": 44
+      },
+      "errors": [],
+      "grammar": "cobol"
+    },
+    "bms-map": {
+      "files": 21,
+      "symbols": 1229,
+      "tiers": {
+        "native": 21
+      },
+      "errors": [],
+      "grammar": "bms_map"
+    },
+    "sql-ddl": {
+      "files": 6,
+      "symbols": 34,
+      "tiers": {
+        "ast-generic": 3,
+        "heuristic": 3
+      },
+      "errors": [],
+      "grammar": "sql"
+    },
+    "cics-csd": {
+      "files": 4,
+      "symbols": 81,
+      "tiers": {
+        "native": 4
+      },
+      "errors": [],
+      "grammar": "cics_csd"
+    },
+    "ims-dbd": {
+      "files": 4,
+      "symbols": 0,
+      "tiers": {
+        "none": 4
+      },
+      "errors": [],
+      "grammar": "ims_dbd"
+    },
+    "ims-psb": {
+      "files": 4,
+      "symbols": 0,
+      "tiers": {
+        "none": 4
+      },
+      "errors": [],
+      "grammar": "ims_psb"
+    },
+    "assembler": {
+      "files": 4,
+      "symbols": 0,
+      "tiers": {
+        "none": 4
+      },
+      "errors": [],
+      "grammar": "assembler"
+    },
+    "db2-dclgen": {
+      "files": 3,
+      "symbols": 74,
+      "tiers": {
+        "native": 3
+      },
+      "errors": [],
+      "grammar": "cobol"
+    },
+    "sql": {
+      "files": 3,
+      "symbols": 6,
+      "tiers": {
+        "ast-generic": 1,
+        "none": 2
+      },
+      "errors": [],
+      "grammar": "sql"
+    },
+    "jcl-proc": {
+      "files": 2,
+      "symbols": 16,
+      "tiers": {
+        "native": 2
+      },
+      "errors": [],
+      "grammar": "jcl_proc"
+    },
+    "xml": {
+      "files": 1,
+      "symbols": 0,
+      "tiers": {
+        "none": 1
+      },
+      "errors": [],
+      "grammar": "xml"
+    }
+  },
+  "degraded_languages": [
+    "assembler",
+    "ims-dbd",
+    "ims-psb",
+    "xml"
+  ],
+  "unparsed_files": [
+    "app/app-authorization-ims-db2-mq/ims/DBPAUTP0.dbd",
+    "app/app-authorization-ims-db2-mq/ims/DBPAUTX0.dbd",
+    "app/app-authorization-ims-db2-mq/ims/DLIGSAMP.PSB",
+    "app/app-authorization-ims-db2-mq/ims/PADFLDBD.DBD",
+    "app/app-authorization-ims-db2-mq/ims/PASFLDBD.DBD",
+    "app/app-authorization-ims-db2-mq/ims/PAUTBUNL.PSB",
+    "app/app-authorization-ims-db2-mq/ims/PSBPAUTB.psb",
+    "app/app-authorization-ims-db2-mq/ims/PSBPAUTL.psb",
+    "app/app-transaction-type-db2/ctl/DB2LTCAT.ctl",
+    "app/app-transaction-type-db2/ctl/DB2LTTYP.ctl",
+    "app/asm/COBDATFT.asm",
+    "app/asm/MVSWAIT.asm",
+    "app/cpy/CSSETATY.cpy",
+    "app/cpy/CSSTRPFY.cpy",
+    "app/maclib/ASMWAIT.mac",
+    "app/maclib/COCDATFT.mac",
+    "app/scheduler/CardDemo.controlm"
+  ],
+  "coverage": "partial"
+}

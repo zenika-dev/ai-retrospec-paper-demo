@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Si vous utilisez ce materiel, merci de citer l'article."
+title: "Agentic Retro-Specification on a Controlled Inference Chain — materiel de reproduction"
+abstract: >-
+  Artefacts, instrument de mesure et outils permettant de recalculer les
+  chiffres publies dans l'etude controlee multi-modeles de retro-specification
+  agentique sur chaine d'inference maitrisee (cas d'usage : application
+  mainframe CardDemo).
+type: dataset
+authors:
+  - family-names: Coupelon
+    given-names: Olivier
+    email: olivier.coupelon@zenika.com
+    affiliation: Zenika
+license: MIT
+license-url: "https://opensource.org/licenses/MIT"
+keywords:
+  - retro-specification
+  - reverse documentation engineering
+  - legacy modernization
+  - controlled inference
+  - defect detection
+  - reproducibility
+references:
+  - type: software
+    title: "AWS Mainframe Modernization — CardDemo"
+    notes: >-
+      Corpus analyse, redistribue sous Apache License 2.0 dans corpus/app,
+      identique au bit pres a l'amont. Copyright Amazon.com, Inc.
+    license: Apache-2.0
+    authors:
+      - name: "Amazon.com, Inc. or its affiliates"
+repository-code: "https://github.com/zenika-dev/ai-retrospec-paper-demo"

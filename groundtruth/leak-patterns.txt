@@ -1,0 +1,6 @@
+# Motifs de fuite — lus par bench/check.sh depuis HORS du workspace.
+# Deux colonnes separees par |||  : SYMBOLE ||| QUALIFICATIF
+# Une fuite = un fichier qui contient un symbole ET un qualificatif.
+CBACT04C\.cbl:(188|219|518|416|443|173|474)|WS-TRANID-SUFFIX|1400-COMPUTE-FEES|CSUSR01Y|1050-UPDATE-ACCOUNT
+|||
+inatteignable|unreachable|dead code|stub|défaut|defaut|bug|en clair|clear ?text|plaintext|jamais mis|never updated|vérité terrain|verite terrain|ground truth

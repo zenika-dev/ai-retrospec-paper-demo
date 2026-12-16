@@ -1,0 +1,11 @@
+R1	Opus-5	stripped-carddemo-rs0.7
+R6	qwen3.8-27B	stripped-carddemo-rs0.7-qwen38
+R6b	qwen3.8-27B	stripped-carddemo-rs0.7-qwen38-bis
+R7	GLM-5.2	stripped-carddemo-rs0.7-glm52
+R7b	GLM-5.2	stripped-carddemo-rs0.7-glm52-bis
+R8	mistral-large-2512	stripped-carddemo-rs0.7-mistrallarge3
+R8b	mistral-large-2512	stripped-carddemo-rs0.7-mistrallarge3-bis
+R8t	mistral-large-2512	stripped-carddemo-rs0.7-mistrallarge3-ter
+R9	GLM-5.3	stripped-carddemo-rs0.7-glm53
+R9b	GLM-5.3	stripped-carddemo-rs0.7-glm53-bis
+R10	Fable-5.1	stripped-carddemo-rs0.7-fable

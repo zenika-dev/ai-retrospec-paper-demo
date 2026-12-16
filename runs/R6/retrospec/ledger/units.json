@@ -1,0 +1,564 @@
+{
+ "granularity": "domain",
+ "units": [
+  {
+   "name": "authentication-and-session",
+   "purpose": "Sign-on, credential check and the shared CICS session/commarea context.",
+   "files": [
+    "app/bms/COSGN00.bms",
+    "app/cbl/COSGN00C.cbl",
+    "app/cpy-bms/COSGN00.CPY",
+    "app/cpy/COCOM01Y.cpy",
+    "app/cpy/COTTL01Y.cpy",
+    "app/cpy/CSDAT01Y.cpy",
+    "app/cpy/CSMSG01Y.cpy",
+    "app/cpy/CSUSR01Y.cpy",
+    "app/jcl/DUSRSECJ.jcl"
+   ],
+   "critical_paths": [
+    "app/cbl/COSGN00C.cbl",
+    "app/cpy/CSUSR01Y.cpy"
+   ],
+   "depends_on": []
+  },
+  {
+   "name": "user-administration",
+   "purpose": "Create, update, delete and list security users; admin menu.",
+   "files": [
+    "app/bms/COADM01.bms",
+    "app/bms/COUSR00.bms",
+    "app/bms/COUSR01.bms",
+    "app/bms/COUSR02.bms",
+    "app/bms/COUSR03.bms",
+    "app/cbl/COADM01C.cbl",
+    "app/cbl/COUSR00C.cbl",
+    "app/cbl/COUSR01C.cbl",
+    "app/cbl/COUSR02C.cbl",
+    "app/cbl/COUSR03C.cbl",
+    "app/cpy-bms/COADM01.CPY",
+    "app/cpy-bms/COUSR00.CPY",
+    "app/cpy-bms/COUSR01.CPY",
+    "app/cpy-bms/COUSR02.CPY",
+    "app/cpy-bms/COUSR03.CPY",
+    "app/cpy/COADM02Y.cpy"
+   ],
+   "critical_paths": [
+    "app/cbl/COUSR01C.cbl",
+    "app/cbl/COUSR03C.cbl"
+   ],
+   "depends_on": []
+  },
+  {
+   "name": "menu-navigation",
+   "purpose": "Main menu and dispatch to the transaction programs.",
+   "files": [
+    "app/bms/COMEN01.bms",
+    "app/cbl/COMEN01C.cbl",
+    "app/cpy-bms/COMEN01.CPY",
+    "app/cpy/COMEN02Y.cpy"
+   ],
+   "critical_paths": [
+    "app/cbl/COMEN01C.cbl"
+   ],
+   "depends_on": []
+  },
+  {
+   "name": "card-management",
+   "purpose": "Card list, detail view and update against the card master and cross-reference.",
+   "files": [
+    "app/bms/COCRDLI.bms",
+    "app/bms/COCRDSL.bms",
+    "app/bms/COCRDUP.bms",
+    "app/cbl/COCRDLIC.cbl",
+    "app/cbl/COCRDSLC.cbl",
+    "app/cbl/COCRDUPC.cbl",
+    "app/cpy-bms/COCRDLI.CPY",
+    "app/cpy-bms/COCRDSL.CPY",
+    "app/cpy-bms/COCRDUP.CPY",
+    "app/cpy/CSLKPCDY.cpy",
+    "app/cpy/CVCRD01Y.cpy",
+    "app/jcl/CARDFILE.jcl",
+    "app/jcl/XREFFILE.jcl"
+   ],
+   "critical_paths": [
+    "app/cbl/COCRDUPC.cbl"
+   ],
+   "depends_on": []
+  },
+  {
+   "name": "account-management",
+   "purpose": "Account master inquiry and update, and the batch readers over it.",
+   "files": [
+    "app/bms/COACTUP.bms",
+    "app/bms/COACTVW.bms",
+    "app/cbl/CBACT01C.cbl",
+    "app/cbl/CBACT02C.cbl",
+    "app/cbl/CBACT03C.cbl",
+    "app/cbl/COACTUPC.cbl",
+    "app/cbl/COACTVWC.cbl",
+    "app/cpy-bms/COACTUP.CPY",
+    "app/cpy-bms/COACTVW.CPY",
+    "app/cpy/CODATECN.cpy",
+    "app/cpy/CVACT01Y.cpy",
+    "app/cpy/CVACT02Y.cpy",
+    "app/cpy/CVACT03Y.cpy",
+    "app/jcl/ACCTFILE.jcl",
+    "app/jcl/READACCT.jcl"
+   ],
+   "critical_paths": [
+    "app/cbl/CBACT01C.cbl",
+    "app/cbl/COACTUPC.cbl"
+   ],
+   "depends_on": []
+  },
+  {
+   "name": "interest-calculation",
+   "purpose": "Monthly interest accrual by account group and the disclosure-group rate lookup.",
+   "files": [
+    "app/cbl/CBACT04C.cbl",
+    "app/cpy/CVTRA01Y.cpy",
+    "app/cpy/CVTRA02Y.cpy",
+    "app/data/ASCII/discgrp.txt",
+    "app/jcl/DISCGRP.jcl",
+    "app/jcl/INTCALC.jcl"
+   ],
+   "critical_paths": [
+    "app/cbl/CBACT04C.cbl"
+   ],
+   "depends_on": []
+  },
+  {
+   "name": "transaction-posting",
+   "purpose": "Daily transaction validation and posting to accounts and the transaction master.",
+   "files": [
+    "app/cbl/CBTRN01C.cbl",
+    "app/cbl/CBTRN02C.cbl",
+    "app/cpy/CVTRA05Y.cpy",
+    "app/cpy/CVTRA06Y.cpy",
+    "app/jcl/COMBTRAN.jcl",
+    "app/jcl/DALYREJS.jcl",
+    "app/jcl/POSTTRAN.jcl",
+    "app/jcl/TRANFILE.jcl",
+    "app/jcl/TRANIDX.jcl"
+   ],
+   "critical_paths": [
+    "app/cbl/CBTRN01C.cbl",
+    "app/cbl/CBTRN02C.cbl"
+   ],
+   "depends_on": []
+  },
+  {
+   "name": "transaction-inquiry",
+   "purpose": "Transaction list, add and view screens.",
+   "files": [
+    "app/bms/COTRN00.bms",
+    "app/bms/COTRN01.bms",
+    "app/bms/COTRN02.bms",
+    "app/cbl/COTRN00C.cbl",
+    "app/cbl/COTRN01C.cbl",
+    "app/cbl/COTRN02C.cbl",
+    "app/cpy-bms/COTRN00.CPY",
+    "app/cpy-bms/COTRN01.CPY",
+    "app/cpy-bms/COTRN02.CPY"
+   ],
+   "critical_paths": [
+    "app/cbl/COTRN01C.cbl"
+   ],
+   "depends_on": []
+  },
+  {
+   "name": "bill-payment",
+   "purpose": "Online bill payment against the account balance.",
+   "files": [
+    "app/bms/COBIL00.bms",
+    "app/cbl/COBIL00C.cbl",
+    "app/cpy-bms/COBIL00.CPY"
+   ],
+   "critical_paths": [
+    "app/cbl/COBIL00C.cbl"
+   ],
+   "depends_on": []
+  },
+  {
+   "name": "customer-data-management",
+   "purpose": "Customer master access, and the export/import of the card corpus.",
+   "files": [
+    "app/cbl/CBCUS01C.cbl",
+    "app/cbl/CBEXPORT.cbl",
+    "app/cbl/CBIMPORT.cbl",
+    "app/cpy/CVCUS01Y.cpy",
+    "app/cpy/CVEXPORT.cpy",
+    "app/jcl/CBEXPORT.jcl",
+    "app/jcl/CBIMPORT.jcl",
+    "app/jcl/CUSTFILE.jcl",
+    "app/jcl/DEFCUST.jcl",
+    "app/jcl/ESDSRRDS.jcl",
+    "app/jcl/READCARD.jcl",
+    "app/jcl/READCUST.jcl",
+    "app/jcl/READXREF.jcl"
+   ],
+   "critical_paths": [
+    "app/cbl/CBEXPORT.cbl",
+    "app/jcl/CBEXPORT.jcl"
+   ],
+   "depends_on": []
+  },
+  {
+   "name": "transaction-type-reference",
+   "purpose": "Transaction type and category reference data, held in DB2.",
+   "files": [
+    "app/app-transaction-type-db2/bms/COTRTLI.bms",
+    "app/app-transaction-type-db2/bms/COTRTUP.bms",
+    "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+    "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy",
+    "app/app-transaction-type-db2/cpy-bms/COTRTUP.cpy",
+    "app/app-transaction-type-db2/ctl/DB2LTCAT.ctl",
+    "app/app-transaction-type-db2/ctl/DB2LTTYP.ctl",
+    "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl",
+    "app/app-transaction-type-db2/dcl/DCLTRTYP.dcl",
+    "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+    "app/cpy/CSMSG02Y.cpy",
+    "app/data/ASCII/trancatg.txt",
+    "app/data/ASCII/trantype.txt",
+    "app/jcl/TRANCATG.jcl",
+    "app/jcl/TRANTYPE.jcl"
+   ],
+   "critical_paths": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl"
+   ],
+   "depends_on": []
+  },
+  {
+   "name": "authorization-processing",
+   "purpose": "Pending-authorization capture, enquiry and purge over IMS/DB2 with MQ.",
+   "files": [
+    "app/app-authorization-ims-db2-mq/README.md",
+    "app/app-authorization-ims-db2-mq/bms/COPAU00.bms",
+    "app/app-authorization-ims-db2-mq/bms/COPAU01.bms",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl",
+    "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+    "app/app-authorization-ims-db2-mq/cpy-bms/COPAU00.cpy",
+    "app/app-authorization-ims-db2-mq/cpy-bms/COPAU01.cpy",
+    "app/app-authorization-ims-db2-mq/cpy/CCPAUERY.cpy",
+    "app/app-authorization-ims-db2-mq/cpy/CCPAURLY.cpy",
+    "app/app-authorization-ims-db2-mq/cpy/CCPAURQY.cpy",
+    "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy",
+    "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy",
+    "app/app-authorization-ims-db2-mq/cpy/IMSFUNCS.cpy",
+    "app/app-authorization-ims-db2-mq/cpy/PADFLPCB.CPY",
+    "app/app-authorization-ims-db2-mq/cpy/PASFLPCB.CPY",
+    "app/app-authorization-ims-db2-mq/cpy/PAUTBPCB.CPY",
+    "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd",
+    "app/app-authorization-ims-db2-mq/data/EBCDIC/AWS.M2.CARDDEMO.IMSDATA.DBPAUTP0.dat",
+    "app/app-authorization-ims-db2-mq/dcl/AUTHFRDS.dcl",
+    "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl",
+    "app/app-authorization-ims-db2-mq/ddl/XAUTHFRD.ddl",
+    "app/app-authorization-ims-db2-mq/ims/DBPAUTP0.dbd",
+    "app/app-authorization-ims-db2-mq/ims/DBPAUTX0.dbd",
+    "app/app-authorization-ims-db2-mq/ims/DLIGSAMP.PSB",
+    "app/app-authorization-ims-db2-mq/ims/PADFLDBD.DBD",
+    "app/app-authorization-ims-db2-mq/ims/PASFLDBD.DBD",
+    "app/app-authorization-ims-db2-mq/ims/PAUTBUNL.PSB",
+    "app/app-authorization-ims-db2-mq/ims/PSBPAUTB.psb",
+    "app/app-authorization-ims-db2-mq/ims/PSBPAUTL.psb",
+    "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl",
+    "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl",
+    "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL",
+    "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL",
+    "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL"
+   ],
+   "critical_paths": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl"
+   ],
+   "depends_on": []
+  },
+  {
+   "name": "statements",
+   "purpose": "Customer statement generation in text and HTML.",
+   "files": [
+    "app/cbl/CBSTM03A.CBL",
+    "app/cbl/CBSTM03B.CBL",
+    "app/cpy/COSTM01.CPY",
+    "app/cpy/CUSTREC.cpy",
+    "app/jcl/CREASTMT.JCL"
+   ],
+   "critical_paths": [
+    "app/cbl/CBSTM03A.CBL"
+   ],
+   "depends_on": []
+  },
+  {
+   "name": "reporting",
+   "purpose": "Transaction reports and category-balance printing.",
+   "files": [
+    "app/app-transaction-type-db2/ctl/REPROCT.ctl",
+    "app/bms/CORPT00.bms",
+    "app/cbl/CBTRN03C.cbl",
+    "app/cbl/CORPT00C.cbl",
+    "app/cpy-bms/CORPT00.CPY",
+    "app/cpy/CVTRA03Y.cpy",
+    "app/cpy/CVTRA04Y.cpy",
+    "app/cpy/CVTRA07Y.cpy",
+    "app/ctl/REPROCT.ctl",
+    "app/jcl/DEFGDGB.jcl",
+    "app/jcl/DEFGDGD.jcl",
+    "app/jcl/PRTCATBL.jcl",
+    "app/jcl/REPTFILE.jcl",
+    "app/jcl/TCATBALF.jcl",
+    "app/jcl/TRANREPT.jcl",
+    "app/proc/REPROC.prc",
+    "app/proc/TRANREPT.prc"
+   ],
+   "critical_paths": [
+    "app/cbl/CBTRN03C.cbl"
+   ],
+   "depends_on": []
+  },
+  {
+   "name": "batch-orchestration",
+   "purpose": "Job scheduling, the CICS resource definitions and the utility steps.",
+   "files": [
+    "app/asm/COBDATFT.asm",
+    "app/asm/MVSWAIT.asm",
+    "app/cbl/COBSWAIT.cbl",
+    "app/cpy/CSUTLDWY.cpy",
+    "app/csd/CARDDEMO.CSD",
+    "app/jcl/INTRDRJ1.JCL",
+    "app/jcl/WAITSTEP.jcl",
+    "app/maclib/ASMWAIT.mac",
+    "app/maclib/COCDATFT.mac",
+    "app/scheduler/CardDemo.ca7",
+    "app/scheduler/CardDemo.controlm"
+   ],
+   "critical_paths": [
+    "app/csd/CARDDEMO.CSD",
+    "app/scheduler/CardDemo.ca7",
+    "app/scheduler/CardDemo.controlm"
+   ],
+   "depends_on": []
+  }
+ ],
+ "unassigned": [
+  {
+   "path": "app/app-transaction-type-db2/README.md",
+   "reason": "documentation"
+  },
+  {
+   "path": "app/app-transaction-type-db2/cpy/CSDB2RPY.cpy",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/app-transaction-type-db2/csd/CRDDEMOD.csd",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/app-transaction-type-db2/ctl/DB2CREAT.ctl",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/app-transaction-type-db2/ctl/DB2FREE.ctl",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/app-transaction-type-db2/ctl/DB2TEP41.ctl",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/app-transaction-type-db2/ctl/DB2TIAD1.ctl",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/app-transaction-type-db2/ddl/TRNTYCAT.ddl",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/app-transaction-type-db2/ddl/TRNTYPE.ddl",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/app-transaction-type-db2/ddl/XTRNTYCAT.ddl",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/app-transaction-type-db2/ddl/XTRNTYPE.ddl",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/app-transaction-type-db2/jcl/CREADB21.jcl",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/app-vsam-mq/README.md",
+   "reason": "documentation"
+  },
+  {
+   "path": "app/app-vsam-mq/cbl/COACCT01.cbl",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/app-vsam-mq/cbl/CODATE01.cbl",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/app-vsam-mq/csd/CRDDEMOM.csd",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/catlg/LISTCAT.txt",
+   "reason": "documentation"
+  },
+  {
+   "path": "app/cbl/CSUTLDTC.cbl",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/cpy/CSSETATY.cpy",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/cpy/CSSTRPFY.cpy",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/cpy/CSUTLDPY.cpy",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/cpy/UNUSED1Y.cpy",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/cpy-bms/.gitkeep",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/csd/.gitkeep",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/data/ASCII/acctdata.txt",
+   "reason": "data file (\u00c9tape 0: data)"
+  },
+  {
+   "path": "app/data/ASCII/carddata.txt",
+   "reason": "data file (\u00c9tape 0: data)"
+  },
+  {
+   "path": "app/data/ASCII/cardxref.txt",
+   "reason": "data file (\u00c9tape 0: data)"
+  },
+  {
+   "path": "app/data/ASCII/custdata.txt",
+   "reason": "data file (\u00c9tape 0: data)"
+  },
+  {
+   "path": "app/data/ASCII/dailytran.txt",
+   "reason": "data file (\u00c9tape 0: data)"
+  },
+  {
+   "path": "app/data/ASCII/tcatbal.txt",
+   "reason": "data file (\u00c9tape 0: data)"
+  },
+  {
+   "path": "app/data/EBCDIC/.gitkeep",
+   "reason": "sample/reference data extract, not behaviour"
+  },
+  {
+   "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCDATA.PS",
+   "reason": "sample/reference data extract, not behaviour"
+  },
+  {
+   "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS",
+   "reason": "sample/reference data extract, not behaviour"
+  },
+  {
+   "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS",
+   "reason": "sample/reference data extract, not behaviour"
+  },
+  {
+   "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS",
+   "reason": "sample/reference data extract, not behaviour"
+  },
+  {
+   "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS",
+   "reason": "sample/reference data extract, not behaviour"
+  },
+  {
+   "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS",
+   "reason": "sample/reference data extract, not behaviour"
+  },
+  {
+   "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT",
+   "reason": "sample/reference data extract, not behaviour"
+  },
+  {
+   "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS",
+   "reason": "sample/reference data extract, not behaviour"
+  },
+  {
+   "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.EXPORT.DATA.PS",
+   "reason": "sample/reference data extract, not behaviour"
+  },
+  {
+   "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS",
+   "reason": "sample/reference data extract, not behaviour"
+  },
+  {
+   "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS",
+   "reason": "sample/reference data extract, not behaviour"
+  },
+  {
+   "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS",
+   "reason": "sample/reference data extract, not behaviour"
+  },
+  {
+   "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.USRSEC.PS",
+   "reason": "sample/reference data extract, not behaviour"
+  },
+  {
+   "path": "app/jcl/CBADMCDJ.jcl",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/jcl/CLOSEFIL.jcl",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/jcl/FTPJCL.JCL",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/jcl/INTRDRJ2.JCL",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/jcl/OPENFIL.jcl",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/jcl/TRANBKP.jcl",
+   "reason": "unclassified residue"
+  },
+  {
+   "path": "app/jcl/TXT2PDF1.JCL",
+   "reason": "unclassified residue"
+  }
+ ]
+}

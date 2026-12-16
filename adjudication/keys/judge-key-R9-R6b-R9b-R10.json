@@ -1,0 +1,22 @@
+{
+  "\u03b1": {
+    "ref": "R9",
+    "model": "GLM 5.3 (heberge UE)",
+    "workspace": "stripped-carddemo-rs0.7-glm53"
+  },
+  "\u03b2": {
+    "ref": "R6-bis",
+    "model": "qwen3.8, replique",
+    "workspace": "stripped-carddemo-rs0.7-qwen38-bis"
+  },
+  "\u03b3": {
+    "ref": "R10",
+    "model": "Fable 5.1",
+    "workspace": "stripped-carddemo-rs0.7-fable"
+  },
+  "\u03b4": {
+    "ref": "R9-bis",
+    "model": "GLM 5.3, replique",
+    "workspace": "stripped-carddemo-rs0.7-glm53-bis"
+  }
+}

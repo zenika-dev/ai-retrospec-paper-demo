@@ -1,0 +1,12 @@
+{
+  "\u03b1": {
+    "ref": "R1",
+    "model": "Opus 5",
+    "workspace": "stripped-carddemo-rs0.7"
+  },
+  "\u03b2": {
+    "ref": "R7",
+    "model": "GLM 5.2 (heberge UE)",
+    "workspace": "stripped-carddemo-rs0.7-glm52"
+  }
+}

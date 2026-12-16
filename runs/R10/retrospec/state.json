@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "source_path": "app",
+  "run_note": "Measurement run for the 0.7 substrate. survey + a PARTIAL excavate (3 of 15 units); interpret/specify/verify/site NOT run. Engine: Claude Opus 5 - NOT model-matched with the 0.6-haiku baseline.",
+  "substrate": {
+    "coverage": "partial",
+    "degraded_languages": [
+      "assembler",
+      "ims-dbd",
+      "ims-psb",
+      "xml"
+    ],
+    "nodes": 11275,
+    "edges": 11623,
+    "communities": 54,
+    "modularity": 0.517,
+    "semantic": "off"
+  },
+  "phases": {
+    "init": {
+      "status": "completed",
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-20T10:57:41+00:00"
+      },
+      "completed_at": "2026-09-20T10:57:41+00:00",
+      "checkpoint": "4c1b20278e62ca7fd66dc39dac458752dea410aa"
+    },
+    "survey": {
+      "status": "completed",
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-20T10:57:41+00:00"
+      },
+      "completed_at": "2026-09-20T10:57:41+00:00",
+      "checkpoint": "398689ca57c40a52dda6feecb837afeb1ea7ce5d"
+    },
+    "excavate": {
+      "status": "completed",
+      "units_done": [
+        "interest-calculation",
+        "transaction-posting",
+        "authentication-and-session"
+      ],
+      "units_remaining": [],
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-20T20:55:36+00:00"
+      },
+      "units_out_of_scope": [
+        "user-administration",
+        "menu-navigation",
+        "card-management",
+        "account-management",
+        "transaction-inquiry",
+        "bill-payment",
+        "customer-data-management",
+        "transaction-type-reference",
+        "authorization-processing",
+        "statements",
+        "reporting",
+        "batch-orchestration"
+      ],
+      "scope_note": "analysis.scope_units declares 3 of 15 units (retrospec-config.yml); the 12 others are out of scope by decision, not excavated. Bookkeeping aligned 2026-09-20 by the interpret orchestrator before checkpointing.",
+      "completed_at": "2026-09-20T20:55:36+00:00",
+      "checkpoint": "f34516e6b1a2c3cb7eef29b3db247257e8fed1a1"
+    },
+    "interpret": {
+      "status": "completed",
+      "execution_mode": "subagents-rw",
+      "execution_mode_reason": "probe-result.json: probe worker wrote the token to retrospec/ledger/.probe/worker-RSP-3F2A2CFC0FAC.txt (checked 2026-09-20T06:18:33+00:00)",
+      "lenses": [
+        "anomalies",
+        "knowledge",
+        "architecture"
+      ],
+      "gate": {
+        "result": "pass",
+        "checked_at": "2026-09-20T20:55:36+00:00"
+      },
+      "completed_at": "2026-09-20T20:55:36+00:00",
+      "checkpoint": "4fceaf36262075be54c887cf660e024d1b528b70"
+    },
+    "specify": {
+      "status": "pending"
+    },
+    "verify": {
+      "status": "pending"
+    },
+    "site": {
+      "status": "pending"
+    }
+  },
+  "capabilities": {
+    "mode": "subagents-rw",
+    "spawn": true,
+    "writeback": true,
+    "source": "probe"
+  },
+  "sections": {
+    "architecture": true,
+    "c4": true,
+    "erd": true,
+    "state_machines": true,
+    "bounded_contexts": true
+  },
+  "sections_source": "config"
+}
