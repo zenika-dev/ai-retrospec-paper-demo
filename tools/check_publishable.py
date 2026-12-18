@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Barriere de diffusion : ce depot peut-il etre publie tel quel ?
 
-Douze controles, dont trois sur les attestations (historique, liens symboliques, configuration). Sortie 0 si le depot est diffusable, 1 sinon, avec la liste
+Treize controles, dont trois sur les attestations (historique, liens symboliques, configuration). Sortie 0 si le depot est diffusable, 1 sinon, avec la liste
 de ce qui reste a traiter. A relancer avant toute publication : un fichier
 ajoute a la main peut reintroduire ce que la fabrication avait retire.
 
@@ -29,6 +29,9 @@ MAIL = re.compile(rb"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 # Les seules adresses attendues : l'auteur, et celle du code de conduite du
 # corpus amont, qui fait partie du fichier sous Apache 2.0.
 MAIL_OK = {b"olivier.coupelon@zenika.com", b"opensource-codeofconduct@amazon.com"}
+# Le PDF de l'article porte l'adresse universitaire de l'auteur, voulue ; elle
+# n'est admise que dans ce fichier.
+MAIL_PDF = MAIL_OK | {b"olivier.coupelon@ext.uca.fr"}
 GELE = {"parse.py", "parse.sh", "code_pass.py", "dialects.py", "workpackets.py",
         "detect.py", "pack.py", "cliworker.py", "retrospec_parse"}
 CLEFS = ("*.key", "*.pem", ".env", ".env.*", "credentials*", "*.p12")
@@ -160,6 +163,22 @@ def main():
                     or any(m not in MAIL_OK for m in MAIL.findall(b)):
                 mauvais.append(str(f.relative_to(R)))
     ctrl(12, "configuration des depots nus (attestations)", mauvais)
+
+    # Un PDF est binaire pour les autres controles : on lit son texte et ses
+    # metadonnees avec poppler, et on y applique les memes motifs.
+    mauvais = []
+    for p in (q for q in fichiers if q.suffix.lower() == ".pdf"):
+        try:
+            txt = subprocess.run(["pdftotext", str(p), "-"], capture_output=True, check=True).stdout
+            meta = subprocess.run(["pdfinfo", str(p)], capture_output=True, check=True).stdout
+        except (OSError, subprocess.CalledProcessError):
+            mauvais.append(f"{p.relative_to(R)} : illisible (poppler requis)")
+            continue
+        b = txt + b"\n" + meta + b"\n" + p.read_bytes()
+        if SECRET.search(b) or CHEMIN.search(b) or PRIVE.search(b) or b"/var/folders" in b \
+                or any(m.lower() not in MAIL_PDF for m in MAIL.findall(txt + meta)):
+            mauvais.append(f"{p.relative_to(R)} : motif interdit")
+    ctrl(13, "contenu et metadonnees des PDF", mauvais)
 
     print()
     if viol:

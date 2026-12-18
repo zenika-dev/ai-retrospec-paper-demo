@@ -1,3 +1,7 @@
+> 📄 **Paper (preprint, December 2026):** [Agentic Retro-Specification on a Controlled Inference Chain: A Multi-Model Study of Defect Detection and of What Deterministic Gates Contribute — An Industrial Experience Report](Coupelon-2026-agentic-retro-specification.pdf) — Olivier Coupelon, Zenika. Not peer-reviewed; an arXiv submission is planned. This repository is the reproduction package for the paper's measurements.
+
+[![First page of the paper](docs/paper-first-page.png)](Coupelon-2026-agentic-retro-specification.pdf)
+
 # Rétro-spécification agentique sur chaîne d'inférence maîtrisée — matériel de reproduction
 
 Ce dépôt accompagne l'article *Agentic Retro-Specification on a Controlled
@@ -95,7 +99,7 @@ comme contrôle embarqué, le rapport d'un run exploratoire.
 
 Corpus sous **Apache 2.0** (Copyright Amazon.com, Inc.). Outils et instrument
 sous **MIT** (Copyright 2026 Zenika — Olivier Coupelon). Données de mesure
-sous **CC BY 4.0**. Le détail, chemin par chemin, est dans
+sous **CC BY 4.0**. L'article (PDF) est aussi sous **CC BY 4.0**. Le détail, chemin par chemin, est dans
 [`PROVENANCE.md`](PROVENANCE.md).
 
 ## Citer

@@ -111,6 +111,7 @@ publiée**, et elle est justifiée pièce par pièce dans
 | `tools/`, `oracle/` | MIT | Zenika — Olivier Coupelon |
 | `ledger/` | Apache 2.0 (œuvre dérivée du corpus) | voir ci-dessous |
 | `runs/`, `adjudication/` | CC BY 4.0 | Zenika — Olivier Coupelon |
+| `Coupelon-2026-agentic-retro-specification.pdf`, `docs/paper-first-page.png` | CC BY 4.0 (texte : `LICENSES/paper-CC-BY-4.0.txt`) | Zenika — Olivier Coupelon |
 
 `ledger/` est la sortie d'un outil MIT appliqué à un corpus Apache 2.0. Il
 contient des chemins, des noms de symboles et des extraits structurels du
@@ -179,10 +180,10 @@ anomalies (R8 altéré, R8b au corpus pollué).
 python3 tools/check_publishable.py
 ```
 
-Douze contrôles : clés, fichiers de clé, chemins absolus dans les fichiers puis
+Treize contrôles : clés, fichiers de clé, chemins absolus dans les fichiers puis
 dans les historiques, endpoints privés, adresses hors périmètre, identité des
 commits, code de la moitié gelée, dépôts imbriqués, historique des attestations,
-cibles de liens symboliques et configuration des dépôts nus. Il sort en 1
+cibles de liens symboliques, configuration des dépôts nus, et texte et métadonnées des PDF. Il sort en 1
 et nomme ce qui reste. Il a servi : c'est lui qui a trouvé deux occurrences
 d'un nom d'hôte en minuscules que la première passe de caviardage avait
 manquées.

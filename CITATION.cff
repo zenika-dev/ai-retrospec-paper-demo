@@ -30,4 +30,14 @@ references:
     license: Apache-2.0
     authors:
       - name: "Amazon.com, Inc. or its affiliates"
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Agentic Retro-Specification on a Controlled Inference Chain: A Multi-Model Study of Defect Detection and of What Deterministic Gates Contribute: An Industrial Experience Report"
+  year: 2026
+  authors:
+    - family-names: Coupelon
+      given-names: Olivier
+      affiliation: Zenika
+  url: "https://github.com/zenika-dev/ai-retrospec-paper-demo/blob/main/Coupelon-2026-agentic-retro-specification.pdf"
 repository-code: "https://github.com/zenika-dev/ai-retrospec-paper-demo"
